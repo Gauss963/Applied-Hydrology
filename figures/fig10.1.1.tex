@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Latex,px=.0205,every node/.style={font=\footnotesize}]
+\draw[->] (905,1140)--(905,842); \draw[->] (905,1140)--(1216,1140); \node[rotate=90] at (889,992) {Stage}; \node at (1052,1156) {Discharge};
+\draw[BodyBlue] (957,1084) .. controls (1010,1015) and (1090,940) .. (1247,889);
+\draw[profile] (944,1096)--(1085,1029) .. controls (1130,1005) and (1168,960) .. (1168,936) .. controls (1168,915) and (1135,916) .. (1105,933) .. controls (1060,960) and (985,1025) .. (945,1085);
+\draw[profile,->] (1040,1050)--(1070,1036.5); \draw[profile,->] (1056,966)--(1043,978);
+\draw[construction,->] (905,1029)--(990,1029); \draw[construction,->] (990,1029)--(1085,1029); \draw[construction,->] (991,1029)--(991,1140); \draw[construction,->] (1086,1029)--(1086,1140);
+\node[left] at (1041,972) {Recession}; \node at (1068,1064) {Rising};
+\node[align=center] at (1128,862) {Uniform flow\\rating curve}; \node[align=center,right] at (1192,852) {(Kinematic wave\\and most lumped\\routing models)};
+\draw[->] (1187,866) .. controls (1196,875) and (1190,890) .. (1196,907);
+\node[align=center,right] at (1148,1034) {Loop rating curve\\(Dynamic and\\diffusion wave models)}; \draw[->] (1166,1014) .. controls (1145,1018) and (1135,1012) .. (1123,1001);
+\end{tikzpicture}

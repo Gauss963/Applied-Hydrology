@@ -1,0 +1,7 @@
+% Plotted from Table 8.2.3.
+\begin{tikzpicture}
+\begin{axis}[book axis,width=8.6cm,height=5.2cm,scale only axis,axis lines=left,axis line style={-},xmin=0,xmax=212,ymin=0,ymax=400,xtick={0,20,...,200},ytick={0,50,...,400},xlabel={Time (min)},ylabel={Flow rate (cfs)},clip=false,legend columns=2,legend style={at={(.5,-.24)},anchor=north,column sep=6pt}]
+\addplot[ForceRed,mark=*,mark size=1.5pt,mark options={fill=white}] coordinates {(0,0)(10,60)(20,120)(30,180)(40,240)(50,300)(60,360)(70,320)(80,280)(90,240)(100,200)(110,160)(120,120)(130,80)(140,40)(150,0)}; \addlegendentry{Inflow}
+\addplot[BodyBlue,mark=*,mark size=1.5pt] coordinates {(0,0.0)(10,2.4)(20,17.1)(30,61.1)(40,123.2)(50,182.2)(60,230.3)(70,259.3)(80,270.0)(90,267.4)(100,254.9)(110,235.2)(120,206.9)(130,168.5)(140,124.1)(150,79.8)(160,48.6)(170,32.7)(180,22.8)(190,16.2)(200,12.6)(210,9.8)}; \addlegendentry{Outflow}
+\end{axis}
+\end{tikzpicture}

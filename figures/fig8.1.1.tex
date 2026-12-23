@@ -1,0 +1,17 @@
+\begin{tikzpicture}[px=.0225,every node/.style={font=\footnotesize}]
+\foreach \s/\l in {0/a,292/b} {\begin{scope}[shift={(\s,0)}]
+\draw[->] (98,217)--(98,87); \draw[->] (98,217)--(327,217); \node[left] at (95,113) {$I,Q$}; \node[left] at (95,217) {0}; \node[below] at (104,219) {0}; \node[below] at (316,219) {$t$};
+\draw[->] (98,388)--(98,258); \draw[->] (98,388)--(327,388); \node[left] at (95,277) {$Q$}; \node[left] at (95,388) {0}; \node[below] at (103,391) {0}; \node[below] at (308,391) {$S$};
+\end{scope}}
+\draw[ForceRed,line width=.95pt] (98,217) .. controls (117,190) and (116,114) .. (130,114) .. controls (146,114) and (146,190) .. (185,203) .. controls (210,211) and (250,211) .. (287,213);
+\draw[profile] (98,217) .. controls (125,192) and (136,160) .. (152,160) .. controls (172,160) and (178,185) .. (212,196) .. controls (240,205) and (260,206) .. (287,208);
+\fill (151,160) circle(1.7pt); \node[right] at (153,150) {$R,P$}; \node[right] at (150,118) {Inflow}; \draw[->] (152,120)--(141,130); \node[right] at (186,167) {Outflow}; \draw[->] (187,169)--(176,179);
+\draw[profile] (98,388) .. controls (140,345) and (190,305) .. (253,283); \fill (253,283) circle(1.7pt) node[right] {$R,P$};
+\draw[ForceRed,line width=.95pt] (390,217) .. controls (409,190) and (407,114) .. (420,114) .. controls (436,114) and (436,185) .. (470,203) .. controls (495,212) and (540,212) .. (586,214);
+\draw[profile] (390,217) .. controls (425,192) and (440,156) .. (462,156) .. controls (482,156) and (490,185) .. (520,196) .. controls (545,206) and (565,207) .. (586,210);
+\fill (440,169) circle(1.7pt) node[left] {$R$}; \fill (462,156) circle(1.7pt) node[above right,inner sep=1.5pt] {$P$}; \node[right] at (437,118) {Inflow}; \draw[->] (439,120)--(430,130); \node[right] at (499,167) {Outflow}; \draw[->] (500,169)--(490,180);
+\draw[profile] (404,379) .. controls (440,340) and (490,305) .. (545,292) .. controls (562,288) and (568,284) .. (565,277) .. controls (562,267) and (555,266) .. (547,266) .. controls (500,268) and (440,325) .. (399,376);
+\draw[profile,->] (484,319)--(490,316); \draw[profile,->] (542,293)--(549,291); \draw[profile,->] (520,276)--(513,279); \draw[dashed,ForceRed,semithick] (402,377) .. controls (450,320) and (510,285) .. (580,265);
+\fill (547,266) circle(1.7pt) node[above] {$P$}; \fill (565,280) circle(1.7pt) node[right] {$R$};
+\node at (217,427) {(\emph{a})\enspace Invariable relationship}; \node at (512,427) {(\emph{b})\enspace Variable relationship};
+\end{tikzpicture}

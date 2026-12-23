@@ -1,0 +1,26 @@
+% Plotted from Table 9.4.1. x in cm, y in minutes.
+\begin{tikzpicture}[x=1cm,y=.045cm,>=Latex,every node/.style={font=\footnotesize}]
+\draw[Guide] (-5.8,0) rectangle (-2.2,150) (6.2,0) rectangle (9.8,150);
+\foreach \t in {0,20,...,140} {\draw (-2.2,\t)--(-2.05,\t) node[right,inner sep=1.5pt] {\t}; \draw (0,\t)--(.12,\t); \draw (6.2,\t)--(6.05,\t) node[left,inner sep=1.5pt] {\t};}
+\foreach \q in {0,...,6} {\draw (-2.2-.6*\q,0)--++(0,-2) node[below] {\q}; \draw (6.2+.6*\q,0)--++(0,-2) node[below] {\q};}
+\draw[->] (0,0)--(0,195); \draw[->] (0,0)--(4.3,0); \draw[dashed] (3.8,0)--(3.8,195); \node[right] at (.05,188) {Time $t$}; \node[below] at (0,-3) {0}; \node[below] at (3.8,-3) {$L$}; \node at (1.9,-23) {Distance $x$};
+\node[align=center] at (-4,-28) {Flow rate\\(cfs, thousands)}; \node[align=center] at (8,-28) {Flow rate\\(cfs, thousands)}; \node[left] at (-.1,162) {Time (min)}; \node[right] at (3.9,162) {Time (min)};
+\node[align=center] at (-4,222) {(\emph{a})\\Inflow hydrograph}; \node[align=center] at (1.9,222) {(\emph{b})\\$x-t$ plane}; \node[align=center] at (8,222) {(\emph{c})\\Outflow hydrograph};
+\draw[ForceRed,line width=.95pt] (-3.40,0)--(-3.40,12)--(-4.00,24)--(-4.60,36)--(-5.20,48)--(-5.80,60)--(-5.20,72)--(-4.60,84)--(-4.00,96)--(-3.40,108)--(-3.40,120)--(-3.4,150);
+\draw[profile] (7.4,0)--(7.40,25.1)--(7.40,37.1)--(8.00,45.3)--(8.60,55)--(9.20,65.4)--(9.80,76.1)--(9.20,89.4)--(8.60,103)--(8.00,117.3)--(7.40,133.1)--(7.40,145.1)--(7.4,150);
+\draw[profile] (0,0)--(3.8,25.1); \fill (0,0) circle(1.4pt) (3.8,25.1) circle(1.4pt) (-3.40,0) circle(1.4pt) (7.40,25.1) circle(1.4pt);
+\draw[profile] (0,12)--(3.8,37.1); \fill (0,12) circle(1.4pt) (3.8,37.1) circle(1.4pt) (-3.40,12) circle(1.4pt) (7.40,37.1) circle(1.4pt);
+\draw[profile] (0,24)--(3.8,45.3); \fill (0,24) circle(1.4pt) (3.8,45.3) circle(1.4pt) (-4.00,24) circle(1.4pt) (8.00,45.3) circle(1.4pt);
+\draw[profile] (0,36)--(3.8,55); \fill (0,36) circle(1.4pt) (3.8,55) circle(1.4pt) (-4.60,36) circle(1.4pt) (8.60,55) circle(1.4pt);
+\draw[profile] (0,48)--(3.8,65.4); \fill (0,48) circle(1.4pt) (3.8,65.4) circle(1.4pt) (-5.20,48) circle(1.4pt) (9.20,65.4) circle(1.4pt);
+\draw[profile] (0,60)--(3.8,76.1); \fill (0,60) circle(1.4pt) (3.8,76.1) circle(1.4pt) (-5.80,60) circle(1.4pt) (9.80,76.1) circle(1.4pt);
+\draw[profile] (0,72)--(3.8,89.4); \fill (0,72) circle(1.4pt) (3.8,89.4) circle(1.4pt) (-5.20,72) circle(1.4pt) (9.20,89.4) circle(1.4pt);
+\draw[profile] (0,84)--(3.8,103); \fill (0,84) circle(1.4pt) (3.8,103) circle(1.4pt) (-4.60,84) circle(1.4pt) (8.60,103) circle(1.4pt);
+\draw[profile] (0,96)--(3.8,117.3); \fill (0,96) circle(1.4pt) (3.8,117.3) circle(1.4pt) (-4.00,96) circle(1.4pt) (8.00,117.3) circle(1.4pt);
+\draw[profile] (0,108)--(3.8,133.1); \fill (0,108) circle(1.4pt) (3.8,133.1) circle(1.4pt) (-3.40,108) circle(1.4pt) (7.40,133.1) circle(1.4pt);
+\draw[profile] (0,120)--(3.8,145.1); \fill (0,120) circle(1.4pt) (3.8,145.1) circle(1.4pt) (-3.40,120) circle(1.4pt) (7.40,145.1) circle(1.4pt);
+\draw[construction,->] (-3.40,12)--(-.05,12); \draw[construction,->] (3.85,37.1)--(7.35,37.1);
+\draw[construction,->] (-5.80,60)--(-.05,60); \draw[construction,->] (3.85,76.1)--(9.75,76.1);
+\draw[construction,->] (-3.40,108)--(-.05,108); \draw[construction,->] (3.85,133.1)--(7.35,133.1);
+\draw (1.5,66.36)--(1.5,69.74)--(2.3,69.74) ; \node[left,inner sep=1pt] at (1.5,69.55) {1}; \node[above,inner sep=1pt] at (1.9,69.74) {$c_k$};
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Latex,px=.0215,every node/.style={font=\footnotesize}]
+\draw[->] (151,293)--(151,84); \draw[->] (151,293)--(480,293); \node[right] at (156,101) {$f(x)$}; \node at (471,308) {$x$}; \draw[<-] (143,122) arc[start angle=160,end angle=380,x radius=8,y radius=4];
+\path[pattern=north west lines,pattern color=ForceRed] (249,293)--(249,196) -- (258,218)--(258,293)--cycle; \draw (249,293)--(249,197) (258,293)--(258,219);
+\draw[profile] (152,292) .. controls (193,283) and (188,173) .. (225,172) .. controls (243,172) and (247,192) .. (258,218) .. controls (275,255) and (330,291) .. (470,292);
+\draw[dim,<->] (152,245)--(236,245); \draw (231,249)--(241,241) (231,241)--(241,249); \draw (262,170)--(195,245); \fill (195,245) circle(1.2pt);
+\node[right] at (260,166) {$\displaystyle\mu=\int_{-\infty}^{\infty}xf(x)\,dx$ (first moment about the origin)}; \node[right] at (286,224) {$f(x)\,dx=$ ``mass''}; \draw[->] (288,226)--(259,240);
+\draw[->] (228,279)--(249,279); \draw[->] (279,279)--(258,279); \node[right] at (277,279) {$dx$}; \draw[dim,<->] (151,307)--node[fill=white,inner sep=1pt]{$x$}(253,307); \node[right] at (222,335) {Moment arm}; \draw[->] (222,333)--(203,315); \node at (318,362) {(\emph{a}) Probability density function.};
+\begin{scope}[shift={(0,14)}]
+\draw[->] (150,617)--(150,405); \draw[->] (150,617)--(480,617); \node[right] at (155,421) {$f_s(x)$}; \node at (471,632) {$x$}; \draw[<-] (142,442) arc[start angle=160,end angle=380,x radius=8,y radius=4];
+\foreach \x in {166,190,203,216,225,240,265,290,337} \draw[ForceRed,line width=1.3pt] (\x,617)--(\x,549); \draw (145,549)--(155,549); \node[left] at (143,547) {``Mass'' $\dfrac1n$};
+\node[right] at (266,512) {$\displaystyle\overline x=\sum_{i=1}^{n}\frac1nx_i$ (first moment about the origin)}; \draw[dim,<->] (150,630)--node[fill=white,inner sep=1pt]{$x_i$}(240,630); \node[right] at (218,660) {Moment arm}; \draw[->] (219,658)--(199,640); \node at (316,687) {(\emph{b}) Sample data.};
+\end{scope}
+\end{tikzpicture}

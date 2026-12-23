@@ -1,0 +1,14 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize},bank/.style={SoilTan!80!black,line width=1.1pt,postaction={draw,line width=.4pt,decorate,decoration={border,segment length=1.1mm,amplitude=1.4mm,angle=#1}}}]
+\fill[BodyBlue!8] (215,698) rectangle (516,726); \draw[bank=60] (212,698)--(520,698); \draw[bank=-60] (212,726)--(520,726);
+\draw[Guide] (212,698) .. controls (222,708) and (210,716) .. (214,726) (520,698) .. controls (522,708) and (512,716) .. (518,726);
+\draw[Guide] (271,678)--(271,745) (461,678)--(461,745); \draw[dim] (271,682)-- node[fill=white,inner sep=1pt,text=black]{$dx$} (461,682); \draw[direction] (225,712)--(255,712); \draw[direction] (405,712)--(435,712);
+\foreach \x/\n in {271/1,461/2} \node[draw,circle,inner sep=1.5pt,fill=white] at (\x,759) {\n};
+\fill (367,787) circle(2.2pt); \draw[->] (367,787)--(283,738); \draw[->] (367,787)--(450,738); \node[align=center] at (366,811) {Stationary\\observer};
+\foreach \s/\l in {0/dynamic wave,338/kinematic wave} {\begin{scope}[shift={(\s,0)}]
+\draw[Guide] (142,848)--(142,1030) (313,848)--(313,1030); \draw[bank=-60] (142,990)--(313,990); \draw[dim] (142,1009)-- node[fill=white,inner sep=1pt,text=black]{$dx$} (313,1009);
+\foreach \x/\n in {142/1,313/2} \node[draw,circle,inner sep=1.5pt,fill=white] at (\x,1043) {\n}; \node[align=center] at (229,1076) {Observer sees this for\\\l};
+\foreach \y/\t in {875/3\Delta t,912/2\Delta t,951/\Delta t,989/0} \node[right] at (60,\y) {$t=\t$};
+\foreach \y in {875,912,951} \pic at (179,\y) {water level}; \end{scope}}
+\draw[profile] (142,875)--(180,875) .. controls (235,876) and (285,890) .. (313,914) (142,912)--(180,913) .. controls (235,915) and (285,922) .. (313,946) (142,951)--(313,956);
+\foreach \y in {875,912,951} \draw[profile] (480,\y)--(651,\y);
+\end{tikzpicture}

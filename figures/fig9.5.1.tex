@@ -1,0 +1,9 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+\foreach \x in {984,1037,1090,1144,1197,1251,1305} \draw[Guide] (\x,92)--(\x,360); \foreach \y in {145,306} \draw[Guide] (984,\y)--(1305,\y); \draw[thick] (984,92)--(984,360)--(1305,360)--(1305,92);
+\draw[profile] (984,198)--(1305,198) (984,252)--(1305,252); \foreach \x/\y in {1144/198,1197/198,1090/252,1144/252,1197/252} \fill[ForceRed] (\x,\y) circle(2.1pt);
+\tikzset{w/.style={fill=white,inner sep=1pt}}
+\node[w,align=center] at (1011,168) {Time line\\$j+1$}; \draw[->] (1014,184)--(1026,197); \node[w,align=center] at (1011,284) {Time line\\$j$}; \draw[->] (1018,267)--(1029,253);
+\node[w] at (1115,187) {$i,j+1$}; \node[w] at (1237,187) {$i+1,j+1$}; \node[w] at (1062,241) {$i-1,j$}; \node[w] at (1121,263) {$i,j$}; \node[w] at (1226,263) {$i+1,j$}; \draw[dim] (1144,280)-- node[w,text=black]{$\Delta x$} (1197,280);
+\node at (938,98) {Time $t$}; \node[left] at (945,197) {$(j+1)\Delta t$}; \node[left] at (945,252) {$j\Delta t$}; \node[left] at (980,360) {0}; \node[rotate=90] at (956,230) {Upstream boundary}; \node[rotate=90] at (1330,228) {Downstream boundary};
+\node at (984,379) {0}; \node at (1083,379) {$(i-1)\Delta x$}; \node at (1147,379) {$i\Delta x$}; \node at (1215,379) {$(i+1)\Delta x$}; \node at (1305,379) {$L$}; \node at (1166,406) {Distance $x$};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+\draw[->] (929,295)--(929,86); \draw[->] (929,295)--(1153,295); \draw[->] (1273,295)--(1273,86); \draw[->] (1273,295)--(1498,295); \draw[->] (929,636)--(929,430); \draw[->] (929,636)--(1153,636);
+\node[right] at (936,94) {Outflow}; \node[right] at (1279,93) {Outflow}; \node[right] at (936,438) {Storage}; \node at (898,122) {(\emph{b})}; \node at (1241,122) {(\emph{c})}; \node at (897,466) {(\emph{a})};
+\draw[profile] (929,295) .. controls (960,260) and (995,225) .. (1036,203) .. controls (1070,184) and (1105,172) .. (1143,165); \draw[profile] (929,636) .. controls (965,592) and (1000,558) .. (1036,531) .. controls (1070,498) and (1105,475) .. (1143,459); \draw[profile] (1273,295) .. controls (1320,260) and (1370,232) .. (1427,203) .. controls (1450,193) and (1470,185) .. (1489,180);
+\draw[Guide] (929,203)--(1036,203) (929,531)--(1036,531) (1036,303)--(1036,520); \node at (908,203) {$Q$}; \node at (907,531) {$S$}; \node (q) at (1252,205) {$Q$};
+\draw[construction,->] (1036,203)--(q); \draw[construction,->] (1273,203)--(1421,203); \draw[construction,->] (1036,295)--(1036,209); \draw[construction,->] (1036,636)--(1036,537); \draw[construction,->] (1427,295)--(1427,209);
+\node[right] at (1037,283) {$H$}; \node[right] at (1037,622) {$H$}; \foreach \y in {273,613} \node[align=center] at (1137,\y) {Water surface\\elevation}; \node[right,align=center] at (1436,272) {Storage--outflow}; \node[right] at (1502,295) {function};
+\foreach \x/\y in {1036/203,1036/531,1427/203} \fill (\x,\y) circle(1.7pt);
+\draw[decorate,decoration={brace,amplitude=4pt}] (1386,315)--(1475,315); \node at (1407,333) {$\dfrac{2S}{\Delta t}$}; \node at (1440,331) {$+$}; \node at (1464,331) {$Q$};
+\draw[construction,->] (1036,531)--(1407,531)--(1407,356); \draw[construction,->] (1255,217)--(1255,367)--(1464,367)--(1464,345);
+\end{tikzpicture}

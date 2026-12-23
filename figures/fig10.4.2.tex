@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Latex,every node/.style={font=\footnotesize},node distance=6mm]
+\node[circle,draw,semithick,minimum size=6mm] (s) {}; \node[flow box,below=of s] (a) {$k=1$};
+\node[flow box,below=of a] (b) {Start with values of $\bm x^k=(Q_1^k,h_1^k,\ldots,Q_N^k,h_N^k)$\\from initial conditions, previous time step,\\or from an extrapolation procedure.};
+\node[flow box,below=8mm of b] (c) {Solve for the partial derivative terms to define\\the Jacobian coefficient matrix\\using the values for $\bm x^k$};
+\node[flow box,below=of c] (d) {Compute the residuals $RUB^k$, $RC_1^k$,\\$RM_1^k,\ldots,RC_{N-1}^k$, $RM_{N-1}^k$, and\\$RDB^k$ from (10.4.2).};
+\node[flow box,below=of d] (e) {Solve system of equations for\\$dh_i$ and $dQ_i$ using Gaussian elimination.};
+\node[flow box,below=of e] (f) {Determine values of $h_i^{k+1}$ and $Q_i^{k+1}$ using Eqs.\ (10.4.7) and\\(10.4.8); $\bm x^{k+1}=(Q_1^{k+1},h_1^{k+1},\ldots,Q_N^{k+1},h_N^{k+1})$.};
+\node[flow box,diamond,aspect=2,inner sep=0pt,below=of f] (g) {Convergence:\\$|\bm x^{k+1}-\bm x^k|<\epsilon\,?$};
+\node[circle,draw,semithick,minimum size=6mm,below=8mm of g] (t) {}; \node[below=1mm of t] {Ready to start next time step.}; \node[flow box,right=18mm of g] (h) {$k=k+1$};
+\foreach \x/\y in {s/a,a/b,b/c,c/d,d/e,e/f,f/g} \draw[->] (\x)--(\y); \draw[->] (g)--node[right]{Yes}(t); \draw[->] (g)--node[above,pos=.35]{No}(h); \draw[->] (h.north) |- ($(b.south)!.5!(c.north)$);
+\end{tikzpicture}

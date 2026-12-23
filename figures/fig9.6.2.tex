@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Latex,every node/.style={font=\footnotesize},node distance=6mm,dec/.style={flow box,diamond,aspect=1.8,inner sep=1pt}]
+\node[flow box] (a) {Compute initial conditions defined by\\baseflow, time $t=0$ on time line $j=1$.};
+\node[flow box,below=8mm of a] (b) {Apply Courant condition (9.5.11) to each\\grid point on time line, and choose the\\smallest: $\Delta t=\min\Delta t_i$.};
+\node[flow box,below=of b] (c) {Advance to next time step:\\$t=t+\Delta t,\ j=j+1$.};
+\node[flow box,below=of c] (d) {Use inflow hydrograph to determine\\discharge $Q_1^{j+1}$ at upstream boundary, $i=1$.};
+\node[flow box,below=8mm of d] (e) {Increment to next interior point $(i+1)$ on time line $j+1$,\\$x=x+\Delta x$. Solve for the discharge\\$Q_{i+1}^{j+1}$ using Eq.\ (9.6.7).};
+\node[dec,below=of e] (f) {Downstream\\discharge\\computed?}; \node[dec,below=7mm of f] (g) {Last time\\step?}; \node[flow box,rounded corners=3pt,right=14mm of g] (h) {Stop};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[->] (\x)--(\y); \draw[->] (f)-- node[left]{Yes} (g); \draw[->] (g)-- node[below]{Yes} (h);
+\draw[->] (f.west)-- node[above,pos=.35]{No} ++(-3.2,0) |- ($(d.south)!.5!(e.north)$); \draw[->] (g.west)-- node[above,pos=.2]{No} ++(-4.6,0) |- ($(a.south)!.5!(b.north)$);
+\end{tikzpicture}

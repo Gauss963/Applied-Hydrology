@@ -1,0 +1,5 @@
+\begin{tikzpicture}[>=Latex,px=.0215,every node/.style={font=\footnotesize}]
+\foreach \i in {1,...,10} {\pgfmathsetmacro\Y{83.2+31.8*\i} \pgfmathtruncatemacro\D{10000-1000*\i} \draw[Guide] (241,\Y)--(365,\Y); \node at (399,\Y) {\i}; \node[left] at (505,\Y) {\D};}
+\draw[BodyBlue,semithick] (262,115)--(262,401) (345,115)--(345,401); \draw[direction,->] (303,132)--(303,193); \node at (399,92) {Station}; \node at (488,92) {Distance (ft)};
+\node[right] at (530,115) {Upstream boundary}; \node[right] at (530,401) {Downstream boundary}; \draw (184,115)--(206,115) (184,147)--(206,147); \draw[dim,<->] (195,115)--(195,147); \node[left] at (170,131) {$\Delta x=1000$ ft};
+\end{tikzpicture}

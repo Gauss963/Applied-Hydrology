@@ -1,0 +1,12 @@
+\begin{tikzpicture}[px=.0215,every node/.style={font=\footnotesize}]
+\foreach \y in {222,416,609} {\draw[->] (898,\y)--(898,\y-140); \draw[->] (898,\y)--(1208,\y) node[right] {$t$}; \node[left] at (896,\y-122) {$Q$};}
+\foreach \y in {0,194} \draw[ForceRed,line width=.95pt] (898,222+\y) .. controls (925,200+\y) and (920,98+\y) .. (954,98+\y) .. controls (990,98+\y) and (980,212+\y) .. (1056,220+\y);
+\draw[profile] (944,222) .. controls (985,205) and (990,142) .. (1034,142) .. controls (1085,142) and (1105,205) .. (1182,219);
+\draw[profile,dashed] (898,415) .. controls (935,400) and (945,334) .. (988,334) .. controls (1040,334) and (1060,402) .. (1148,411);
+\draw[profile,dashed] (898,608) .. controls (935,592) and (945,527) .. (988,527) .. controls (1040,527) and (1060,597) .. (1140,605);
+\draw[profile] (944,609) .. controls (985,592) and (990,527) .. (1037,527) .. controls (1085,527) and (1105,597) .. (1193,606);
+\foreach \a/\b/\ya/\yb/\yd in {955/1037/173/185/236,957/992/367/374/427,993/1038/576/576/620} {\fill (\a,\ya) circle(1.7pt) (\b,\yb) circle(1.7pt); \draw[construction] (\a,\ya)--(\a,\yd-3) (\b,\yb)--(\b,\yd-3); \draw[Guide] (\a,\yd-7)--(\a,\yd+7) (\b,\yd-7)--(\b,\yd+7); \draw[dim] (\a,\yd)--(\b,\yd);}
+\draw[Guide] (898,613)--(898,627) (944,613)--(944,627); \draw[dim] (898,620)--(944,620);
+\node[right] at (988,98) {Inflow}; \draw[->] (988,100)--(974,110); \node[right] at (1066,128) {Outflow}; \draw[->] (1067,129)--(1055,140); \node[right] at (998,295) {Inflow}; \draw[->] (998,297)--(977,305); \node[right] at (1095,535) {Outflow}; \draw[->] (1095,537)--(1081,547);
+\node[right] at (1006,257) {Time of flood movement}; \draw[->] (1006,256) .. controls (998,254) .. (996,239); \node[right] at (985,449) {Time of redistribution}; \draw[->] (985,448) .. controls (977,446) .. (975,430); \node at (988,647) {Time of translation}; \draw[->] (925,640)--(921,623); \draw[->] (1012,640)--(1016,623);
+\end{tikzpicture}

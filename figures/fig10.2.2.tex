@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Latex,px=.0225,every node/.style={font=\footnotesize}]
+\draw[->] (140,364)--(140,89); \draw[->] (140,364)--(515,364); \node[rotate=90] at (72,233) {Time $t$}; \node at (320,404) {Distance $x$};
+\draw (140,181)--(131,181) (140,272)--(131,272) (265,364)--(265,372) (391,364)--(391,372); \node[left] at (131,181) {$j+1$}; \node[left] at (131,272) {$j$}; \node[below] at (265,372) {$i$}; \node[below] at (391,372) {$i+1$};
+\draw[profile] (265,181) rectangle (391,272); \draw (265,155)--(265,181) (391,155)--(391,181) (328,168)--(328,286) (253,221)--(425,221) (234,272)--(265,272) (234,181)--(265,181) (391,181)--(425,181) (391,272)--(425,272) (265,272)--(265,297) (391,272)--(391,297);
+\foreach \x/\y in {265/181,391/181,265/272,391/272,328/221} \fill[ForceRed] (\x,\y) circle(1.8pt); \node[right] at (331,212) {M};
+\node[left] at (262,165) {3583 cfs}; \node[right] at (394,166) {3470 cfs}; \node[left] at (262,290) {3500 cfs}; \node[right] at (394,290) {3386 cfs};
+\draw[dim,<->] (236,181)--(236,272); \node[fill=white,inner sep=1pt] at (226,233) {$\Delta t=1$ h}; \draw[dim,<->] (421,181)--(421,221); \draw[dim,<->] (421,221)--(421,272); \node[right] at (424,201) {$(1-\theta)\Delta t$}; \node[right] at (424,247) {$\theta\,\Delta t$};
+\draw[dim,<->] (265,261)--node[fill=white,inner sep=.8pt,font=\scriptsize]{$0.5\Delta x$}(328,261); \draw[dim,<->] (328,261)--node[fill=white,inner sep=.8pt,font=\scriptsize]{$0.5\Delta x$}(391,261); \draw[dim,<->] (265,291)--(391,291); \node at (332,309) {$\Delta x=1000$ ft};
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+\draw[Guide,thick] (1222,187)--(1222,688) (972,437)--(1472,437);
+% circle of operations, centre (1222,437) radius 342
+\foreach \a/\b in {78/10,-15/-72,252/196,170/102} \draw[->,semithick] (1222,437) ++(\a:342*.0205cm) arc[start angle=\a,end angle=\b,radius=342*.0205cm];
+\node at (1222,100) {$\displaystyle\lim_{\Delta t\to0}h(t)=u(t)$}; \node[rotate=90] at (1562,446) {$\displaystyle g(t)=\int_0^t u(l)\,dl$};
+\node at (1222,768) {$\displaystyle h(t)=\frac1{\Delta t}[g(t)-g(t-\Delta t)]$}; \node[rotate=90] at (880,440) {$U_n=h(n\,\Delta t)$};
+% (a)
+\node at (1384,219) {(\emph{a})\enspace Impulse response, $u(t)$};
+\draw[->] (1301,367)--(1301,238); \draw[->] (1301,367)--(1430,367) node[right] {Time}; \draw[ForceRed,line width=2.4pt] (1301,366)--(1301,275);
+\node[right] at (1345,265) {Unit Input}; \draw[->] (1346,267)--(1306,282); \node[left] at (1294,301) {$u(t)$}; \node[left] at (1294,367) {0}; \node[below] at (1299,370) {0};
+\begin{scope} \clip (1301,367) rectangle (1376,300); \path[pattern=north east lines,pattern color=BodyBlue] (1301,367) .. controls (1325,360) and (1326,310) .. (1343,310) .. controls (1365,310) and (1352,364) .. (1408,367)--cycle; \end{scope}
+\begin{scope} \clip (1356,367) rectangle (1376,300); \path[pattern=north west lines,pattern color=ForceRed] (1301,367) .. controls (1325,360) and (1326,310) .. (1343,310) .. controls (1365,310) and (1352,364) .. (1408,367)--cycle; \end{scope}
+\draw[profile] (1301,367) .. controls (1325,360) and (1326,310) .. (1343,310) .. controls (1365,310) and (1352,364) .. (1408,367);
+\node[right] at (1392,322) {Output $u(t)$}; \draw[->] (1394,325)--(1376,353); \node[below] at (1376,369) {$t$};
+\draw[construction] (1356,367)--(1356,622) (1376,385)--(1376,594); \draw[->] (1338,399)--(1356,399); \draw[->] (1394,399)--(1376,399); \node[fill=white,inner sep=.8pt] at (1366,410) {$\Delta t$};
+% (b)
+\draw[->] (1301,651)--(1301,525); \draw[->] (1301,651)--(1430,651) node[right] {Time}; \draw[ForceRed,line width=1.8pt] (1301,650)--(1301,575)--(1425,575);
+\node[left] at (1294,556) {$g(t)$}; \node[left] at (1294,575) {1}; \node[left] at (1294,651) {0}; \node[below] at (1299,653) {0}; \node[below] at (1376,653) {$t$};
+\draw[profile] (1301,651) .. controls (1350,648) and (1352,622) .. (1367,606) .. controls (1382,585) and (1395,576) .. (1415,575);
+\fill (1356,623) circle(1.6pt) (1375,594) circle(1.6pt); \draw (1356,623)--(1375,623)--(1375,594); \node at (1368,635) {$\Delta t$}; \node[right] at (1377,609) {$g(t)-g(t-\Delta t)$};
+\node at (1327,556) {Input}; \draw[->] (1344,559)--(1353,572); \node[right] at (1394,556) {Output $g(t)$}; \draw[->] (1395,559)--(1379,586);
+\node[align=center] at (1369,703) {(\emph{b})\enspace Step response\\$g(t)$};
+% (c)
+\draw[->] (1021,650)--(1021,520); \draw[->] (1021,650)--(1148,650) node[right] {Time}; \draw[ForceRed,semithick] (1021,558) rectangle (1041,540); \node at (1031,549) {1};
+\draw[->] (1003,565)--(1021,565); \draw[->] (1059,565)--(1041,565); \node[below,inner sep=1pt] at (1031,559) {$\Delta t$}; \node[right] at (1080,555) {Input}; \draw[->] (1080,555)--(1044,549);
+\draw[profile] (1021,650) .. controls (1045,640) and (1045,593) .. (1061,593) .. controls (1082,593) and (1066,645) .. (1137,650); \fill (1077,620) circle(1.6pt);
+\node[right] at (1105,610) {Output $h(t)$}; \draw[->] (1106,612)--(1081,619); \node[left] at (1014,586) {$h(t)$}; \node[left] at (1014,650) {0}; \node[below] at (1021,653) {0}; \node[below] at (1077,653) {$t$};
+\node[align=center] at (1080,702) {(\emph{c})\enspace Pulse response\\$h(t)$};
+% (d)
+\node[align=center] at (1088,226) {(\emph{d})\enspace Discrete pulse\\\qquad response, $U_n$};
+\draw[->] (1021,367)--(1021,238); \draw[->] (1021,367)--(1148,367); \node[right,align=left] at (1150,367) {Time\\index}; \draw[ForceRed,semithick] (1021,273) rectangle (1041,255); \node at (1031,264) {1};
+\draw[->] (1003,281)--(1021,281); \draw[->] (1059,281)--(1041,281); \node[below,inner sep=1pt] at (1031,274) {$\Delta t$}; \node[right] at (1080,275) {Input}; \draw[->] (1080,274)--(1044,264);
+\draw[construction] (1077,333)--(1077,620);
+\draw[BodyBlue,dashed,semithick] (1021,367) .. controls (1045,355) and (1045,308) .. (1063,308) .. controls (1080,308) and (1070,362) .. (1130,366);
+\foreach \x/\y in {1021/366,1039/353,1058/312,1077/333,1095/356,1113/363,1131/366} {\draw[thin] (\x,367)--(\x,\y); \fill[BodyBlue] (\x,\y) circle(1.7pt);}
+\node[right] at (1106,319) {Output $U_n$}; \draw[->] (1107,321)--(1081,331); \node[left] at (1012,301) {$U_n$}; \node[left] at (1014,367) {0}; \foreach \x/\t in {1020/0,1039/1,1062/2\ldots} \node[below] at (\x,369) {\t};
+\end{tikzpicture}

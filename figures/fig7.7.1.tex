@@ -1,0 +1,14 @@
+\begin{tikzpicture}[px]
+\draw[->] (123,1028)--(123,800); \draw[->] (123,1028)--(350,1028); \node[rotate=90] at (73,915) {Discharge per unit area}; \node at (237,1071) {Time}; \node at (214,1099) {(\emph{a})};
+\draw[pattern=north west lines,pattern color=ForceRed!80] (123,858) rectangle (143,829); \draw[Guide] (143,810)--(143,827) (132,843)--(132,915); \draw[->] (105,818)--(123,818); \draw[->] (162,818)--(143,818); \node[right] at (162,818) {$t_r$}; \node[inner sep=0pt,fill=white] at (132,843) {\scriptsize$+$};
+\draw[profile] (123,1024) .. controls (150,1010) and (163,923) .. (195,923) .. controls (222,923) and (235,1010) .. (318,1028);
+\draw[Guide] (195,890)--(195,915); \draw[<->] (132,903)-- node[fill=white,inner sep=1pt]{$t_p$} (195,903); \draw (113,920)--(123,920); \node[left] at (112,920) {$q_p$};
+\begin{scope}[xshift=.4cm]
+\draw[->] (441,1028)--(441,800); \draw[->] (441,1028)--(670,1028); \node[rotate=90] at (383,915) {Discharge per unit area}; \node at (543,1071) {Time}; \node at (534,1099) {(\emph{b})};
+\draw[pattern=north west lines,pattern color=ForceRed!80] (441,858) rectangle (479,829); \draw[Guide] (479,810)--(479,827) (460,843)--(460,915); \draw[->] (423,818)--(441,818); \draw[->] (499,818)--(479,818); \node[right] at (499,818) {$t_R$}; \node[inner sep=0pt,fill=white] at (460,843) {\scriptsize$+$};
+\draw[profile] (441,1024) .. controls (492,1000) and (478,918) .. (523,918) .. controls (567,918) and (560,1005) .. (637,1028);
+\draw[Guide] (523,890)--(523,912); \draw[<->] (460,903)-- node[fill=white,inner sep=1pt]{$t_{pR}$} (523,903); \draw (431,920)--(441,920); \node[left] at (430,920) {$q_{pR}$};
+\draw[<->] (490,959)-- node[fill=white,inner sep=.5pt]{$W_{75}$} (566,959); \draw[<->] (480,986)-- node[fill=white,inner sep=.5pt]{$W_{50}$} (583,986);
+\draw[Guide] (441,1034)--(441,1051) (639,1034)--(639,1051); \draw[<->] (441,1043)-- node[fill=white,inner sep=1pt]{$t_b$} (639,1043);
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Type I: x=10+3y; Types II and III: x=10+3(1-exp(-ky))/k, k=-0.183 and 0.22 (fitted to the printed curves).
+\begin{tikzpicture}[>=Latex,every node/.append style={font=\footnotesize}]
+\begin{axis}[book axis,axis lines=left,axis line style={-},scale only axis,width=8.6cm,height=6.4cm,xmin=-2,xmax=6.2,ymin=0,ymax=31.5,xtick={-2,...,6},ytick={0,5,...,30},xlabel={Reduced variate, $y$},ylabel={Variate, $x$},clip=false,every node/.append style={font=\footnotesize}]
+\addplot[profile,line width=1.4pt,domain=-2:6,samples=2] {10+3*x};
+\addplot[profile,ForceRed,domain=-2:4.5,samples=50] {10+3*(exp(.183*x)-1)/.183};
+\addplot[profile,FieldTeal,domain=-2:6,samples=50] {10+3*(1-exp(-.22*x))/.22};
+\draw[construction] (axis cs:-2,10)--(axis cs:0,10)--(axis cs:0,0); \node[above] at (axis cs:-1.2,10) {$x=u$}; \node at (axis cs:-.9,23.6) {$y=\dfrac{x-u}{\alpha}$};
+\node[left] at (axis cs:3.9,30) {Type II}; \node[right] at (axis cs:5.4,24.4) {Type I}; \node[right] at (axis cs:5.4,17.9) {Type III};
+\draw (axis cs:0.3665,4.8)--(axis cs:4.6001,4.8) node[right]{$T$};
+\draw (axis cs:0.3665,4.8)--(axis cs:0.3665,4.1); \node[below] at (axis cs:0.3665,4.1) {\strut 2}; \draw (axis cs:1.4999,4.8)--(axis cs:1.4999,4.1); \node[below] at (axis cs:1.4999,4.1) {\strut 5}; \draw (axis cs:2.2504,4.8)--(axis cs:2.2504,4.1); \node[below] at (axis cs:2.2504,4.1) {\strut 10}; \draw (axis cs:2.9702,4.8)--(axis cs:2.9702,4.1); \node[below] at (axis cs:2.9702,4.1) {\strut 20}; \draw (axis cs:3.9019,4.8)--(axis cs:3.9019,4.1); \node[below] at (axis cs:3.9019,4.1) {\strut 50}; \draw (axis cs:4.6001,4.8)--(axis cs:4.6001,4.1); \node[below] at (axis cs:4.6001,4.1) {\strut\rlap{\kern-.8em 100 yr}};
+\end{axis}
+\end{tikzpicture}

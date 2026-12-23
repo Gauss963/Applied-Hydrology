@@ -1,0 +1,9 @@
+\begin{tikzpicture}[px=.0225]
+\draw[->] (911,318)--(911,88); \draw[->] (911,318)--(1254,318); \node[rotate=90] at (891,203) {Direct runoff}; \node at (1069,340) {Time};
+\draw[profile] (911,318) .. controls (945,262) and (965,202) .. (993,202) .. controls (1015,202) and (1022,233) .. (1046,233) .. controls (1085,233) and (1084,144) .. (1121,144) .. controls (1158,144) and (1172,260) .. (1225,318);
+\draw[ForceRed,dashed,semithick] (917,314) .. controls (955,268) and (965,206) .. (995,205) .. controls (1015,204) and (1028,222) .. (1048,222) .. controls (1090,222) and (1098,146) .. (1131,146) .. controls (1165,146) and (1172,255) .. (1220,316);
+\node[right] at (930,110) {$\epsilon_n=Q_n-\hat Q_n$}; \node[align=center] at (975,172) {Observed DRH\\$Q_n$}; \draw[->] (976,190)--(983,201);
+\node[right,align=center] at (1190,200) {Estimated DRH\\$\hat Q_n$}; \draw[->] (1197,196)--(1178,213);
+\node (t) at (1101,113) {$\theta_n$}; \draw[->] (1102,126)--(1102,153); \draw[->] (1102,200)--(1102,178); \node[align=left] at (1115,230) {$\theta_n=\epsilon_n$\\$\beta_n=0$};
+\node at (1070,193) {$\beta_n$}; \draw[->] (1059,194) .. controls (1049,196) and (1047,204) .. (1047,220); \draw[->] (1047,263)--(1047,236); \node[align=left] at (1052,288) {$\beta_n=-\epsilon_n$\\$\theta_n=0$};
+\end{tikzpicture}

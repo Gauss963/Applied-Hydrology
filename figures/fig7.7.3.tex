@@ -1,0 +1,13 @@
+% Contours traced from the scan.
+\begin{tikzpicture}[px=.0225]
+\begin{scope}[BodyBlue,line width=1.2pt] \clip (130,110) rectangle (497,344);
+\draw plot[smooth] coordinates {(130,238)(145,216)(155,190)(163,155)(169,108)}; \draw plot[smooth] coordinates {(130,298)(155,268)(176,235)(192,200)(205,160)(214,108)};
+\draw plot[smooth] coordinates {(130,337)(165,305)(195,265)(220,222)(243,172)(267,108)}; \draw plot[smooth] coordinates {(204,346)(235,300)(262,250)(285,200)(301,155)(315,108)};
+\draw plot[smooth] coordinates {(260,346)(290,300)(318,250)(340,205)(358,155)(372,108)}; \draw plot[smooth] coordinates {(313,346)(345,297)(372,255)(397,212)(425,160)(446,108)};
+\draw plot[smooth] coordinates {(361,346)(400,295)(425,260)(450,222)(475,175)(499,135)}; \draw plot[smooth] coordinates {(420,346)(455,315)(475,295)(499,271)};
+\end{scope}
+\draw (130,110) rectangle (497,344); \foreach \i/\t in {0/0.01,1/0.03,2/0.05,3/0.07,4/0.09,5/0.11,6/0.13,7/0.15,8/0.17} {\draw (130+45.875*\i,344)--++(0,6); \node[below,font=\footnotesize] at (130+45.875*\i,350) {\t};}
+\foreach \v in {0,20,...,100} {\draw (130,344-2.34*\v)--++(-8,0); \node[left,font=\footnotesize] at (122,344-2.34*\v) {\v};}
+\begin{scope}[every node/.style={font=\footnotesize,fill=white,inner sep=1pt}] \node at (158,178) {0.60}; \node at (197,192) {0.70}; \node at (236,202) {0.80}; \node at (279,215) {0.90}; \node at (322,230) {$\Phi=1.00$}; \node at (375,249) {1.10}; \node at (419,273) {1.20}; \node at (470,309) {1.30}; \end{scope}
+\node[right] at (145,93) {Use 0.60}; \draw[->] (144,97)--(138,128); \node at (306,390) {Main channel Manning $n$ value}; \node[rotate=90,font=\footnotesize] at (76,227) {Watershed impervious cover in percent};
+\end{tikzpicture}

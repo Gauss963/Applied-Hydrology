@@ -1,0 +1,7 @@
+% Curve traced from the scan (the book gives no data).
+\begin{tikzpicture}
+\begin{axis}[book axis,scale only axis,axis lines=left,axis line style={-},clip=false,xmin=0,ymin=0,xlabel={Distance downstream of dam (mi)},legend columns=2,legend style={at={(.5,-.3)},anchor=north,column sep=6pt},ymin=4600,ymax=5100,xmax=60,width=5.6cm,height=8cm,xtick={0,10,...,60},ytick={4600,4700,...,5100},minor y tick num=1,ylabel={Elevation (ft)},legend style={at={(.5,-.17)}},yticklabel style={/pgf/number format/1000 sep=}]
+\addplot[ForceRed,only marks,mark=*,mark size=1.7pt,mark options={fill=white}] coordinates {(0.0,5094) (3.9,5030) (9.0,4950) (12.5,4891) (16.1,4847) (19.4,4839) (21.9,4831) (28.8,4806) (32.9,4783) (37.0,4774) (41.1,4765) (43.9,4744) (49.7,4714) (51.2,4680) (59.4,4616)}; \addlegendentry{Observed}
+\addplot[BodyBlue,semithick,smooth,tension=.5] coordinates {(0.0,5096) (4.1,5031) (9.0,4950) (12.5,4891) (16.1,4851) (19.8,4839) (23.0,4830) (28.0,4810) (31.8,4791) (35.9,4783) (40.4,4770) (44.5,4749) (49.2,4718) (51.2,4682) (55.3,4649) (59.4,4618)}; \addlegendentry{Computed}
+\end{axis}
+\end{tikzpicture}

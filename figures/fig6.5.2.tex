@@ -1,2 +1,31 @@
-% Reproduced from the scan.
-\includegraphics[width=.88\textwidth]{figures/fig6.5.2.png}
+% Schematic telemetry map redrawn; positions read from the scan.
+\begin{tikzpicture}[px=.0088,>=Latex,every node/.style={font=\scriptsize,inner sep=1pt},
+ ant/.pic={\draw[line width=.35pt] (0,0)--(0,-20) (-8,-13)--(12,-13) (6,-17)--(6,-9); \draw[line width=.35pt,-{Latex[length=1.1mm]}] (10,-13)--(24,-13);},
+ rtu/.pic={\fill[Guide] (-20,20)--(20,20)--(0,-20)--cycle; \pic at (0,-18) {ant};},
+ rep/.pic={\draw[fill=white] (-20,-20) rectangle (20,20); \pic at (0,-20) {ant};},
+ mic/.pic={\draw[line width=.45pt] (-20,32)--(-20,18)--(0,-22)--(20,18)--(20,32) (-20,18)--(20,18) (-14,6)--(14,6) (-8,-6)--(8,-6); \draw[line width=.45pt] (3,-38) arc[start angle=-60,end angle=-270,radius=7]; \draw[line width=.4pt,-{Latex[length=1.1mm]}] (-8,-31)--(-34,-31); \draw[line width=.4pt,-{Latex[length=1.1mm]}] (-26,-31)--(-50,-31);},
+ uhf/.style={line width=.7pt,dash pattern=on 0pt off 3pt,line cap=round}, mw/.style={dashed,line width=.5pt}, solid link/.style={line width=.4pt}]
+\draw[BodyBlue,line width=1.5pt] plot[smooth] coordinates {(128,20) (210,60) (290,101)};
+\draw[BodyBlue,line width=1.5pt] plot[smooth] coordinates {(335,124) (361,142) (460,193) (540,258) (636,345) (705,435) (785,555) (842,687) (862,820) (868,930) (885,1050) (905,1135) (951,1240) (1016,1348) (1082,1452) (1165,1560) (1262,1668) (1325,1737)};
+\draw[BodyBlue,line width=1.5pt] plot[smooth] coordinates {(595,68) (594,105) (582,146)};
+\draw[BodyBlue,line width=1.5pt] plot[smooth] coordinates {(18,496) (108,430) (258,362) (316,347)};
+\draw[BodyBlue,line width=1.5pt] plot[smooth] coordinates {(408,330) (490,312) (573,293)};
+\draw[BodyBlue,line width=1.5pt] plot[smooth] coordinates {(18,798) (100,750) (203,740) (265,730) (340,663) (434,618) (560,540) (674,516) (740,527) (787,553)};
+\draw[BodyBlue,line width=1.5pt] plot[smooth] coordinates {(460,776) (560,773) (683,750) (760,720) (842,687)};
+\draw[BodyBlue,line width=1.5pt] plot[smooth] coordinates {(177,1051) (270,1030) (350,1021) (503,978) (600,940) (680,912) (780,872) (862,874)};
+\draw[uhf] (677,86)--(800,115);\draw[uhf] (398,144)--(800,122);\draw[uhf] (525,280)--(790,153);\draw[uhf] (848,153)--(920,177);\draw[uhf] (955,236)--(1065,256);\draw[uhf] (135,452)--(318,722);\draw[uhf] (275,395)--(347,720);\draw[uhf] (436,632)--(385,718);\draw[uhf] (620,362)--(570,625);\draw[uhf] (572,700)--(505,935);\draw[uhf] (585,700)--(685,868);\draw[uhf] (781,684)--(738,975);\draw[uhf] (755,1068)--(885,1095);\draw[uhf] (760,1050)--(800,1036);\draw[uhf] (985,1210)--(1130,1243);\draw[uhf] (1052,1312)--(1160,1312);\draw[uhf] (1158,1318)--(1115,1412);\draw[uhf] (1198,1532)--(1312,1568);\draw[uhf] (1312,1575)--(1290,1628);
+\draw[solid link] (675,551)--(582,625);\draw[solid link] (702,600)--(600,638);\draw[solid link] (598,690)--(670,717);\draw[solid link] (233,767)--(344,794);
+\draw[mw] (1125,330)--(738,1045) (377,805)--(708,1047) (1203,1316)--(1311,1555);
+\draw[mw] (719,1138) .. controls (725,1230) and (800,1280) .. (905,1280)--(1163,1280);
+\draw (554,1054) rectangle (873,1136);
+\pic at (636,67) {rtu};\node[right] at (666,62) {Mullin};\pic at (361,125) {rtu};\node[left] at (330,115) {Winchell};\pic at (490,310) {rtu};\node[] at (490,358) {San Saba};\pic at (258,363) {rtu};\node[] at (256,298) {Brady};\pic at (108,426) {rtu};\node[] at (113,362) {Menard};\pic at (636,340) {rtu};\node[right] at (672,342) {Red Bluff};\pic at (674,523) {rtu};\node[] at (670,460) {Llano};\pic at (434,615) {rtu};\node[] at (436,552) {Mason};\pic at (203,741) {rtu};\node[] at (201,679) {Junction};\pic at (683,748) {rtu};\node[fill=white] at (683,801) {Kingsland};\pic at (680,907) {rtu};\pic at (503,975) {rtu};\node[left] at (475,965) {Fredericksburg};\pic at (808,1005) {rtu};\pic at (910,1131) {rtu};\node[] at (821,1116) {Austin};\pic at (951,1234) {rtu};\node[left] at (920,1227) {Bastrop};\pic at (1016,1343) {rtu};\node[left] at (985,1338) {La Grange};\pic at (1082,1449) {rtu};\node[left] at (1037,1447) {Columbus};\pic at (1165,1554) {rtu};\node[left] at (1131,1554) {Wharton};\pic at (1262,1662) {rtu};\node[left] at (1215,1661) {Bay City};
+\pic at (820,131) {rep};\pic at (921,215) {rep};\pic at (567,668) {rep};\pic at (1125,285) {mic};\pic at (376,762) {mic};\pic at (763,630) {mic};\pic at (721,1097) {mic};\pic at (1185,1278) {mic};\pic at (1370,1598) {mic};
+\node[align=center,fill=white] at (559,182) {PECAN\\BAYOU};\node[align=center,fill=white] at (362,344) {SAN\\SABA\\RIVER};\node[align=center] at (893,561) {COLORADO\\RIVER};\node[align=center] at (472,730) {SANDY\\CREEK};\node[align=center] at (108,820) {LLANO\\RIVER};\node[align=center] at (145,1002) {PEDERNALES\\RIVER};\node[align=center,fill=white] at (601,880) {Johnson\\City};\node[align=center,fill=white] at (735,996) {Bull\\Creek};\node[align=center] at (612,1096) {\itshape Control\\\itshape Center};\node[align=center] at (1390,1788) {\itshape Gulf\\\itshape of\\\itshape Mexico};\node[left] at (466,226) {COLORADO RIVER};\node[left] at (1128,1607) {COLORADO RIVER};
+\draw[line width=.8pt] (645,396)--(713,396);\node[right,font=\scriptsize\itshape] at (729,396) {Buchanan Dam};\draw[line width=.8pt] (670,429)--(738,429);\node[right,font=\scriptsize\itshape] at (755,429) {Inks Dam};\draw[line width=.8pt] (817,730)--(885,730);\node[right,font=\scriptsize\itshape] at (895,730) {Wirtz Dam};\draw[line width=.8pt] (824,760)--(892,760);\node[right,font=\scriptsize\itshape] at (906,760) {Starcke Dam};\draw[line width=.8pt] (832,918)--(900,918);\node[right,font=\scriptsize\itshape] at (918,918) {Mansfield Dam};\draw[line width=.8pt] (839,949)--(907,949);\node[right,font=\scriptsize\itshape] at (922,949) {Tom Miller Dam};\draw[line width=.8pt] (844,979)--(912,979);\node[right,font=\scriptsize\itshape] at (936,979) {Longhorn Dam};
+\draw[FieldTeal,line width=.9pt] (1243,1816)--(1272,1793)--(1325,1737)--(1406,1667); \draw[FieldTeal,line width=.4pt] (1289,1792)--(1374,1703) (1316,1773)--(1357,1733);
+\pic at (141,1498) {rep}; \pic at (141,1580) {rtu}; \pic at (141,1660) {mic};
+\draw[uhf] (103,1741)--(160,1741); \draw[mw] (103,1805)--(163,1805);
+\foreach \y/\t in {1497/Repeater,1578/Remote terminal unit,1675/Microwave station,1740/UHF radio transmission,1805/Microwave transmission} \node[right] at (183,\y) {\t};
+\draw (103,1930)--(103,1951) (103,1941)--(691,1941) (691,1930)--(691,1951);
+\node at (103,1909) {0}; \node at (691,1909) {100}; \node at (396,1972) {miles};
+\end{tikzpicture}

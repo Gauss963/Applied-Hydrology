@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Latex,px=.0086,every node/.style={font=\footnotesize}]
+\fill[BodyBlue!8] (167,1103)--(377,305)--(974,305)--(1062,623)--(545,623)--cycle; \fill[pattern={Lines[angle=-45,distance=9pt,line width=.4pt]},pattern color=BodyBlue] (167,1103)--(377,305)--(974,305)--(1062,623)--(545,623)--cycle;
+\draw[BodyBlue,thick] (167,1103)--(377,305)--(974,305)--(1199,1103); \draw[ForceRed,thick] (167,1103)--(545,623)--(1157,623)--(1512,1103);
+\draw[->] (167,1103)--(167,38); \draw[->] (167,1103)--(1597,1103);
+\begin{scope}[dashed] \draw (167,305)--(377,305)--(377,1103) (167,623)--(545,623)--(545,1103) (974,305)--(974,1103) (1062,623)--(1062,1103); \end{scope}
+\draw (167,167) rectangle (974,197); \foreach \x in {235,308,383,456,530,604,679,754,828,903} \draw (\x,167)--(\x,197); \draw (974,122)--(974,224);
+\begin{scope}[<->,every node/.append style={midway,fill=white,inner sep=2pt}] \draw (167,137)--(974,137) node{$T_d$}; \draw (974,1202)--(1199,1202) node{$T_p$}; \draw (1062,1137)--(1199,1137) node{$\alpha T_p$}; \end{scope}
+\draw (974,1133)--(974,1235) (1062,1103)--(1062,1150) (1199,1103)--(1199,1232);
+\node[left] at (160,305) {$Q_p$}; \node[left] at (160,623) {$Q_A$}; \node[below] at (377,1108) {$T_p$}; \node[below] at (545,1108) {$\gamma T_p$}; \node at (735,1202) {Time}; \node[rotate=90] at (55,612) {Discharge};
+\node[fill=white,align=center,inner sep=2pt] at (677,440) {Volume of storage\\$V_s$}; \node[right] at (1168,612) {$Q_A=\alpha Q_p$};
+\draw[->,thick] (1155,360)--(1012,400); \node[right,align=center] at (1150,366) {Inflow hydrograph\\(developed conditions)}; \draw[->,thick] (1413,704)--(1256,746); \node[right,align=center] at (1415,712) {Outflow hydrograph\\(volume $=V_r$)};
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% k = 3 h, Delta t = 2 h; curves from the formulas of Example 7.2.1.
+\begin{tikzpicture}
+\begin{axis}[book axis,width=9cm,height=5.6cm,scale only axis,axis lines=left,axis line style={-},xmin=0,xmax=10,ymin=0,ymax=1,xtick={0,2,...,10},ytick={0,.2,.4,.6,.8,1},yticklabels={0,0.2,0.4,0.6,0.8,1.0},xlabel={Time (h)},ylabel={Output rate},clip=false,samples=80]
+\addplot[BodyBlue,domain=0:10]{1-exp(-x/3)};
+\addplot[ForceRed,domain=0:10]{exp(-x/3)/3};
+\addplot[FieldTeal,domain=0:2]{(1-exp(-x/3))/2}; \addplot[FieldTeal,domain=2:10]{exp(-x/3)*(exp(2/3)-1)/2};
+\begin{scope}[every node/.style={font=\footnotesize}]
+\node[right,align=center] (a) at (axis cs:5,.6) {Step response function\\$g(t)=1-e^{-t/k}$}; \draw[->] (axis cs:5,.63)--(axis cs:3.1,.64);
+\node[right] at (axis cs:4.1,.4) {Pulse response function $h(t)$ for $\Delta t=2$ h}; \draw[->] (axis cs:4.1,.4)--(axis cs:2.3,.225);
+\node[right,align=center] at (axis cs:6,.225) {Impulse response function\\$u(t)=\frac1ke^{-t/k}$}; \draw[->] (axis cs:6,.25)--(axis cs:4.3,.082);
+\end{scope}
+\end{axis}
+\end{tikzpicture}

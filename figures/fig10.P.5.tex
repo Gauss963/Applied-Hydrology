@@ -1,0 +1,5 @@
+\begin{tikzpicture}
+\begin{axis}[book axis,width=6.6cm,height=4.4cm,scale only axis,axis lines=left,xmin=0,xmax=6.6,ymin=0,ymax=235,clip=false,xtick={0,...,6},ytick={0,100,200},minor y tick num=1,xlabel={Time (h)},ylabel={Discharge (cfs)}]
+\addplot[BodyBlue,very thick] coordinates {(0,200)(1,100)(6,100)}; \draw[construction] (axis cs:0,100)--(axis cs:1,100)--(axis cs:1,0);
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Latex,px=.0205,every node/.style={font=\footnotesize},bank/.style={SoilTan!80!black,line width=1.1pt,postaction={draw,line width=.4pt,decorate,decoration={border,segment length=1.1mm,amplitude=1.4mm,angle=#1}}}]
+\path[fill=FieldTeal!10] (85,121)--(673,121)--(668,140)--(85,140)--cycle;
+\path[fill=SoilTan!35] (92,140)--(299,140)--(299,157)--(308,183)--(150,184) .. controls (118,184) and (108,165) .. (92,140); \path[fill=SoilTan!35] (490,140)--(663,140) .. controls (655,165) and (645,176) .. (600,177)--(480,177)--(490,157)--cycle;
+\path[fill=FieldTeal!10] (303,157)--(308,183) .. controls (330,185) and (330,205) .. (355,232) .. controls (385,262) and (395,275) .. (424,299) .. controls (440,275) and (450,255) .. (458,240) .. controls (465,205) and (470,185) .. (484,177)--(488,157)--cycle;
+\draw (85,121)--(675,121) (92,140)--(299,140) (490,140)--(663,140); \pic at (267,121) {water level};
+\draw[bank=-90] (68,104)--(92,140) .. controls (108,165) and (118,184) .. (150,184)--(300,183) .. controls (330,185) and (330,205) .. (355,232) .. controls (385,262) and (395,275) .. (424,299) .. controls (440,275) and (450,255) .. (458,240) .. controls (465,205) and (470,185) .. (484,177)--(600,177) .. controls (645,176) and (655,165) .. (663,140)--(686,101);
+\foreach \x/\y in {328/197,360/237,395/274,428/293,462/215} \draw[Guide] (\x-2,158)--(\x-2,\y) (\x+2,158)--(\x+2,\y);
+\draw[fill=white] (299,140) rectangle (490,157); \foreach \x in {315,331,...,475} \draw (\x,140)--(\x,157); \fill[ForceRed!80!black] (537,140)--(592,140)--(565,177)--cycle;
+\foreach \x/\t/\a/\b in {192/Embankment/206/139,382/Bridge/393/139,550/Breach/562/137} {\node at (\x,97) {\t}; \draw[->] (\x,106)--(\a,\b);} \node at (377,330) {(\emph{a}) Cross section.};
+\begin{scope}[shift={(0,14)}]
+\draw[semithick] (138,408)--(615,408) (138,543)--(615,543); \foreach \x in {177,250,329,500,577} \draw[construction] (\x,408)--(\x,543); \draw[construction] (406,456)--(406,495) (424,456)--(424,495);
+\draw[construction] (329,408) .. controls (365,440) and (385,452) .. (415,455) .. controls (445,452) and (465,440) .. (500,408) (329,543) .. controls (365,510) and (385,497) .. (415,495) .. controls (445,497) and (465,510) .. (500,543);
+\draw[fill=SoilTan!35] (406,408)--(406,445) .. controls (406,458) and (424,458) .. (424,445)--(424,408) (406,543)--(406,507) .. controls (406,494) and (424,494) .. (424,507)--(424,543);
+\draw[direction,->] (138,476)--(158,476); \draw[direction,->] (357,474)--(377,474); \draw[direction,->] (596,476)--(616,476);
+\foreach \x in {214,290,369,462,541} \node at (\x,490) {C, M}; \foreach \x/\t in {177/i-3,250/i-2,329/i-1,404/i,430/i+1,500/i+2,577/i+3} \node[font=\scriptsize] at (\x,557) {$\t$};
+\node[right] at (428,389) {Internal boundary condition equations}; \draw[->] (425,390) .. controls (416,390) and (415,398) .. (415,408); \node at (388,582) {(\emph{b}) Cross section locations.};
+\end{scope}
+\begin{scope}[shift={(0,30)}]
+\foreach \y/\t in {688/j,751/j+1} {\draw[semithick] (138,\y)--(615,\y); \node[left] at (136,\y) {$\t$}; \node[right] at (617,\y) {$\t$};}
+\foreach \x/\t in {177/i-3,250/i-2,329/i-1,404/i,430/i+1,500/i+2,577/i+3} \node[font=\scriptsize] at (\x,786) {$\t$}; \foreach \x in {177,250,329,406,424,500,577} \draw[semithick] (\x,671)--(\x,772);
+\foreach \x in {214,290,369,462,541} \node at (\x,720) {C, M}; \node[right,align=left] at (430,650) {Internal boundary\\condition equations}; \draw[->] (427,657) .. controls (416,657) and (415,668) .. (415,720); \node at (383,812) {(\emph{c}) Finite difference grid.};
+\end{scope}
+\end{tikzpicture}

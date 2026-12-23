@@ -84,7 +84,7 @@
 \titlespacing*{\chapter}{0pt}{10pt}{40pt}
 \titleformat{\part}[display]{\normalfont\centering}{\Large PART \thepart}{2ex}{\Huge\bfseries\MakeUppercase}
 
-\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{\MakeUppercase}
+\titleformat{\section}{\normalfont\large\bfseries\raggedright\hyphenpenalty=10000 }{\thesection}{0.8em}{\MakeUppercase}
 \titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{1.5ex plus .2ex}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
 \titlespacing*{\subsection}{0pt}{2.6ex plus .8ex minus .2ex}{.9ex plus .2ex}
@@ -126,7 +126,8 @@
   {\begin{list}{}{\leftmargin=2.4em\itemindent=-2.4em\itemsep=0pt\parsep=0pt\topsep=0pt\labelwidth=0pt\labelsep=0pt}\small}
   {\end{list}}
 \newenvironment{problems}
-  {\backsection{Problems}\begin{list}{}{\leftmargin=3.4em\labelwidth=3em\labelsep=.4em\itemsep=.25ex\parsep=0pt\topsep=0pt\listparindent=0pt}\small}
+  {\backsection{Problems}\begin{list}{}{\leftmargin=3.4em\labelwidth=3em%
+     \ifnum\value{chapter}>9 \leftmargin=4em\labelwidth=3.6em\fi\labelsep=.4em\itemsep=.25ex\parsep=0pt\topsep=0pt\listparindent=0pt}\small}
   {\end{list}}
 \newcommand{\prob}[1]{\item[\textbf{#1.}]}
 
@@ -151,7 +152,7 @@
 \newcommand{\ednote}[1]{%
   \begingroup
   \renewcommand{\thefootnote}{\ensuremath{\ast}}%
-  \footnote[0]{$^\ast$\,\emph{Transcription note.} #1}%
+  \footnote[0]{\emph{Transcription note.} #1}%
   \endgroup}
 % Folios of the scanned edition, kept as link targets (for the index).
 \newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
@@ -218,18 +219,18 @@
 \input{chapter5}
 \input{chapter6}
 
-% Not yet transcribed:
-% \part{Hydrologic Analysis}
-% \input{chapter7}
-% \input{chapter8}
-% \input{chapter9}
-% \input{chapter10}
-% \input{chapter11}
-% \input{chapter12}
-% \part{Hydrologic Design}
-% \input{chapter13}
-% \input{chapter14}
-% \input{chapter15}
+\part{Hydrologic Analysis}
+\input{chapter7}
+\input{chapter8}
+\input{chapter9}
+\input{chapter10}
+\input{chapter11}
+\input{chapter12}
+
+\part{Hydrologic Design}
+\input{chapter13}
+\input{chapter14}
+\input{chapter15}
 
 % \backmatter
 % \input{index}

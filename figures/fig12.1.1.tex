@@ -1,0 +1,11 @@
+% Both panels plotted from Table 12.1.1.
+\begin{tikzpicture}
+\begin{axis}[name=a,book axis,axis lines=left,axis line style={-},scale only axis,width=6.4cm,height=5.4cm,xmin=1930,xmax=1980,ymin=0,ymax=180,xtick={1930,1940,...,1980},ytick={0,20,...,180},x tick label style={/pgf/number format/1000 sep=},xlabel={Year},ylabel={Discharge (cfs $\times10^3$)},clip=false]
+\addplot[BodyBlue,semithick] coordinates {(1935,38.5) (1936,179) (1937,17.2) (1938,25.4) (1939,4.94) (1940,55.9) (1941,58) (1942,56) (1943,7.71) (1944,12.3) (1945,22) (1946,17.9) (1947,46) (1948,6.97) (1949,20.6) (1950,13.3) (1951,12.3) (1952,28.4) (1953,11.6) (1954,8.56) (1955,4.95) (1956,1.73) (1957,25.3) (1958,58.3) (1959,10.1) (1960,23.7) (1961,55.8) (1962,10.8) (1963,4.1) (1964,5.72) (1965,15) (1966,9.79) (1967,70) (1968,44.3) (1969,15.2) (1970,9.19) (1971,9.74) (1972,58.5) (1973,33.1) (1974,25.2) (1975,30.2) (1976,14.1) (1977,54.5) (1978,12.7)};
+\addplot[construction,domain=1930:1980,samples=2] {50};
+\end{axis}
+\begin{axis}[at={(a.outer east)},anchor=outer west,xshift=1mm,book axis,axis lines=left,axis line style={-},scale only axis,width=3.7cm,height=5.4cm,xmin=0,xmax=.32,ymin=0,ymax=180,xtick={0,.08,.16,.24,.32},minor x tick num=1,xticklabels={0,0.08,0.16,0.24,0.32},ytick={0,20,...,180},xlabel={Relative frequency},ylabel={Discharge (cfs $\times10^3$)}]
+\draw[BodyBlue,fill=BodyBlue!25] (axis cs:0,0) rectangle (axis cs:0.2500,10);\draw[BodyBlue,fill=BodyBlue!25] (axis cs:0,10) rectangle (axis cs:0.2727,20);\draw[BodyBlue,fill=BodyBlue!25] (axis cs:0,20) rectangle (axis cs:0.1591,30);\draw[BodyBlue,fill=BodyBlue!25] (axis cs:0,30) rectangle (axis cs:0.0682,40);\draw[BodyBlue,fill=BodyBlue!25] (axis cs:0,40) rectangle (axis cs:0.0455,50);\draw[BodyBlue,fill=BodyBlue!25] (axis cs:0,50) rectangle (axis cs:0.1591,60);\draw[BodyBlue,fill=BodyBlue!25] (axis cs:0,60) rectangle (axis cs:0.0227,70);\draw[BodyBlue,fill=BodyBlue!25] (axis cs:0,170) rectangle (axis cs:0.0227,180);
+\end{axis}
+\node[font=\footnotesize] at (3.2,-1.45) {(\emph{a}) Time series of annual maximum discharges}; \node[font=\footnotesize] at (9.9,-1.45) {(\emph{b}) Relative frequency function};
+\end{tikzpicture}

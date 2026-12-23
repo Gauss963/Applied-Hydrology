@@ -1,0 +1,17 @@
+% Plotted from the results of Example 7.7.2.
+\begin{tikzpicture}
+\begin{axis}[book axis,width=9cm,height=6.4cm,scale only axis,axis lines=left,axis line style={-},xmin=0,xmax=100,ymin=0,ymax=158,xtick={0,20,...,100},ytick={0,20,...,140},xlabel={Time (h)},ylabel={Flow rate (m$^3$/s$\cdot$cm)},clip=false]
+\addplot[BodyBlue,mark=*,mark size=1.6pt] coordinates {(0,0)(13.8,74.6)(20.3,111.9)(28.8,149.2)(45.9,111.9)(58.7,74.6)(93,0)};
+\begin{scope}[every node/.style={font=\footnotesize}]
+\draw[construction] (axis cs:0,149.2)--(axis cs:28.8,149.2) (axis cs:0,111.9)--(axis cs:20.3,111.9) (axis cs:0,74.6)--(axis cs:13.8,74.6) (axis cs:28.8,0)--(axis cs:28.8,205);
+\node[above right] at (axis cs:0,148.5) {149.2}; \node[above right] at (axis cs:0,111) {111.9}; \node[above right] at (axis cs:0,74) {74.6};
+\draw[dim] (axis cs:20.8,111.9)-- node[fill=white,inner sep=1pt,text=black]{$W_{75}=25.6$ h} (axis cs:45.4,111.9);
+\draw[dim] (axis cs:14.3,74.6)-- node[fill=white,inner sep=1pt,text=black]{$W_{50}=44.9$ h} (axis cs:58.2,74.6);
+\draw[dim] (axis cs:13.8,82)--(axis cs:28.8,82); \draw[dim] (axis cs:28.8,82)--(axis cs:58.7,82); \node[above] at (axis cs:22.6,82) {1/3}; \node[above] at (axis cs:43,82) {2/3};
+\draw[dim] (axis cs:0,9)-- node[fill=white,inner sep=1pt,text=black]{$t_b=93$ h} (axis cs:93,9); \node (a) at (axis cs:18,20) {28.8 h}; \draw[->] (a.east)--(axis cs:28.5,1.5);
+\draw[->] (axis cs:0,176)--(axis cs:0,222); \draw[->] (axis cs:0,176)--(axis cs:22,176); \draw[ForceRed,pattern=north east lines,pattern color=ForceRed!80] (axis cs:0,176) rectangle (axis cs:6,194);
+\draw[construction] (axis cs:3,194)--(axis cs:3,212); \draw[dim] (axis cs:3,208)-- node[above,text=black]{$t_{pR}=25.8$ h} (axis cs:28.8,208); \draw[construction] (axis cs:28.8,203)--(axis cs:28.8,213);
+\node at (axis cs:15,184) {Time (h)}; \draw[->] (axis cs:-5,170)--(axis cs:0,170); \draw[->] (axis cs:11,170)--(axis cs:6,170); \node at (axis cs:3,168.5) {$t_R$}; \node[right] at (axis cs:11,169) {6 h}; \node[rotate=90] at (axis cs:-4,197) {Excess rain};
+\end{scope}
+\end{axis}
+\end{tikzpicture}

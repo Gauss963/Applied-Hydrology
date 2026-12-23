@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\tikzset{every axis/.append style={book axis,width=10cm,scale only axis,axis lines=left,xmin=0,xmax=70,ytick=\empty,xlabel={Time},clip=false,area style}}
+\begin{axis}[name=a,height=3.4cm,ymin=0,ymax=390,xtick={3,9,15,21},ylabel={Rainfall, m$^3$/s}]
+\addplot[ybar interval,ForceRed,fill=ForceRed!12] coordinates {(0,100)(6,300)(12,200)(18,100)(24,100)};
+\foreach \x/\v in {3/100,9/300,15/200,21/100} {\edef\t{\noexpand\node[above,font=\noexpand\footnotesize] at (axis cs:\x,\v) {\v};}\t}
+\draw[<->] (axis cs:.3,65)--(axis cs:5.7,65); \node[font=\footnotesize] at (axis cs:3,32) {6h}; \node at (axis cs:45,300) {ERH}; \node[right,font=\footnotesize] at (axis cs:70,0) {$t$(h)};
+\end{axis}
+\begin{axis}[at={(a.south west)},anchor=north west,yshift=-1.7cm,height=4.2cm,ymin=0,ymax=205,xtick={3,9,...,57},ylabel={Runoff, m$^3$/s}]
+\addplot[ybar interval,BodyBlue,fill=BodyBlue!12] coordinates {(0,0)(6,10)(12,70)(18,165)(24,180)(30,142)(36,79)(42,38)(48,13)(54,3)(60,3)};
+\foreach \x/\v in {3/0,9/10,15/70,21/165,27/180,33/142,39/79,45/38,51/13,57/3} {\edef\t{\noexpand\node[above,font=\noexpand\footnotesize] at (axis cs:\x,\v) {\v};}\t}
+\node at (axis cs:45,165) {DRH}; \node[right,font=\footnotesize] at (axis cs:70,0) {$t$(h)};
+\end{axis}
+\end{tikzpicture}

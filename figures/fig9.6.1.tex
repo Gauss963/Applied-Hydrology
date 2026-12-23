@@ -1,0 +1,14 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+\draw[->] (1090,992)--(1090,590); \draw[->] (1090,992)--(1516,992); \draw[construction] (1090,621)--(1277,621) (1090,807)--(1277,807) (1277,807)--(1277,992) (1463,807)--(1463,992);
+\draw[profile] (1277,621)--(1463,621)--(1463,807)--(1277,807)--cycle;
+\tikzset{w/.style={fill=white,inner sep=1.5pt}}
+\draw[<->,ForceRed,semithick,shorten <=2.5mm,shorten >=2.5mm] (1277,621)-- node[w,text=black]{$Q$} (1463,807);
+\foreach \x/\y in {1277/621,1277/807,1463/807} \draw[fill=white,semithick] (\x,\y) circle(3pt); \draw[fill=white,semithick] (1457,615) rectangle (1469,627);
+\node at (1246,602) {$Q_i^{j+1}$}; \node[right] at (1468,602) {$Q_{i+1}^{j+1}$}; \node at (1255,827) {$Q_i^j$}; \node[right] at (1466,828) {$Q_{i+1}^j$};
+\draw[dim] (1254,621)-- node[w,text=black]{$\Delta t$} (1254,807); \draw[dim] (1279,822)-- node[w,text=black]{$\Delta x$} (1462,822);
+\node (qx) at (1366,577) {$\pd Qx$}; \draw[->,ForceRed] (qx.west) .. controls (1290,577) .. (1280,613); \draw[->,ForceRed] (qx.east) .. controls (1448,577) .. (1459,611);
+\node (qt) at (1507,713) {$\pd Qt$}; \draw[->,ForceRed] (qt.north) .. controls (1507,645) .. (1473,626); \draw[->,ForceRed] (qt.south) .. controls (1507,790) .. (1473,804);
+\node[left] at (1084,622) {$(j+1)\Delta t$}; \node[left] at (1084,807) {$j\Delta t$}; \node[rotate=90] at (1027,790) {Time $t$}; \node at (1280,1011) {$i\Delta x$}; \node at (1468,1011) {$(i+1)\Delta x$}; \node at (1286,1034) {Distance $x$};
+\node[right] at (850,915) {$\pd Qx\approx\dfrac{Q_{i+1}^{j+1}-Q_i^{j+1}}{\Delta x}$}; \node[right] at (850,996) {$\pd Qt\approx\dfrac{Q_{i+1}^{j+1}-Q_{i+1}^j}{\Delta t}$}; \node[right] at (850,1080) {$Q\approx\dfrac{Q_i^{j+1}+Q_{i+1}^j}{2}$};
+\draw[fill=white,semithick] (1096,1066) circle(3pt); \draw[semithick] (1090,1085) rectangle (1102,1097); \node[right] at (1110,1066) {Known value of $Q$}; \node[right] at (1110,1091) {Unknown value of $Q$};
+\end{tikzpicture}

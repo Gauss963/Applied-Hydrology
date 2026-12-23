@@ -1,0 +1,11 @@
+% Curves read from the scan.
+\begin{tikzpicture}
+\begin{axis}[book axis,scale only axis,width=12cm,height=7.4cm,xmin=0,xmax=1000,ymin=50,ymax=100,grid=major,xtick={0,125,...,1000},ytick={50,60,...,100},x tick label style={/pgf/number format/1000 sep=},xlabel={Area (km$^2$)},ylabel={Percent of point rainfall for given area},clip=false]
+\addplot[BodyBlue,thick,smooth,tension=.4] coordinates {(0,100)(12,99)(25,98.2)(40,97.3)(60,96.5)(90,95.6)(125,94.8)(160,94.2)(200,93.6)(300,92.7)(430,92)(560,91.7)(720,91.5)(1000,91.2)};\node[fill=white,font=\footnotesize,inner sep=1.5pt] at (axis cs:620,93.6) {24-hour};
+\addplot[BodyBlue,thick,smooth,tension=.4] coordinates {(0,100)(12,98.4)(25,97.4)(40,96.3)(60,95.1)(90,93.6)(125,92.2)(160,91.1)(200,90)(300,87.8)(430,86)(560,84.6)(680,83.9)(800,83.5)(1000,83.2)};\node[fill=white,font=\footnotesize,inner sep=1.5pt] at (axis cs:870,85.3) {6-hour};
+\addplot[BodyBlue,thick,smooth,tension=.4] coordinates {(0,100)(12,97.9)(25,96.4)(40,95.2)(60,93.7)(90,91.8)(125,90)(160,88.5)(200,86.9)(300,83.7)(430,80.9)(560,79.6)(680,79)(800,78.6)(875,78.4)};\node[fill=white,font=\footnotesize,inner sep=1.5pt] at (axis cs:750,80.5) {3-hour};
+\addplot[BodyBlue,thick,smooth,tension=.4] coordinates {(0,100)(12,95.2)(25,92.7)(40,90)(60,87.3)(90,83.6)(125,79.8)(160,77.2)(200,74.6)(300,70.4)(430,67.4)(560,65.8)(680,65)(750,64.8)};\node[fill=white,font=\footnotesize,inner sep=1.5pt] at (axis cs:620,67.2) {1-hour};
+\addplot[BodyBlue,thick,smooth,tension=.4] coordinates {(0,100)(12,90)(25,86)(40,82.4)(60,78.1)(90,73.7)(125,69.6)(160,66.4)(200,63.5)(250,60.9)(300,58.8)(375,57.3)};\node[fill=white,font=\footnotesize,inner sep=1.5pt] at (axis cs:375,59.8) {30-minutes};
+\node[above,font=\footnotesize] at (axis cs:0,100) {0};\node[above,font=\footnotesize] at (axis cs:125,100) {48};\node[above,font=\footnotesize] at (axis cs:250,100) {97};\node[above,font=\footnotesize] at (axis cs:375,100) {145};\node[above,font=\footnotesize] at (axis cs:500,100) {193};\node[above,font=\footnotesize] at (axis cs:625,100) {241};\node[above,font=\footnotesize] at (axis cs:750,100) {290};\node[above,font=\footnotesize] at (axis cs:875,100) {338};\node[above,font=\footnotesize] at (axis cs:1000,100) {386};\node[above,font=\footnotesize] at (axis cs:500,103.5) {Area (mi$^2$)};
+\end{axis}
+\end{tikzpicture}

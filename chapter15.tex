@@ -1,0 +1,648 @@
+% Source PDF 478
+\origpage{493}%
+\chapter{Design Flows}
+
+Hydrologic design for water control is concerned with mitigating the adverse effects of high flows or floods. A flood is any high flow that overtops either natural or artificial embankments along a stream. The magnitudes of floods are described by flood discharge, flood elevation, and flood volume. Each of these factors is important in the hydrologic design of different types of flow control structures. A major portion of this chapter deals with development of the design flow or design flood for flow regulation structures (detention basins, flood control reservoirs, etc.) and flow conveyance structures (storm sewers, drainage channels, flood levees, diversion structures, etc.). The purpose of flow regulation structures is to smooth out peak discharges, thereby decreasing downstream flood elevation peaks, and the purpose of flow conveyance structures is to safely convey the flow to downstream points where the adverse effects of flows are controlled or are minimal. This chapter discusses methods and simulation models that can be used in the hydrologic design of flow control structures from urban drainage systems to flood control reservoirs.
+
+Hydrologic design for water use is concerned with the development of water resources to meet human needs and with the conservation of the natural life in water environments. As population and economic activity increase, so do the demands for use of water. But these must be balanced against the finite supply provided by nature and the desire to maintain healthy plant and animal life in rivers, lakes, and estuaries. Hydrologic information plays a vital role in managing the balance between supply and demand for water resources and in planning water resource development projects. In contrast to hydrologic design for water control, which is concerned with mitigating the adverse effects of high flows, hydrologic
+% Source PDF 479
+\origpage{494}%
+design for water use is directed at utilizing average flows and with mitigating the effects of extremely low flows.
+
+\section{Storm Sewer Design}
+
+Population growth and urban development can create potentially severe problems in urban water management. One of the most important facilities in preserving and improving the urban water environment is an adequate and properly functioning storm water drainage system. Construction of houses, commercial buildings, parking lots, paved roads, and streets increases the impervious cover in a watershed, and reduces infiltration. Also, with urbanization, the spatial pattern of flow in the watershed is altered and there is an increase in the hydraulic efficiency of flow through artificial channels, curbing, gutters, and storm drainage and collection systems. These factors increase the volume and velocity of runoff and produce larger peak flood discharges from urbanized watersheds than occurred in the preurbanized condition. Many urban drainage systems constructed under one level of urbanization are now operating under a higher level of urbanization and have inadequate capacity.
+
+One view of the typical urban drainage system is shown in Fig.~15.1.1. The system can be considered as consisting of two major types of elements: \emph{location elements} and \emph{transfer elements}. Location elements are the places where the water
+% Source PDF 480
+\origpage{495}%
+stops and undergoes changes as a result of humanly controlled processes, for example, water storage, water treatment, water use, and wastewater treatment. Transfer elements connect the location elements; these elements include channels, pipelines, storm sewers, sanitary sewers, and streets. The system is fed by rainfall, influent water from various sources, and imported water in the pipes or channels. The receiving water body can be a river, a lake, or an ocean. Figure~15.1.1 shows a \emph{storm sewer system} for collection of storm drainage in a pipe network and discharge to a receiving water body. This section considers the design of a sewer system for storm drainage.
+
+\bookfig[tp]{15.1.1}{Typical urban drainage system. (\emph{Source}: Roesner, 1982, Copyright by the American Geophysical Union.)}
+
+System concepts are increasingly being used as an aid in understanding and developing solutions to complex urban problems. These problems involve distributed systems, and must be analyzed to account for both spatial and temporal variations. Urban watersheds vary in space in that the ground surface slope and cover, and the soil type, change from place to place in the watershed. They vary in time in that hydrologic characteristics change with the process of urbanization. The mathematical formulation of models for urban water systems distributed in both time and space is a complicated task. Consequently, spatial variation is sometimes ignored, and the system is treated as being lumped. Some spatial variation can be introduced by dividing the watershed system into several subsystems that are each considered lumped, and then linking these lumped-system models together to produce a model of the entire system.
+
+Models can be used as tools for planning and management. In particular, a number of computerized watershed simulation models have been proposed. The determination of the runoff volume and peak discharge rate are important issues in urban stormwater management, and methods for calculating these variables range from the well-known rational formula to advanced computer simulation models such as the Storm Water Management Model (SWMM; see Huber, et al., 1975).
+
+\subsection{Design Philosophy}
+
+A \emph{storm sewer system} is a network of pipes used to convey storm runoff in a city. The design of storm sewer systems involves the determination of diameters, slopes, and crown or invert elevations for each pipe in the system. The crown and invert elevations of a pipe are, respectively, the elevations of the top and the bottom of the pipe circumference.
+
+The selection of a \emph{layout}, or network of pipe locations, for a storm sewer system requires a considerable amount of subjective judgment. Hydrologists are usually able to investigate only a few of the possible layouts. Generally, manholes are placed at street intersections and at major changes in grade, or ground surface slope, and the sewers are sloped in the direction of the ground surface, so as to connect with downstream submains and trunk sewers. Once a layout has been selected, the rational method can be used to select pipe diameters. This conventional design approach is based on a set of design standards and criteria, such as those set forth by the American Society of Civil Engineers (1960) and various planning agencies.
+
+% Source PDF 481
+\origpage{496}%
+Storm drainage design can be divided into two aspects: runoff prediction and system design. In recent years, rainfall-runoff modeling for urban watersheds has been a popular activity and a variety of such rainfall-runoff models are now available, as described by Chow and Yen (1977), Heeps and Mein (1974), Brandstetter (1976), McPherson (1975), Colyer and Pethick (1977), Yen (1978), and Kibler (1982). Computer models are described more fully in Sec.~15.2.
+
+The following constraints and assumptions are commonly used in storm sewer design practice:
+\begin{enumerate}
+\item Free-surface flow exists for the design discharges; that is, the sewer system is designed for ``gravity flow''; pumping stations and pressurized sewers are not considered.
+\item The sewers are of commercially available circular sizes no smaller than 8 inches in diameter.
+\item The design diameter is the smallest commercially available pipe having flow capacity equal to or greater than the design discharge and satisfying all the appropriate constraints.
+\item Storm sewers must be placed at a depth such that they will not be susceptible to frost, will be able to drain basements, and will have sufficient cushioning to prevent breakage due to ground surface loading. To these ends, minimum cover depths must be specified.
+\item The sewers are joined at junctions such that the crown elevation of the upstream sewer is no lower than that of the downstream sewer.
+\item To prevent or reduce excessive deposition of solid material in the sewers, a minimum permissible flow velocity at design discharge or at barely full-pipe gravity flow is specified (e.g., 2.5 ft/s).
+\item To prevent scour and other undesirable effects of high-velocity flow, a maximum permissible flow velocity is also specified.
+\item At any junction or manhole the downstream sewer cannot be smaller than any of the upstream sewers at that junction.
+\item The sewer system is a dendritic, or branching, network converging in the downstream direction without closed loops.
+\end{enumerate}
+
+\subsection{Rational Method}
+
+The \emph{rational method}, which can be traced back to the mid-nineteenth century, is still probably the most widely used method for design of storm sewers (Pilgrim, 1986; Linsley, 1986). Although valid criticisms have been raised about the adequacy of this method, it continues to be used for sewer design because of its simplicity. Once the layout is selected and the pipe sizes determined by the rational method, the adequacy of the system can be checked by dynamic routing of flow hydrographs through the system.
+
+The idea behind the rational method is that if a rainfall of intensity $i$ begins instantaneously and continues indefinitely, the rate of runoff will increase until
+% Source PDF 482
+\origpage{497}%
+the time of concentration $t_c$, when all of the watershed is contributing to flow at the outlet. The product of rainfall intensity $i$ and watershed area $A$ is the inflow rate for the system, $iA$, and the ratio of this rate to the rate of peak discharge $Q$ (which occurs at time $t_c$) is termed the \emph{runoff coefficient} $C$ $(0\le C\le1)$. This is expressed in the rational formula:
+\begin{equation}
+Q=CiA \tag{15.1.1}
+\end{equation}
+Commonly, $Q$ is in cubic feet per second (cfs), $i$ is in inches per hour, and $A$ is in acres, and the conversion (1~cfs = 1.008 acre$\cdot$in/hr) is considered to be included in the runoff coefficient. The duration used for the determination of the design precipitation intensity $i$ in (15.1.1) is the time of concentration of the watershed.
+
+In urban areas, the drainage area usually consists of subareas or subcatchments of different surface characteristics. As a result, a composite analysis is required that must account for the various surface characteristics. The areas of the subcatchments are denoted by $A_j$ and the runoff coefficients of each subcatchment are denoted by $C_j$. The peak runoff is then computed using the following form of the rational formula:
+\begin{equation}
+Q=i\sum_{j=1}^{m}C_jA_j \tag{15.1.2}
+\end{equation}
+where $m$ is the number of subcatchments drained by a sewer.
+
+The assumptions associated with the rational method are:
+\begin{enumerate}
+\item The computed peak rate of runoff at the outlet point is a function of the average rainfall rate during the time of concentration, that is, the peak discharge does not result from a more intense storm of shorter duration, during which only a portion of the watershed is contributing to runoff at the outlet.
+\item The time of concentration employed is the time for the runoff to become established and flow from the most remote part of the drainage area to the inflow point of the sewer being designed.
+\item Rainfall intensity is constant throughout the storm duration.
+\end{enumerate}
+
+\subsection{Runoff Coefficient}
+
+The runoff coefficient $C$ is the least precise variable of the rational method. Its use in the formula implies a fixed ratio of peak runoff rate to rainfall rate for the drainage basin, which in reality is not the case. Proper selection of the runoff coefficient requires judgment and experience on the part of the hydrologist. The proportion of the total rainfall that will reach the storm drains depends on the percent imperviousness, slope, and ponding character of the surface. Impervious surfaces, such as asphalt pavements and roofs of buildings, will produce nearly 100 percent runoff after the surface has become thoroughly wet, regardless of the slope. Field inspection and aerial photographs are useful in estimating the nature of the surface within the drainage area.
+
+% Source PDF 483
+\origpage{498}%
+The runoff coefficient is also dependent on the character and condition of the soil. The infiltration rate decreases as rainfall continues, and is also influenced by the antecedent moisture condition of the soil. Other factors influencing the runoff coefficient are rainfall intensity, proximity of the water table, degree of soil compaction, porosity of the subsoil, vegetation, ground slope, and depression storage. A reasonable coefficient must be chosen to represent the integrated effects of all these factors. Suggested coefficients for various surface types as used in Austin, Texas are given in Table~15.1.1.
+
+\begin{table}[tp]\centering\begin{minipage}{13.6cm}
+\tabcap{15.1.1}{Runoff coefficients for use in the rational method}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+&\multicolumn{7}{c}{\textbf{Return Period (years)}}\\\cmidrule(l){2-8}
+\textbf{Character of surface}&\textbf{2}&\textbf{5}&\textbf{10}&\textbf{25}&\textbf{50}&\textbf{100}&\textbf{500}\\\midrule
+\multicolumn{8}{@{}l}{\textbf{Developed}}\\
+Asphaltic&0.73&0.77&0.81&0.86&0.90&0.95&1.00\\
+Concrete/roof&0.75&0.80&0.83&0.88&0.92&0.97&1.00\\
+\multicolumn{8}{@{}l}{Grass areas (lawns, parks, etc.)}\\
+\multicolumn{8}{@{}l}{\quad\emph{Poor condition} (grass cover less than 50\% of the area)}\\
+\quad Flat, 0--2\%&0.32&0.34&0.37&0.40&0.44&0.47&0.58\\
+\quad Average, 2--7\%&0.37&0.40&0.43&0.46&0.49&0.53&0.61\\
+\quad Steep, over 7\%&0.40&0.43&0.45&0.49&0.52&0.55&0.62\\
+\multicolumn{8}{@{}l}{\quad\emph{Fair condition} (grass cover on 50\% to 75\% of the area)}\\
+\quad Flat, 0--2\%&0.25&0.28&0.30&0.34&0.37&0.41&0.53\\
+\quad Average, 2--7\%&0.33&0.36&0.38&0.42&0.45&0.49&0.58\\
+\quad Steep, over 7\%&0.37&0.40&0.42&0.46&0.49&0.53&0.60\\
+\multicolumn{8}{@{}l}{\quad\emph{Good condition} (grass cover larger than 75\% of the area)}\\
+\quad Flat, 0--2\%&0.21&0.23&0.25&0.29&0.32&0.36&0.49\\
+\quad Average, 2--7\%&0.29&0.32&0.35&0.39&0.42&0.46&0.56\\
+\quad Steep, over 7\%&0.34&0.37&0.40&0.44&0.47&0.51&0.58\\
+\multicolumn{8}{@{}l}{\textbf{Undeveloped}}\\
+\multicolumn{8}{@{}l}{Cultivated Land}\\
+\quad Flat, 0--2\%&0.31&0.34&0.36&0.40&0.43&0.47&0.57\\
+\quad Average, 2--7\%&0.35&0.38&0.41&0.44&0.48&0.51&0.60\\
+\quad Steep, over 7\%&0.39&0.42&0.44&0.48&0.51&0.54&0.61\\
+\multicolumn{8}{@{}l}{Pasture/Range}\\
+\quad Flat, 0--2\%&0.25&0.28&0.30&0.34&0.37&0.41&0.53\\
+\quad Average, 2--7\%&0.33&0.36&0.38&0.42&0.45&0.49&0.58\\
+\quad Steep, over 7\%&0.37&0.40&0.42&0.46&0.49&0.53&0.60\\
+\multicolumn{8}{@{}l}{Forest/Woodlands}\\
+\quad Flat, 0--2\%&0.22&0.25&0.28&0.31&0.35&0.39&0.48\\
+\quad Average, 2--7\%&0.31&0.34&0.36&0.40&0.43&0.47&0.56\\
+\quad Steep, over 7\%&0.35&0.39&0.41&0.45&0.48&0.52&0.58\\
+\bottomrule\end{tabular*}
+\tabsource{\emph{Note}: The values in the table are the standards used by the City of Austin, Texas. Used with permission.}
+\end{minipage}\end{table}
+
+% Source PDF 484
+\origpage{499}%
+\subsection{Rainfall Intensity}
+
+The rainfall intensity $i$ is the average rainfall rate in inches per hour for a particular drainage basin or subbasin. The intensity is selected on the basis of the design rainfall duration and return period as described in Sec.~14.2. The design duration is equal to the time of concentration for the drainage area under consideration. The return period is established by design standards or chosen by the hydrologist as a design parameter.
+
+Runoff is assumed to reach a peak at the time of concetration $t_c$ when the entire watershed is contributing to flow at the outlet. The time of concentration is the time for a drop of water to flow from the remotest point in the watershed to the point of interest. A trial and error procedure can be used to determine the critical time of concentration where there are several possible flow paths to consider. The time of concentration to any point in a storm drainage system is the sum of the inlet time $t_o$ (the time it takes for flow from the remotest point to reach the sewer inlet), and the flow time $t_f$ in the upstream sewers connected to the outer point:
+\begin{equation}
+t_c=t_o+t_f \tag{15.1.3}
+\end{equation}
+The flow time is given by Eq.~(5.7.3):
+\begin{equation}
+t_f=\sum_{i=1}^{n}\frac{L_i}{V_i} \tag{15.1.4}
+\end{equation}
+where $L_i$ is the length of the $i$th pipe along the flow path, and $V_i$ is the flow velocity in the pipe.
+
+The inlet time, or time of concentration for the case of no upstream sewers, can be obtained by experimental observations, or it can be estimated by using formulas such as those listed in Table~15.1.2. There may exist several possible flow routes for different catchments drained by a sewer; the longest time of concentration among the times for different routes is assumed to be the critical time of concentration of the area drained.
+
+Because the areas contributing to most storm sewer inlets are relatively small, it is also customary to determine the inlet time on the basis of experience under similar conditions. Inlet time decreases as the slope and imperviousness of the surface increases, and it increases as the distance over which the water has to travel increases and as retention by the contact surfaces increases. All inlet times determined on the basis of experience should be verified by direct overland flow computation.
+
+\subsection{Drainage Area}
+
+The size and shape of the catchment or subcatchment under consideration must be determined. The area may be determined by planimetering topographic maps, or by field surveys where topographic data has changed or where the mapped contour interval is too great to distinguish the direction of flow. The drainage area
+% Source PDF 485
+\origpage{500}%
+% Source PDF 486
+\origpage{501}%
+% Source PDF 487
+\origpage{502}%
+contributing to the system being designed and the drainage subarea contributing to each inlet point must be measured. The outline of the drainage divide must follow the actual watershed boundary, rather than commercial land boundaries, as may be used in the design of sanitary sewers. The drainage divide lines are influenced by pavement slopes, locations of downspouts and paved and unpaved yards, grading of lawns, and many other features introduced by urbanization.
+
+\begin{table}[p]\begin{minipage}{\linewidth}
+\tabcap{15.1.2}{Summary of time of concentration formulas}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\newcommand{\fr}[1]{\begin{tabular}[t]{@{}r@{ $=$ }>{\raggedright\arraybackslash}p{4.1cm}@{}}#1\end{tabular}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{2.9cm}p{5.2cm}p{6.9cm}@{}}\toprule
+\textbf{Method and Date}&\textbf{Formula for $t_c$ (min)}&\textbf{Remarks}\\\midrule
+Kirpich (1940)&\fr{$t_c$&$0.0078L^{0.77}S^{-0.385}$\\$L$&length of channel/ditch from headwater to outlet, ft\\$S$&average watershed slope, ft/ft}&Developed from SCS data for seven rural basins in Tennessee with well-defined channel and steep slopes (3\% to 10\%); for overland flow on concrete or asphalt surfaces multiply $t_c$ by 0.4; for concrete channels multiply by 0.2; no adjustments for overland flow on bare soil or flow in roadside ditches.\\\addlinespace[1.2ex]
+California Culverts Practice (1942)&\fr{$t_c$&$60(11.9L^3/H)^{0.385}$\\$L$&length of longest watercourse, mi\\$H$&elevation difference between divide and outlet, ft}&Essentially the Kirpich formula; developed from small mountainous basins in California (U.~S. Bureau of Reclamation, 1973, pp.~67--71).\\\addlinespace[1.2ex]
+Izzard (1946)&\fr{$t_c$&$\dfrac{41.025(0.0007i+c)L^{0.33}}{S^{0.333}i^{0.667}}$\\[2ex]$i$&rainfall intensity, in/h\\$c$&retardance coefficient\\$L$&length of flow path, ft\\$S$&slope of flow path, ft/ft}&Developed in laboratory experiments by Bureau of Public Roads for overland flow on roadway and turf surfaces; values of the retardance coefficient range from 0.0070 for very smooth pavement to 0.012 for concrete pavement to 0.06 for dense turf; solution requires iteration; product $i$ times $L$ should be $\le500$.\\\addlinespace[1.2ex]
+Federal Aviation Administration (1970)&\fr{$t_c$&$1.8(1.1-C)L^{0.50}/S^{0.333}$\\$C$&rational method runoff coefficient\\$L$&length of overland flow, ft\\$S$&surface slope, \%}&Developed from air field drainage data assembled by the Corps of Engineers; method is intended for use on airfield drainage problems, but has been used frequently for overland flow in urban basins.\\\addlinespace[1.2ex]
+Kinematic wave formulas\newline Morgali and Linsley (1965)\newline Aron and Erborge (1973)&\fr{$t_c$&$\dfrac{0.94L^{0.6}n^{0.6}}{(i^{0.4}S^{0.3})}$\\[2ex]$L$&length of overland flow, ft\\$n$&Manning roughness coefficient\\$i$&rainfall intensity in/h\\$S$&average overland slope ft/ft}&Overland flow equation developed from kinematic wave analysis of surface runoff from developed surfaces; method requires iteration since both $i$ (rainfall intensity) and $t_c$ are unknown; superposition of intensity--duration--frequency curve gives direct graphical solution for $t_c$\\\addlinespace[1.2ex]
+SCS lag equation (1973)&\fr{$t_c$&$\dfrac{100L^{0.8}[(1000/\mathrm{CN})-9]^{0.7}}{1900S^{0.5}}$\\[2ex]$L$&hydraulic length of watershed (longest flow path), ft\\CN&SCS runoff curve number\\$S$&average watershed slope, \%}&Equation developed by SCS from agricultural watershed data; it has been adapted to small urban basins under 2000 acres; found generally good where area is completely paved; for mixed areas it tends to overestimate; adjustment factors are applied to correct for channel improvement and impervious area; the equation assumes that $t_c=1.67\times$ basin lag.\\\addlinespace[1.2ex]
+SCS average velocity charts (1975, 1986)&\fr{$t_c$&$\dfrac1{60}\sum\dfrac LV$\\[2ex]$L$&length of flow path, ft\\$V$&average velocity in feet per second from Fig.~3-1 of TR~55 for various surfaces}&Overland flow charts in Fig.~3-1 of TR 55 show average velocity as function of watercourse slope and surface cover. (See also Table~5.7.1)\\
+\bottomrule\end{tabular*}
+\tabsource{\emph{Source}: Kibler, 1982, Copyright by the American Geophysical Union.}
+\end{minipage}\end{table}
+
+\subsection{Pipe Capacity}
+
+In choosing storm sewer pipe diameters, the mimimum required diameter is computed, and the next larger commercially available size is selected. Commercial pipes are available in diameters of 8, 10, 12, 15, 16, and 18 in, at increments of 3 in between 18 and 36 in, and at increments of 6 in between 3 ft and 10 ft.
+
+Once the design discharge $Q$ entering the sewer pipe has been calculated by the rational formula, the diameter of pipe $D$ required to carry this discharge is determined. It is usually assumed that the pipe is flowing full under gravity but is not pressurized, so the pipe capacity can be calculated by the Manning or Darcy-Weisbach equations for open-channel flow. For Manning's equation, the area is $A=\pi D^2/4$, and the hydraulic radius is $R=A/P=(\pi D^2/4)/\pi D=D/4$. The friction slope $S_f$ is set equal to the bed slope of the pipe, $S_0$, thus assuming uniform flow, and the discharge is computed for full pipe flow as
+\begin{equation}
+\begin{aligned}
+Q&=\frac{1.49}{n}S_f^{1/2}AR^{2/3}\\
+&=\frac{1.49}{n}S_0^{1/2}\left(\frac{\pi D^2}{4}\right)\left(\frac D4\right)^{2/3}\\
+&=\frac{0.463}{n}S_0^{1/2}D^{8/3}
+\end{aligned}\tag{15.1.5}
+\end{equation}
+This is solved for the required diameter $D$ as
+\begin{equation}
+D=\left(\frac{2.16Qn}{\sqrt{S_0}}\right)^{3/8} \tag{15.1.6}
+\end{equation}
+which is valid for $Q$ in cubic feet per second, and $D$ in feet. When using SI units, with $Q$ in cubic meters per second and $D$ in meters, the coefficient 2.16 is replaced by $2.16\times1.49=3.21$ in Eq.~(15.1.6).
+
+Using the Darcy-Weisbach equation (2.5.4), with $A$, $R$, and $S_f$ as for Manning's equation,
+\begin{equation}
+\begin{aligned}
+Q&=A\left(\frac{8g}{\ff}RS_f\right)^{1/2}\\
+&=\frac{\pi D^2}{4}\left(\frac{8g}{\ff}\frac D4S_0\right)^{1/2}
+\end{aligned}\tag{15.1.7}
+\end{equation}
+% Source PDF 488
+\origpage{503}%
+Solved for $D$, this gives
+\begin{equation}
+D=\left(\frac{0.811\ff Q^2}{gS_0}\right)^{1/5} \tag{15.1.8}
+\end{equation}
+where $\ff$ is the Darcy-Weisbach friction factor and $g$ is acceleration due to gravity. Equation~(15.1.8) is valid for any dimensionally consistent set of units.
+
+\subsection{Assessment of the Rational Method}
+
+The rational method is criticized by some hydrologists because of its simplified approach to the calculation of design flow rates. Nevertheless, the rational method is still widely used for the design of storm sewer systems in the United States and other countries because of its simplicity and the fact that the required dimensions of the storm sewers are determined as the computation proceeds. More realistic flow simulation procedures involving the routing of flow hydrographs require the dimensions of the flow conveyance structures to be predetermined. The storm sewer system design produced by the rational method can be considered as a preliminary design whose adequacy can be checked by routing flow hydrographs through the system.
+
+The uncertainties involved in the rational method can be examined by the risk analysis procedures described in Chap.~13 (Yen, 1975; Yen, et al., 1976; Yen, 1978). In this case, the loading on the system is described by the rational formula (15.1.2) and the capacity by the pipe conveyance equations (15.1.5) or (15.1.7). Problems~15.1.8 to 15.1.16 address this subject.
+
+\begin{example}{15.1.1}
+A hypothetical drainage basin comprising seven subcatchments is shown in Fig.~15.1.2. Determine the required capacity of the storm sewer EB draining subarea III for a five-year return period storm. This subcatchment has an area of 4 acres, a runoff coefficient of 0.6, and an inlet time of 10 minutes.
+% Source PDF 489
+\origpage{504}%
+The design precipitation intensity for this location is given by $i=120T^{0.175}/(T_d+27)$, where $i$ is the intensity in inches per hour, $T$ is the return period, and $T_d$ is the duration in minutes. The ground elevations at points E and B are 498.43 and 495.55 ft above mean sea level, respectively, and the length of pipe EB is 450 ft. Assume Manning's $n$ is 0.015. Calculate the flow time in the pipe.
+
+\solution The time of concentration for flow into sewer EB is simply the 10-minute inlet time for flow from subcatchment III to point E. So, $T_d=10$ min and the design rainfall intensity with $T=5$ years is
+\begin{align*}
+i&=\frac{120T^{0.175}}{(T_d+27)}\\
+&=\frac{120(5)^{0.175}}{(10+27)}\\
+&=4.30\text{ in/h}
+\end{align*}
+The design discharge is given by Eq.~(15.1.1):
+\begin{align*}
+Q&=CiA\\
+&=0.6\times4.30\times4\\
+&=10.3\text{ cfs}
+\end{align*}
+The slope of the pipe EB is the difference between the ground elevations at points E and B divided by the length of the pipe: $S_0=(498.43-495.55)/450=0.0064$. The required pipe diameter is calculated from (15.1.6):
+\begin{align*}
+D&=\left(\frac{2.16Qn}{\sqrt{S_0}}\right)^{3/8}\\
+&=\left(\frac{2.16\times10.3\times0.015}{\sqrt{0.0064}}\right)^{3/8}\\
+&=1.71\text{ ft}
+\end{align*}
+The diameter is rounded up to the next commercially available pipe size, 1.75 ft or 21 in.
+
+The flow velocity through pipe EB is found by taking the nominal diameter (1.75 ft), and assuming the pipe is flowing full with $Q=10.3$ cfs. Hence, $V=Q/A=10.3/(\pi\times1.75^2/4)=4.28$ ft/s. The flow time is $L/V=450/4.28=105\text{ s}=1.75$ min. It should be noted that a slight error in the computed flow time is caused by assuming that the pipe is flowing full. The velocity for partially-full-pipe flow can be determined using Newton's iteration technique presented in Chap.~5, if necessary.
+\end{example}
+
+\bookfig[tp]{15.1.2}{The drainage basin and storm sewer system for Examples 15.1.1 and 15.1.2.}
+
+\begin{example}{15.1.2}
+Determine the diameter for pipes AB, BC, and CD in the 27-acre drainage basin shown in Fig.~15.1.2. The area, runoff coefficients, and inlet time for each subcatchment are shown in Table~15.1.3, and the length and slope for each pipe are in columns 2 and 3 of Table~15.1.4. Use the same rainfall intensity equation as in Example~15.1.1 and assume the pipes have Manning's $n=0.015$.
+
+% Source PDF 490
+\origpage{505}%
+\solution The same method as was illustrated in Example~15.1.1 is used for each pipe, except that now the time of concentration must include both inlet time and flow time through upstream sewers. The results obtained in Example~15.1.1 for pipe EB are shown in the first row of Table~15.1.4.
+
+\runin{Pipe AB.} This pipe drains subcatchments I and II. From Table~15.1.3, $A_{\mathrm I}=2$ acres, $C_{\mathrm I}=0.7$, and the inlet time is $t_{\mathrm I}=5$ min, while $A_{\mathrm{II}}=3$ acres, $C_{\mathrm{II}}=0.7$, and $t_{\mathrm{II}}=7$ min. Hence, the total area drained by pipe AB is 5 acres and $\sum CA=C_{\mathrm I}A_{\mathrm I}+C_{\mathrm{II}}A_{\mathrm{II}}=0.7\times2+0.7\times3=3.5$. The time of concentration used is 7 min, the larger of the two inlet times. The calculations for the required diameter are carried out in the same way as in Example~15.1.1; the results are shown in the second row of Table~15.1.4. The calculated diameter, 1.94 ft, is rounded up to a commercial size of 2.0 ft (24 in) for pipe AB.
+
+\runin{Pipe BC.} This pipe drains subcatchments I through V: subcatchments I and II through pipe AB, subcatchment III through pipe EB, and subcatchments IV and V directly. There are thus four possible flow paths for water to reach point B; the time of concentration is the largest of their flow times. The flow time for flow coming from pipe AB is 7 minutes inlet time plus 1.76 minutes travel time, or 8.76 minutes; for the flow from pipe EB it is 10 minutes inlet time plus 1.75 minutes flow time, or 11.75 minutes; and the inlet times for subcatchments IV and V are 10 min and 15 min, respectively. Thus, the time of concentration for pipe BC is taken as 15 min.
+
+For subcatchments I and II, $\sum CA=3.5$, as shown previously. For subcatchments III to V, the values of the runoff coefficient and catchment area are given in Table~15.1.3; at point C, using these values, $\sum CA=3.5+0.6\times4+0.6\times4+0.5\times5=10.8$. Proceeding as in Example~15.1.1, the calculated pipe diameter is 2.87 ft, which is rounded up to 3.0 ft (36 in) for pipe BC (third row of Table~15.1.4).
+
+\runin{Pipe CD.} This pipe drains all seven subcatchments. Using the same method as for the previous pipes, its time of concentration (to point C) is found to be 15 minutes (to point B) plus 1.2 minutes flow time in pipe BC, or 16.2 minutes, and $\sum CA=15.3$. The calculated diameter, 3.22 ft, is rounded up to a commercial size of 3.50 ft (42 in) (fourth row of Table~15.1.4).
+
+The required diameters for pipes AB, BC, and CD are 21, 36, and 42 in, respectively.
+\end{example}
+
+\begin{table}[tp]\centering\begin{minipage}{7.4cm}
+\tabcap{15.1.3}{Characteristics of the drainage basin for Example 15.1.2}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc@{}}\toprule
+\textbf{Catchment}&\textbf{Area}&\textbf{Runoff}&\textbf{Inlet}\\
+&&\textbf{coefficient}&\textbf{time}\\
+&$A$&$C$&$t_i$\\
+&\textbf{(acres)}&&\textbf{(min)}\\\midrule
+I&2&0.7&5\\II&3&0.7&7\\III&4&0.6&10\\IV&4&0.6&10\\V&5&0.5&15\\VI&4.5&0.5&15\\VII&4.5&0.5&15\\\bottomrule
+\end{tabular*}\end{minipage}\end{table}
+
+% Source PDF 491
+\origpage{506}%
+
+\begin{table}[tp]\begin{minipage}{\linewidth}
+\tabcap{15.1.4}{Design of sewers by the rational method (Examples 15.1.1 and 15.1.2)}
+\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{11}{c}@{}}\toprule
+\textbf{1}&\textbf{2}&\textbf{3}&\textbf{4}&\textbf{5}&\textbf{6}&\textbf{7}&\textbf{8}&\textbf{9}&\textbf{10}&\textbf{11}&\textbf{12}\\
+\textbf{Sewer}&\textbf{Length}&\textbf{Slope}&\textbf{Total}&$\sum CA$&$t_c$&\textbf{Rainfall}&\textbf{Design}&\textbf{Computed}&\textbf{Pipe}&\textbf{Flow}&\textbf{Flow}\\
+\textbf{pipe}&$L$&$S_o$&\textbf{area}&&&\textbf{intensity}&\textbf{discharge}&\textbf{sewer}&\textbf{size}&\textbf{velocity}&\textbf{time}\\
+&&&\textbf{drained}&&&$i$&$Q$&\textbf{diameter}&\textbf{used}&$Q/A$&$L/V$\\
+&\textbf{(ft)}&\textbf{(ft/ft)}&\textbf{(acres)}&&\textbf{(min)}&\textbf{(in/hr)}&\textbf{(cfs)}&\textbf{(ft)}&\textbf{(ft)}&\textbf{(ft/s)}&\textbf{(min)}\\\midrule
+EB&450&0.0064&4&2.4&10.0&4.30&10.3&1.71&1.75&4.28&1.75\\
+AB&550&0.0081&5&3.5&7.0&4.68&16.4&1.94&2.00&5.21&1.76\\
+BC&400&0.0064&18&10.8&15.0&3.79&40.9&2.87&3.00&5.78&1.15\\
+CD&450&0.0064&27&15.3&16.2&3.68&56.3&3.22&3.50&5.85&1.28\\\bottomrule
+\end{tabular*}\end{minipage}\end{table}
+
+% Source PDF 492
+\origpage{507}%
+\section{Simulating Design Flows}
+
+Since the early 1960s, a host of deterministic hydrologic simulation models have been developed. These models include \emph{event simulation} models for modeling a single rainfall-runoff event and \emph{continuous simulation} models, which have soil moisture accounting procedures to simulate runoff from rainfall in hourly or daily intervals over long time periods. Examples of event simulation models include: the U.~S. Army Corps of Engineers (1981) HEC-1 flood hydrograph model; the Soil Conservation Service (1965) TR-20 computer program for project hydrology; the U.~S. Environmental Protection Agency (1977) SWMM storm water management model; and the Illinois State Water Survey ILLUDAS model, by Terstriep and Stall (1974). Examples of continuous simulation models include: the U.~S. National Weather Service runoff forecast system (Day, 1985); the U.~S. Army Corps of Engineers (1976) STORM model; and the U.~S. Army Corps of Engineers (1972) SSARR streamflow synthesis and reservoir regulation model. This is by no means a complete list of available models, but it covers most of the models commonly used in hydrologic practice. The HEC-1 model is probably the most widely used hydrologic event simulation model. The acronym HEC stands for Hydrologic Engineering Center, the U.~S. Army Corps of Engineers research facility in Davis, California, where this model was developed.
+
+\subsection{HEC-1 Model}
+
+HEC-1 is designed to simulate the surface runoff resulting from precipitation by representing the basin as an interconnected system of components. Each component models an aspect of the rainfall-runoff process within a subbasin or subarea; components include subarea surface runoff, stream channels, and reservoirs. Each component is represented by a set of parameters that specifies the particular characteristics of the component and the mathematical relations describing its physical processes. The end result of the modeling process is the computation of direct runoff hydrographs for various subareas and streamflow hydrographs at desired locations in the watershed.
+
+A subarea \emph{land surface runoff component} is used to represent the movement of water over the land surface and into stream channels. The input to this component is a rainfall hyetograph. Excess rainfall is computed by subtracting infiltration and detention losses, based on an infiltration function that may be chosen from several options, including the SCS curve number loss rate as presented in Sec.~5.5. Rainfall and infiltration are assumed to be uniformly distributed over the subbasin. The resulting rainfall excesses are then applied to the unit hydrograph to derive the subarea outlet runoff hydrograph. Unit hydrograph options include the Snyder's unit hydrograph and the SCS dimensionless unit hydrograph presented in Chap.~7. Alternatively, a kinematic wave model can be used to find subbasin runoff hydrographs.
+
+A \emph{stream routing component} is used to represent flood wave movement in a channel. The input to this component is an upstream hydrograph resulting from individual or combined contributions of subarea runoff, streamflow
+% Source PDF 493
+\origpage{508}%
+routings, or diversions. This hydrograph is routed to a downstream point, using the characteristics of the channel. The techniques available to route the runoff hydrograph include the Muskingum method, level-pool routing, and the kinematic wave method.
+
+A suitable combination of subarea runoff and streamflow routing components can be used to represent a rainfall-runoff and stream routing problem. The connectivity of the stream network components is implied by the order in which the input data components are arranged. Simulation must always begin at the uppermost subarea in a branch of the stream network, and proceed downstream until a confluence is reached. Before simulating below the confluence, all flows above it must be routed. The flows are combined at the confluence, and the combined flow is routed downstream.
+
+Use of a \emph{reservoir component} is similar to that of a streamflow routing component. A reservoir component represents the storage-outflow characteristics of a reservoir or flood-retarding structure. The reservoir component functions by receiving upstream inflows and routing them through a reservoir using storage routing methods. The reservoir outflow is solely a function of storage (or water surface elevation) in the reservoir and is not dependent on downstream controls. Spillway characteristics are entered along with top-of-dam characteristics for overtopping. A simplified dam-break option is also available.
+
+\begin{example}{15.2.1}
+(Adapted from Ford, 1986.) A rainfall-runoff model using the HEC-1 computer program is to be developed for the Castro Valley Creek catchment, shown in Fig.~15.2.1 in order to analyze the effects of urbanization. The catchment
+% Source PDF 494
+\origpage{509}%
+is divided into four subcatchments; a schematic diagram of the watershed is shown in Fig.~15.2.2. Subcatchment 4 is undergoing urbanization through development of a new residential area, and a detention reservoir in subcatchment 4 and downstream channel modifications are being investigated, the purpose of which is to reduce the effects of the additional flow resulting from the development. The objective of the problem is to calculate the runoff hydrograph at the catchment outlet for three different conditons: (1) the existing condition throughout the catchment, (2) the existing condition in subcatchments 1 to 3 with subcatchment 4 urbanized, and (3) the same as (2) but with a modified channel and a reservoir in subcatchment 4. Subarea runoff computations are performed using Snyder's synthetic unit hydrograph with rainfall loss rates determined using the SCS curve number method, channel routing is carried out by the Muskingum method, and routing through the reservoir by the level-pool method.
+
+The following Table presents the existing characteristics of the subcatchments. The total watershed area is 5.51 mi$^2$.
+\begin{center}
+\begin{tabular}{ccccc}\toprule
+\textbf{Subcatchment}&\textbf{Area}&\textbf{Watershed}&\textbf{Length to}&\textbf{SCS curve}\\
+&&\textbf{length}&\textbf{centroid}&\textbf{number}\\
+&&$L$&$L_{\mathrm{CA}}$&\textbf{CN}\\
+&\textbf{(mi$^2$)}&\textbf{(mi)}&\textbf{(mi)}&\\\midrule
+1&1.52&2.65&1.40&70\\2&2.17&1.85&0.68&84\\3&0.96&1.13&0.60&80\\4&0.86&1.49&0.79&70\\\bottomrule
+\end{tabular}
+\end{center}
+The parameters for Snyder's synthetic unit hydrograph for the existing condition are $C_p=0.25$ and $C_t=0.38$. The flood wave travel time (Muskingum coefficient $K$) for the stream reach passing through subarea 3 is estimated as 0.3 h, and the travel time for subarea 1 is estimated as 0.6 h. The Muskingum $X$ has been approximated as 0.2 for each of the two stream reaches.
+
+The design rainfall is a hypothetical 100-year-return-period storm defined by the following depth-duration data.
+% Source PDF 495
+\origpage{510}%
+\begin{center}
+\begin{tabular}{lcccccccc}\toprule
+\textbf{Duration}&5 min&15 min&1 h&2 h&3 h&6 h&12 h&24 h\\
+\textbf{Rainfall (in)}&0.38&0.74&1.30&1.70&2.10&3.00&5.00&7.00\\\bottomrule
+\end{tabular}
+\end{center}
+A residential development in subcatchment 4 will increase the impervious area so that the developed SCS curve number will be 85. The unit hydrograph parameters are expected to change to $C_t=0.19$ and $C_p=0.5$. Modification of the channel through subcatchment 1 will change its Muskingum routing parameters to $K=0.4$ h and $X=0.3$. The detention reservoir to be constructed at the outlet of subcatchment 4 has the following characteristics:
+\begin{center}
+\begin{tabular}{l@{\hspace{1.5em}}l|cc}\toprule
+Low-level outlet&&Reservoir capacity&Elevation\\
+\quad Diameter&5 ft&(acre$\cdot$ft)&(ft above MSL)\\\cmidrule(lr){3-3}\cmidrule(lr){4-4}
+\quad Cross-sectional area&19.63 ft$^2$&0&388.5\\
+\quad Orifice coefficient&0.71&6&394.2\\
+\quad Centerline elevation&391 ft (above MSL)&12&398.2\\
+Overflow spillway (ogee type)&&18&400.8\\
+\quad Length&30 ft&23&401.8\\
+\quad Weir coefficient&2.86&30&405.8\\
+\quad Crest elevation&401.8 ft (above MSL)&&\\\bottomrule
+\end{tabular}
+\end{center}
+
+\solution The parameters used for Snyder's unit hydrograph in HEC-1 are $t_p$ and $C_p$; $t_p$ is calculated for the existing condition using Eq.~(7.7.2) with $C_1=1.0$, and $C_t$, $L$, and $L_{\mathrm{CA}}$ as given above. For example, for subcatchment 1,
+\[
+t_p=C_t(LL_{\mathrm{CA}})^{0.3}=0.38(2.65\times1.40)^{0.3}=0.56\text{ h}
+\]
+The results of this calculation for the four subcatchments are:
+\begin{center}
+\begin{tabular}{lccccc}\toprule
+&\multicolumn{5}{c}{\textbf{Subcatchment}}\\\cmidrule(l){2-6}
+&\textbf{1}&\textbf{2}&\textbf{3}&\textbf{4}&\textbf{4 urbanized}\\\midrule
+$C_t$&0.38&0.38&0.38&0.38&0.19\\
+$t_p$&0.56&0.41&0.34&0.40&0.20\\\bottomrule
+\end{tabular}
+\end{center}
+
+The HEC-1 input for the Castro Valley Creek catchment is shown in Table~15.2.1. The data file has been annotated in the figure so that it can be understood better. Use of HEC-1's multiplan option enables the runoff hydrographs for all three conditions to be calculated in one computer run. Plan 1 is for existing conditions, plan 2 has subcatchment 4 urbanized, and plan 3 introduces the reservoir and channel modifications.
+
+Each component operation begins with a KK card. The input has been set up so that the runoff from subcatchment 4 is determined first, then routing through the proposed detention reservoir is performed, followed by the Muskingum routing through subcatchment 1. Next, the rainfall-runoff computation is performed for
+% Source PDF 496
+\origpage{511}%
+% Source PDF 497
+\origpage{512}%
+% Source PDF 498
+\origpage{513}%
+% Source PDF 499
+\origpage{514}%
+subcatchment 1 and the resulting runoff hydrograph added to the runoff hydrograph from subcatchment 4. Next, rainfall-runoff computations are performed for subcatchment 2, and this runoff is routed through subcatchment 3 and added to the outlet hydrograph. The final step is to perform the rainfall-runoff computations for subcatchment 3 and to add this result to the outlet hydrograph.
+
+The resulting runoff hydrographs at the outlet of subcatchment 4 and at the outlet of the entire catchment for each of the three plans are shown in Fig.~15.2.3. The peak discharge from subcatchment 4 under existing conditions is 271 cfs, and under urbanized conditions, 909 cfs. The detention reservoir reduces the peak discharge to 482 cfs. The peak water surface elevation in the reservoir is 402.88 ft above mean sea level (MSL) at time 12.67 h. The peak discharges at the outlet are 1906 cfs for existing conditions, 2258 cfs for urbanized conditions, and 2105 cfs for urbanized conditions with the reservoir and channel modifications.
+\end{example}
+
+\bookfig[tp]{15.2.1}{The Castro Valley watershed (Example 15.2.1). (\emph{Source}: Ford, 1986.)}
+
+\bookfig[tp]{15.2.2}{Schematic diagram of Castro Valley watershed showing components of HEC-1 analysis.}
+
+\newcommand{\hecin}[1]{\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.04}%
+\begin{tabular}{@{}w{r}{.36cm}w{l}{.52cm}*{10}{w{r}{1.06cm}}w{l}{2.5cm}@{}}\toprule
+\multicolumn{2}{@{}l}{\textbf{Column: 1}}&\textbf{8}&\textbf{16}&\textbf{24}&\textbf{32}&\textbf{40}&\textbf{48}&\textbf{56}&\textbf{64}&\textbf{72}&\textbf{80}&\\\midrule
+#1\bottomrule\end{tabular}}
+
+\begin{table}[p]\begin{minipage}{\linewidth}
+\tabcap{15.2.1}{HEC-1 input for the Castro Valley watershed (Example 15.2.1).}
+\hecin{1&ID&\multicolumn{6}{l}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}CASTRO VALLEY CREEK CATCHMENT}}&\multicolumn{5}{l@{}}{\rlap{[Identification cards]}}\\
+2&ID&\multicolumn{11}{l@{}}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}CONSIDER EXISTING CONDITIONS, DEVELOPED CONDITIONS AND}}\\
+3&ID&\multicolumn{11}{l@{}}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}DEVELOPED CONDITIONS WITH IMPROVEMENTS}}\\
+4&IT&5&0&0&289&&&\multicolumn{5}{l@{}}{\rlap{[Time step (min) and duration of computation]}}\\
+5&JP&3&&&&&&\multicolumn{5}{l@{}}{\rlap{[Multiplan option with 3 plans]}}\\
+&\multicolumn{11}{l}{\rlap{* PLAN1 = EXISTING CONDITIONS}}&\\
+&\multicolumn{11}{l}{\rlap{* PLAN2 = URBANIZED CONDITIONS}}&\\
+&\multicolumn{11}{l}{\rlap{* PLAN3 = URBANIZED CONDITIONS WITH IMPROVEMENTS}}&\\[1.1ex]
+6&KK&SUB4&&&&&&\multicolumn{5}{l@{}}{\rlap{[Component identification card]}}\\
+7&KM&\multicolumn{6}{l}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}RUNOFF COMPUTATIONS FOR SUBCATCHMENT 4}}&\multicolumn{5}{l@{}}{\rlap{[Comment card]}}\\
+8&PH&1&5.51&0.38&0.74&1.30&1.70&2.10&3.00&5.00&7.00&[Precip]\\
+9&BA&0.86&&&&&&\multicolumn{5}{l@{}}{\rlap{[Basin area in square miles]}}\\
+10&LS&0&70&&&&&\multicolumn{5}{l@{}}{\rlap{[SCS loss rate parameters CN = 70]}}\\
+11&US&0.40&0.25&&&&&\multicolumn{5}{l@{}}{\rlap{[Snyders unit hydrograph parameters, $t_p$ and $C_p$]}}\\
+12&KP&2&&&&&&\multicolumn{5}{l@{}}{\rlap{[Second plan, urbanized conditions]}}\\
+13&LS&0&85&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+14&US&0.20&0.5&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+15&KP&3&&&&&&\multicolumn{5}{l@{}}{\rlap{[Third plan, also urbanized]}}\\
+16&LS&0&85&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+17&US&0.20&0.5&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\[1.1ex]
+18&KK&RES4&&&&&&\multicolumn{5}{l@{}}{\rlap{[Reservoir in subarea 4]}}\\
+19&KM&\multicolumn{11}{l@{}}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}ROUTE SUB4 THROUGH RESERVOIR}}\\
+20&KP&1&&&&&&\multicolumn{5}{l@{}}{\rlap{[Runoff not routed through reservoir}}\\
+21&RN&&&&&&&\multicolumn{5}{l@{}}{\rlap{\quad in plans 1 and 2]}}\\
+22&KP&2&&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+23&RN&&&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+}
+\end{minipage}\end{table}
+
+\begin{table}[p]\begin{minipage}{\linewidth}
+\renewcommand{\thetable}{15.2.1 \emph{(cont.)}}\renewcommand{\theHtable}{15.2.1.cont}\caption{HEC-1 input for the Castro Valley watershed (Example 15.2.1).}
+\hecin{24&KP&3&&&&&&\multicolumn{5}{l@{}}{\rlap{[Routing through reservoir in plan 3]}}\\
+25&RS&1&STOR&0&&&&\multicolumn{5}{l@{}}{\rlap{[Reservoir routing]}}\\
+26&SV&0&6&12&18&23&30&\multicolumn{5}{l@{}}{\rlap{[Volume in acre$\cdot$ft]}}\\
+27&SE&388.5&394.2&398.2&400.8&401.8&405.8&\multicolumn{5}{l@{}}{\rlap{[Elevation in feet above MSL]}}\\
+28&SL&391&19.63&0.71&0.5&&&\multicolumn{5}{l@{}}{\rlap{[Pipe outlet characteristics]}}\\
+29&SS&401.8&30&2.86&1.5&&&\multicolumn{5}{l@{}}{\rlap{[Spillway characteristics]}}\\[1.1ex]
+30&KK&OUT&&&&&&\multicolumn{5}{l@{}}{\rlap{[Channel routing component]}}\\
+31&KM&\multicolumn{11}{l@{}}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}ROUTE SUBCATCHMENT 4 RUNOFF TO OUTLET}}\\
+32&KP&1&&&&&&\multicolumn{5}{l@{}}{\rlap{[Plans 1 and 2 are the same.]}}\\
+33&RM&1&0.6&0.2&&&&\multicolumn{5}{l@{}}{\rlap{[Muskingum parameters $K=0.6$ h, $X=0.2$]}}\\
+34&KP&3&&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+35&RM&1&0.4&0.3&&&&\multicolumn{5}{l@{}}{\rlap{[New Muskingum parameters for plan 3]}}\\[1.1ex]
+36&KK&SUB1&&&&&&\multicolumn{5}{l@{}}{\rlap{[Runoff from subarea 1]}}\\
+37&KM&\multicolumn{11}{l@{}}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}RUNOFF COMPUTATIONS FOR SUBCATCHMENT 1}}\\
+38&BA&1.52&&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+39&LS&0&70&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+40&US&0.56&0.25&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\[1.1ex]
+41&KK&OUT&&&&&&\multicolumn{5}{l@{}}{\rlap{[Addition of two hydrographs]}}\\
+42&KM&\multicolumn{11}{l@{}}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}COMBINE SUBCATCHMENT 1 RUNOFF WITH SUBCATCHMENT RUNOFF ROUTED TO OUTLET}}\\
+43&HC&2&&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\[1.1ex]
+44&KK&SUB2&&&&&&\multicolumn{5}{l@{}}{\rlap{[Runoff from subarea 2]}}\\
+45&KM&\multicolumn{11}{l@{}}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}RUNOFF COMPUTATIONS FOR SUBCATCHMENT 2}}\\
+46&BA&2.17&&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+47&LS&0&84&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+48&US&0.41&0.25&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+}
+\end{minipage}\end{table}
+
+\begin{table}[p]\begin{minipage}{\linewidth}
+\renewcommand{\thetable}{15.2.1 \emph{(cont.)}}\renewcommand{\theHtable}{15.2.1.cont}\caption{HEC-1 input for the Castro Valley watershed (Example 15.2.1).}
+\hecin{49&KK&OUT&&&&&&\multicolumn{5}{l@{}}{\rlap{[Channel routing to outlet by the Muskingum method]}}\\
+50&KM&\multicolumn{11}{l@{}}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}ROUTE SUBCATCHMENT 2 RUNOFF TO OUTLET}}\\
+51&RM&1&0.3&0.2&&&&\multicolumn{5}{l@{}}{\rlap{}}\\[1.1ex]
+52&KK&OUT&&&&&&\multicolumn{5}{l@{}}{\rlap{[Addition of two hydrographs]}}\\
+53&KM&\multicolumn{11}{l@{}}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}COMBINE HYDROGRAPHS AT OUTLET}}\\
+54&HC&2&&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\[1.1ex]
+55&KK&SUB3&&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+56&KM&\multicolumn{11}{l@{}}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}RUNOFF COMPUTATIONS FOR SUBCATCHMENT 3}}\\
+57&BA&0.96&&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+58&LS&0&80&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\
+59&US&0.34&0.25&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\[1.1ex]
+60&KK&OUT&&&&&&\multicolumn{5}{l@{}}{\rlap{[Addition of two hydrographs]}}\\
+61&KM&\multicolumn{11}{l@{}}{\rlap{\fontsize{6.4}{8}\selectfont\hspace{.02cm}COMBINE HYDROGRAPHS AT OUTLET}}\\
+62&HC&2&&&&&&\multicolumn{5}{l@{}}{\rlap{}}\\[1.1ex]
+63&ZZ&&&&&&&\multicolumn{5}{l@{}}{\rlap{[Termination card]}}\\
+}
+\tabsource{The comments in brackets [ ] are for interpretation of the figure only and are not part of the actual input data.}
+\end{minipage}\end{table}
+
+\bookfig[tp]{15.2.3}{Discharge hydrographs at RES4 and at outlet (Example 15.2.1). Plan 1 is for existing conditions, Plan 2 has subcatchment 4 urbanized, and Plan 3 introduces a reservoir and channel modifications downstream of subcatchment 4.}
+
+% Source PDF 500
+\origpage{515}%
+\subsection{Urban Storm Drainage Models}
+
+The first computerized models of urban storm drainage were developed during the late 1960s, and since that time a multitude of models have been discussed in the literature. The models applicable to design of storm sewer systems can be classified as \emph{design models}, \emph{flow prediction models}, and \emph{planning models}.
+
+\runin{Design models.} These models determine the sizes and other geometric dimensions of storm sewers (and of other facilities) for a new system or an extension or improvement to an existing system. The design computations are usually carried out for a specified design return period.
+
+Design models may be classified further into \emph{hydraulic design models} and \emph{least-cost optimal design models}. Hydraulic design models range from the simple rational method to much more sophisticated flow simulation models based upon solving the dynamic wave equations. One example of a hydraulic design model is ILLUDAS (Illinois Urban Drainage Area Simulator), developed by Terstriep and Stall (1974), which is popular both in the United States and abroad. This model is an extension of the British TRRL (Transportation and Road Research Laboratory) model (Watkins, 1962) to include both paved-area and grassed-area hydrographs. A flow chart for the ILLUDAS program is given in Fig.~15.2.4.
+
+Least-cost optimal design models are intended for determining the lowest-cost storm sewer layout and pipe diameters that will convey storm drainage adequately. These models are based on optimization techniques such as linear programming, dynamic programming, nonlinear programming, heuristic techniques, or a combination of these. The flow simulation for the sewer network is considered a part of the optimization. One of the more comprehensive models of this type is a dynamic programming model called ILSD (Illinois Sewer Design) developed by Yen, et al. (1976).
+
+\runin{Flow prediction models.} These models simulate the flow of storm water in existing systems of known geometric sizes or in proposed systems with predetermined geometric sizes. Most flow prediction models simulate the flow for a single rainfall event, but some can simulate the response to a sequence of events. The simulation might be for historical, real-time, or synthetically-generated storm events. At least some simple hydraulics is considered in most models. A model may or may not include water quality simulation. The purpose of a flow simulation may be to check the adequacy and performance of an existing or proposed system for flood mitigation and water pollution control, to provide information for storm water management, or to form part of a real-time operational control system.
+
+An emerging design philosophy is to use either traditional (rational method) or more advanced optimization methods for designing a storm sewer system, then checking the final design by detailed hydraulic simulation and cost analysis. An example of this approach is a British design and analysis procedure called the Wallingford Storm Sewer Package (WASSP; see Price, 1981).
+% Source PDF 501
+\origpage{516}%
+
+\bookfig[tp]{15.2.4}{Flowchart for the ILLUDAS urban storm drainage model (\emph{Source}: Terstriep and Stall, 1974).}
+
+% Source PDF 502
+\origpage{517}%
+\runin{Planning models.} These models are used for broader planning studies of urban stormwater problems, usually for a relatively large space frame and over a relatively long period of time. The quantity and quality of storm water is treated in a gross manner, considering only the mass conservation of water and pollutants without considering the dynamics of their motion through the system. Planning models are employed for such tasks as studies of receiving water quality and treatment facilities. They do not require detailed geometric information on the drainage facilities as do the first two groups of models. Typical examples of planning models are: (1) STORM (Storage, Treatment, Overflow, Runoff Model), created by the U.~S. Army Corps of Engineers (1976); (2) SWMM (Storm Water Management Model), developed by Metcalf and Eddy, Inc., the University of Florida, and Water Resources Engineers, Inc., (Metcalf and Eddy, 1971; U.~S. Environmental Protection Agency, 1977); (3) RUNQUAL (Runoff Quality), which includes the hydraulic portion of the SWMM RUNOFF model and the stream water quality model QUAL-II (Roesner, Giguere, and Davis, 1977); (4) HSPF (Hydrocomp Simulation Program---Fortran) developed by Johnson, et al. (1980), which is a later version of the Stanford Watershed Model; and (5) MITCAT (MIT catchment model) by Harley, Perkins, and Eagleson (1970).
+
+\section{Flood Plain Analysis}
+
+A flood plain is the normally dry land area adjoining rivers, streams, lakes, bays, or oceans that is inundated during flood events. The most common causes of flooding are the overflow of streams and rivers and abnormally high tides resulting from severe storms. The flood plain can include the full width of narrow stream valleys, or broad areas along streams in wide, flat valleys. As shown in Fig.~15.3.1, the channel and flood plain are both integral parts of the natural conveyance of a stream. The flood plain carries flow in excess of the channel capacity and the greater the discharge, the further the extent of flow over the flood plain.
+
+The first step in any flood plain analysis is to collect data, including topographic maps, flood flow data if a gaging station is nearby, rainfall data if flood flow data are not available, and surveyed cross sections and channel roughness estimates at a number of points along the stream.
+
+A determination of the flood discharge for the desired return period is required. If gaged flow records are available, a flood flow frequency analysis can be performed. If gaged data are not available, then a rainfall-runoff analysis must be performed to determine the flood discharge. The rainfall hyetograph is determined for the desired return period, a synthetic unit hydrograph is developed for each subarea of the drainage basin, and the direct runoff hydrograph from each subarea is calculated. The subarea direct runoff hydrographs are routed downstream and added to determine the total direct runoff hydrograph at the most downstream part of the drainage basin, as was illustrated in Example~15.2.1 for Castro Valley. The peak discharge of the most downstream hydrograph is used as the design flood discharge.
+
+% Source PDF 503
+\origpage{518}%
+Once the flood discharge for the desired return period has been determined, the next step is to determine the profile of water surface elevation along the channel. This analysis can be carried out assuming steady, gradually-varied, nonuniform flow using a one-dimensional model such as HEC-2 (U.~S. Army Corps of Engineers, 1982), or a two-dimensional model based upon either finite differences or finite elements (Lee and Bennett, 1981; Lee, et al., 1982; Mays and Taur, 1984). One-dimensional models allow the flow properties to vary along the channel only, while two-dimensional models account for changes across the channel as well. Alternatively, an unsteady flow analysis can be performed to identify the maximum water surface elevation at various cross sections during the propagation of the flood wave through a stream or river reach, using DAMBRK, DWOPER, or FLDWAV, as described in Chap.~10. Unsteady flow models are necessary for flood plain delineation in large lakes because the storage in the lake alters the shape and peak discharge of the flood hydrograph as it passes through.
+
+\bookfig[tp]{15.3.1}{Typical sections and profiles in an unobstructed reach of stream valley. (\emph{Source}: Waananen, et al., 1977. Used by permission.)}
+
+% Source PDF 504
+\origpage{519}%
+After the water surface elevations have been determined, the area covered by the flood plain is delineated. The lateral extent of the flood plain is determined by finding ground points on both sides of the stream that correspond to the flood profile (water surface) elevations. Ground elevations in the flood plain can be determined from topographic maps, street maps, or stereo aerial photos. Topographic maps are the most convenient, with the elevations given by contour lines. The flood plain boundary is determined by following the contour line that corresponds to the flood profile elevation for a particular area. Of course, the flood plain delineation is only as accurate as the topographic maps used. After flood levels have been determined for a particular reach of stream the actual location of the flood plain boundaries should be checked by field surveys.
+
+In order to provide a standard national procedure, the 100-year flood has been adopted by the U.~S. Federal Emergency Management Agency (FEMA) as the base flood for purposes of flood plain management measures. The 500-year flood is also employed to indicate additional areas of flood risk in the community. For each stream studied in detail, the boundaries of the 100- and 500-year floods are normally delineated using the flood elevations determined at each cross section. Between cross sections, the boundaries are interpolated using topographic maps at a scale of 1:24,000 with a contour interval of 10 feet or 20 feet. In cases where the 100- and 500-year flood boundaries are close together, only the 100-year boundary is shown.
+
+Encroachment on flood plains, such as by artificial fill material, reduces the flood-carrying capacity, increases the flood heights of streams, and increases flood hazards in areas beyond the encroachment. One aspect of flood plain management involves balancing the economic gain from flood plain development against the resulting increase in flood hazard. For purposes of FEMA studies, the 100-year flood area is divided into a \emph{floodway} and a \emph{floodway fringe}, as shown in Fig.~15.3.2. The floodway is the channel of a stream plus any adjacent flood
+% Source PDF 505
+\origpage{520}%
+plain areas that must be kept free of encroachment in order for the 100-year flood to be carried without substantial increases in flood heights. FEMA's minimum standards allow an increase in flood height of 1.0 foot, provided that hazardous velocities are not produced. The floodway fringe is the portion of the flood plain that could be completely obstructed without increasing the water surface elevation of the 100-year flood by more than 1.0 foot at any point.
+
+\bookfig[tp]{15.3.2}{Definition of floodway and floodway fringe. The floodway fringe is the area between the designated floodway limit and the limit of the selected flood. The floodway limit is defined so that encroachment limited to the floodway fringe will not significantly increase flood elevation. The 100-year flood is commonly used and a one-foot allowable increase is standard in the United States.}
+
+\bookfig[tp]{15.3.3}{Flood hazard map for Napa, California. (\emph{Source}: Waananen, et al., 1977 Used with permission.)}
+
+% Source PDF 506
+\origpage{521}%
+Two types of flood plain inundation maps, flood-prone area and flood hazard maps, have been used. Flood-prone area maps show areas likely to be flooded by virtue of their proximity to a river, stream, bay, ocean, or other watercourse as determined from readily available information. Flood hazard maps such as Fig.~15.3.3 for Napa, California, show the extent of inundation as determined from a thorough technical study of flooding at a given location. Flood hazard maps are commonly used in flood plain information reports and require updating when changes have occurred in the channels, on the flood plains, and in upstream areas. These changes include structural modifications and channel or flood plain modifications in upstream areas. Development of new buildings on the flood plain, obstructions, or other land use changes can affect the stream discharges, water surface elevation, and flow velocities, thereby changing the elevation profile defining the flood plain.
+
+\section{Flood Control Reservoir Design}
+
+Urbanization increases both the volume and the velocity of runoff, and efforts have been made in urban areas to offset these effects. Storm water detention basins provide one means of managing storm water. A storm water detention basin can range from as simple a structure as the backwater effect behind a highway or road culvert, up to a large reservoir with sophisticated control devices.
+
+\emph{Detention} is the holding of runoff for a short period of time before releasing it to the natural water course. The terms ``detention'' and ``retention'' are often misused; \emph{retention} is the holding of water in a storage facility for a considerable length of time, for aesthetic, agricultural, consumptive, or other uses. The water might never be discharged to a natural watercourse, but instead be consumed by plants, evaporation, or infiltration into the ground. Detention facilities generally do not significantly reduce the total volume of surface runoff, but simply reduce peak flow rates by redistributing the flow hydrograph. However, there are exceptions: for example, the reduced surface runoff volume from land areas that have been contour-plowed, and the reduced surface runoff from detention basins on granular soils.
+
+\emph{On-site detention} of storm water is storage of runoff on or near the site where precipitation occurs. In some applications, the runoff may first be conducted short distances by collector sewers located on or adjacent to the site of the detention facility. On-site detention is distinguished from \emph{downstream detention} by its proximity to the upper end of a basin and its use of small detention facilities as opposed to the larger dams normally associated with downstream detention.
+
+The concept of detaining runoff and releasing it at a regulated rate is an important principle in storm water management. In areas having appreciable topographic relief, detention storage attenuates peak flow rates and the high kinetic energy of surface runoff. Such flow attenuation can reduce soil erosion and the amounts of contaminants of various kinds that are assimilated and transported by urban runoff from land, pavements, and other surfaces. Several different
+% Source PDF 507
+\origpage{522}%
+methods exist for the detention of storm water, including underground storage, storage in basins and ponds, parking lot storage, and rooftop detention.
+
+There are several considerations involved in the design of storm water detention facilities. These are: (1) the selection of a design rainfall event, (2) the volume of storage needed, (3) the maximum permitted release rate, (4) pollution control requirements and opportunities, and (5) design of the outlet works for releasing the detained water. Flow simulation models such as the HEC-1 model can be used to perform reservoir routing to check the adequacy of detention basin designs.
+
+The hypothetical ponded area in Fig.~15.4.1 serves as an example of a detention pond. Figure~15.4.2 provides a comparison of the outflow hydrographs from this detention pond with the corresponding inflow hydrographs for various flow volumes. In all cases, the detention pond reduces the flood peak discharge, but less so when the volume of runoff is large than when it is small.
+
+\bookfig[tp]{15.4.1}{Schematic representation of wedge-shaped ponding area with box culvert outlet. (\emph{Source}: Craig and Rankl, 1978. Used with permission.)}
+
+\subsection{Modified Rational Method}
+
+The \emph{modified rational method} is an extension of the rational method for rainfalls lasting longer than the time of concentration. This method was developed so that the concepts of the rational method could be used to develop hydrographs for storage design, rather than just flood peak discharges for storm sewer design. The modified rational method can be used for the preliminary design of detention storage for watersheds of up to 20 or 30 acres.
+
+The shape of the hydrograph produced by the modified rational method is a trapezoid, constructed by setting the duration of the rising and recession
+% Source PDF 508
+\origpage{523}%
+% Source PDF 509
+\origpage{524}%
+limbs equal to the time of concentration $t_c$, and computing the peak discharge assuming various rainfall durations. Figure~15.4.3 illustrates modified-rational-method hydrographs developed for a drainage basin that has a 10-minute time of concentration and is subject to rainfall of various durations longer than 10 minutes. For example, consider the tallest trapezoid in the figure. Its rainfall duration is $T_d=20$ min, and the corresponding rainfall intensity $i$ is used in the rational formula (15.1.1) to compute the peak discharge. The hydrograph rises linearly to this discharge at the time of concentration (10 minutes), is constant until the rainfall ceases (20 minutes), then recedes linearly to zero discharge at 30 minutes. The hydrographs for longer rainfall durations have lower peak discharges because their rainfall intensities are lower.
+
+\bookfig[tp]{15.4.2}{Comparison of inflow and outflow hydrographs for a detention basin. The inflow peaks are all 1000 cfs; however, the inflow volumes vary. The ponding area is a hypothetical wedge-shaped storage area (Fig.~15.4.1), and a 4 ft $\times$ 4 ft box culvert serves as the outlet. The pond width is 60 ft with a slope of 0.02 ft/ft. The flow with the largest volume results in the highest outflow rate from the pond. (\emph{Source}: Craig and Rankl, 1978. Used with permission.)}
+
+If an allowable discharge out of a proposed detention basin is known, such as from a requirement that the peak discharge from the detention pond not be greater than the peak discharge from the area under predeveloped conditions, then the required detention storage for each rainfall duration can be approximated by determining the area of the trapezoidal hydrograph above the allowable discharge. By calculating the storage for hydrographs of rainfalls of various durations, the hydrologist can determine the critical duration for the design storm as the one requiring the greatest detention storage. This critical duration can also be determined analytically.
+
+\bookfig[tp]{15.4.3}{Typical storm water runoff hydrographs for the modified rational method with various rainfall durations.}
+
+% Source PDF 510
+\origpage{525}%
+Figure~15.4.4 is a representation of inflow and outflow hydrographs for a detention basin design. In this figure, $\alpha$ is the ratio of the peak discharge before development, $Q_A$ (or peak discharge from the detention basin), and the peak discharge after development, $Q_p$:
+\begin{equation}
+\alpha=\frac{Q_A}{Q_p} \tag{15.4.1}
+\end{equation}
+The ratio of the times to peak in the two hydrographs is $\gamma$. $V_r$ is the volume of runoff after development. The volume of storage $V_s$ needed in the basin is the accumulated volume of inflow minus outflow during the period when the inflow rate exceeds the outflow rate, shown shaded in the figure.
+
+\bookfig[tp]{15.4.4}{Inflow and outflow hydrographs for detention design. The outflow hydrograph is based on the inflow hydrograph for predeveloped conditions or on other more restrictive outflow criteria. (\emph{Source}: Donahue, McCuen, and Bondelid, 1981. Used with permission.)}
+
+Using the geometry of the trapezoidal hydrographs, the ratio of the volume of storage to the volume of runoff, $V_s/V_r$, can be determined (Donahue, McCuen, and Bondelid, 1981):
+\begin{equation}
+\frac{V_s}{V_r}=1-\alpha\left[1+\frac{T_p}{T_d}\left(1-\frac{\gamma+\alpha}{2}\right)\right] \tag{15.4.2}
+\end{equation}
+where $T_d$ is the duration of the precipitation and $T_p$ is the time to peak of the inflow hydrograph.
+
+% Source PDF 511
+\origpage{526}%
+Consider a rainfall intensity-duration relationship of the form
+\begin{equation}
+i=\frac{a}{T_d+b} \tag{15.4.3}
+\end{equation}
+where $i$ is rainfall intensity and $a$ and $b$ are coefficients. The volume of runoff after development is equal to the volume under the inflow hydrograph:
+\begin{equation}
+V_r=Q_pT_d \tag{15.4.4}
+\end{equation}
+The volume of storage is determined by substituting (15.4.4) into (15.4.2), and rearranging to get
+\begin{align}
+V_s&=Q_pT_d\left\{1-\alpha\left[1+\frac{T_p}{T_d}\left(1-\frac{\gamma+\alpha}{2}\right)\right]\right\} \tag{15.4.5}\\
+&=T_dQ_p-Q_AT_d-Q_AT_p+\frac{\gamma Q_AT_p}{2}+\frac{Q_A^2T_p}{2}\frac{1}{Q_p} \tag{15.4.6}
+\end{align}
+where $\alpha$ has been replaced by $Q_A/Q_p$.
+
+The duration that results in the maximum detention is determined by substituting $Q_p=CiA=CAa/(T_d+b)$, then differentiating (15.4.6) with respect to $T_d$ and setting the derivative equal to zero:
+\begin{align*}
+\od{V_s}{T_d}=0&=T_d\od{Q_p}{T_d}+Q_p-Q_A+\frac{Q_A^2T_p}{2}\left[\od{(1/Q_p)}{T_d}\right]\\
+&=\frac{-T_dCAa}{(T_d+b)^2}+\frac{CAa}{T_d+b}-Q_A+\frac{Q_A^2T_p}{2CAa}\\
+&=\frac{bCAa}{(T_d+b)^2}-Q_A+\frac{Q_A^2T_p}{2CAa}
+\end{align*}
+where it is assumed that $Q_A$, $T_p$, and $\gamma$ are constants. Solving for $T_d$,
+\begin{equation}
+T_d=\left(\frac{bCAa}{Q_A-\dfrac{Q_A^2T_p}{2CAa}}\right)^{1/2}-b \tag{15.4.7}
+\end{equation}
+The time to peak $T_p$ is set equal to the time of concentration.
+
+\begin{example}{15.4.1}
+Determine the critical duration $T_d$ (i.e., the one that requires the maximum detention storage) for a 25-acre watershed with a developed runoff coefficient $C=0.825$. The allowable discharge is the predevelopment discharge of 18 cfs. The time of concentration for the developed conditions is 20 min, and for undeveloped conditions is 40 min. The applicable rainfall-intensity-duration relationship is
+\[
+i=\frac{96.6}{T_d+13.9}
+\]
+% Source PDF 512
+\origpage{527}%
+\solution The critical duration is found from Eq.~(15.4.7):
+\begin{align*}
+T_d&=\left(\frac{(13.9)(0.825)(25.0)(96.6)}{18-\dfrac{(18)^2(20)}{2(0.825)(25)(96.6)}}\right)^{1/2}-13.9\\
+&=27.23\text{ min}
+\end{align*}
+\end{example}
+
+\begin{example}{15.4.2}
+Determine the maximum detention storage for the watershed described in Example~15.4.1 if $\gamma=40/20=2$.
+
+\solution The peak discharge for the duration of 27.23 min is
+\begin{align*}
+Q_p&=CA\left(\frac{a}{T_d+b}\right)\\
+&=(0.825)(25)\left(\frac{96.6}{27.23+13.9}\right)\\
+&=48.44\text{ cfs}
+\end{align*}
+By Eq.~(15.4.6), then,
+\begin{align*}
+V_s&=(27.23)(48.44)-(18)(27.23)-(18)(20)+(18)(20)\left(\frac22\right)+\frac{(18)^2(20)}{2}\,\frac{1}{48.44}\\
+&=895.77\text{ cfs}\cdot\text{min}\times60\text{ s/min}\\
+&=53{,}746.\text{ ft}^3
+\end{align*}
+As a comparison, from (15.4.4), $V_r=Q_pT_d=48.44\times27.23=1319\text{ cfs}\cdot\text{min}=79{,}140\text{ ft}^3$, so $V_s/V_r=53{,}746/79{,}140=0.68$. Hence the detention pond will store 68\% of its inflow hydrograph in this example.
+\end{example}
+
+\section{Flood Forecasting}
+
+Flood forecasting is an expanding area of application of hydrologic techniques. The goal is to obtain real-time precipitation and stream flow data through a microwave, radio, or satellite communications network, insert the data into rainfall-runoff and stream flow routing programs, and forecast flood flow rates and water levels for periods of from a few hours to a few days ahead, depending on the size of the watershed. Flood forecasts are used to provide warnings for people to evacuate areas threatened by floods, and to help water management personnel operate flood control structures, such as gated spillways on reservoirs. The data collection systems used in flood forecasting are described in Chap.~6.
+
+The components involved in a flood forecasting model for a large reservoir system can be illustrated by considering a model developed at the University of Texas at Austin for the Highland Lakes reservoir system on the lower Colorado River basin in central Texas (Fig.~15.5.1; see Unver, Mays, and Lansey, 1987). This system is characterized by integrated operation of several reservoirs for\ednote{The scan from which this text was set breaks off here, in the middle of a sentence at the foot of page 527. Pages 528--560 of the book (the rest of Sec.~15.5, Sec.~15.6, and the references and problems of this chapter) are missing from it.}

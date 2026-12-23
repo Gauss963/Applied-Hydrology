@@ -1,0 +1,15 @@
+\begin{tikzpicture}[px]
+\draw[->] (1034,195)--(1034,88); \draw[->] (1034,195)--(1317,195); \node[left] at (1030,93) {$I(t),Q(t)$};
+\draw[ForceRed,line width=2.4pt] (1099,194)--(1099,175); \node[above] at (1099,175) {1};
+\node (ui) at (1083,140) {Unit impulse}; \draw[->] (1066,152)--(1096,184);
+\draw[profile] (1100,195) .. controls (1118,186) and (1124,163) .. (1153,163) .. controls (1185,163) and (1190,194) .. (1258,195);
+\node[right,align=left] at (1200,156) {$u(t-\tau)$\\Impulse response function}; \draw[->] (1200,152)--(1175,169);
+\node[below] at (1099,197) {$\tau$}; \node at (1171,233) {Time $t$}; \node at (1171,259) {(\emph{a})};
+\draw[->] (950,463)--(950,290); \draw[->] (950,463)--(1408,463); \node[left] at (946,298) {$I(t),Q(t)$};
+\draw[ForceRed,line width=2.4pt] (1015,462)--(1015,368) (1109,462)--(1109,402); \node[left] at (1012,364) {3}; \node[left] at (1106,398) {2};
+\draw[profile] (1016,463) .. controls (1062,450) and (1050,322) .. (1079,322) .. controls (1097,322) and (1108,356) .. (1141,356) .. controls (1172,356) and (1176,333) .. (1192,333) .. controls (1212,333) and (1222,398) .. (1267,431) .. controls (1300,453) and (1320,462) .. (1366,463);
+\draw[dashed,Guide,semithick] (1092,333) .. controls (1125,388) and (1165,455) .. (1272,463);
+\draw[dashed,Guide,semithick] (1112,462) .. controls (1155,452) and (1160,370) .. (1189,370) .. controls (1208,370) and (1218,405) .. (1267,431);
+\node[right] at (1238,353) {$3u(t-\tau)+2u(t-\tau)$}; \draw[->] (1238,355)--(1219,366);
+\node[below] at (1015,466) {$\tau_1$}; \node[below] at (1110,466) {$\tau_2$}; \node at (1171,508) {Time $t$}; \node at (1171,533) {(\emph{b})};
+\end{tikzpicture}

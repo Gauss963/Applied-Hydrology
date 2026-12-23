@@ -1,0 +1,19 @@
+% Hydrographs traced from the scan.
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
+\begin{axis}[at={(0,0)},book axis,scale only axis,axis lines=left,axis line style={-},width=3.6cm,height=5.4cm,xmin=0,xmax=80,ymin=0,ymax=1010,xtick={0,20,...,80},ytick={200,400,...,1000},y tick label style={/pgf/number format/1000 sep=},xlabel={Time (min)},ylabel={Discharge (cfs)},clip=false]
+\addplot[BodyBlue,thick] coordinates {(0.0,1)(4.4,68)(6.7,211)(8.4,400)(10.0,600)(11.6,801)(13.6,980)(15.8,999)(18.7,859)(23.8,600)(31.3,340)(39.8,184)(54.2,84)(79.6,12)};
+\addplot[ForceRed,thick,dashed,smooth,tension=.5] coordinates {(0.0,1)(4.4,68)(6.9,107)(10.2,201)(13.1,274)(16.4,326)(20.9,365)(25.3,383)(29.8,387)(35.3,382)(40.9,370)(46.4,350)(52.0,321)(59.8,260)(66.4,180)(73.1,101)(79.6,31)};
+\node[anchor=north west,align=left,inner sep=0pt] at (axis cs:25,985) {Inflow peak =\\\quad 1000 cfs\\Outflow peak =\\\quad 401 cfs\\Inflow\\\quad volume =\\\quad 29.00\\\quad acre$\cdot$ft};
+\end{axis}
+\begin{axis}[at={(4.6cm,0)},book axis,scale only axis,axis lines=left,axis line style={-},width=7.2cm,height=5.4cm,xmin=0,xmax=160,ymin=0,ymax=1010,xtick={0,20,...,160},ytick={200,400,...,1000},y tick label style={/pgf/number format/1000 sep=},yticklabels={},xlabel={Time (min)},clip=false]
+\addplot[BodyBlue,thick] coordinates {(0.0,7)(7.9,73)(11.2,199)(14.5,394)(16.7,600)(19.2,800)(21.4,924)(25.1,993)(28.9,963)(34.8,812)(42.3,600)(55.8,341)(71.0,188)(95.9,87)(118.8,52)(143.0,17)(151.8,8)};
+\addplot[ForceRed,thick,dashed,smooth,tension=.5] coordinates {(0.0,7)(6.4,45)(9.7,79)(13.0,134)(16.7,199)(21.8,300)(27.3,374)(32.8,423)(38.3,447)(43.9,459)(50.5,462)(59.3,454)(70.3,429)(81.3,390)(92.3,337)(99.0,290)(105.6,233)(112.2,170)(118.8,115)(124.3,61)(128.3,43)};
+\node[anchor=north west,align=left,inner sep=0pt] at (axis cs:44,985) {Inflow peak = 1000 cfs\\Outflow peak = 471 cfs\\Inflow volume = 54.21 acre$\cdot$ft};
+\end{axis}
+\begin{axis}[at={(0,-7.4cm)},book axis,scale only axis,axis lines=left,axis line style={-},width=10.8cm,height=5.4cm,xmin=0,xmax=240,ymin=0,ymax=1010,xtick={0,20,...,240},ytick={200,400,...,1000},y tick label style={/pgf/number format/1000 sep=},xlabel={Time (min)},ylabel={Discharge (cfs)},clip=false]
+\addplot[BodyBlue,thick] coordinates {(0.0,2)(14.0,84)(22.6,201)(30.4,420)(39.2,722)(44.7,901)(50.1,970)(54.5,995)(59.8,930)(74.2,711)(82.8,586)(87.8,529)(103.6,357)(135.5,176)(178.9,92)(207.8,69)(240.0,40)};
+\addplot[ForceRed,thick,dashed,smooth,tension=.5] coordinates {(0.0,2)(8.5,34)(15.1,71)(21.7,128)(32.6,238)(43.6,357)(54.5,451)(63.3,493)(74.2,521)(87.4,531)(100.5,525)(113.6,507)(129.0,469)(142.1,428)(153.1,389)(162.9,336)(172.8,258)(182.6,180)(190.3,128)(199.0,94)(210.0,69)};
+\node[anchor=north west,align=left,inner sep=0pt] at (axis cs:85,960) {Inflow peak = 1000 cfs\\Outflow peak = 538 cfs\\Inflow volume = 101.26 acre$\cdot$ft};
+\draw[BodyBlue,thick] (axis cs:107,680)--(axis cs:137,680) node[right,text=black]{Inflow hydrograph}; \draw[ForceRed,thick,dashed] (axis cs:107,622)--(axis cs:137,622) node[right,text=black]{Outflow hydrograph};
+\end{axis}
+\end{tikzpicture}

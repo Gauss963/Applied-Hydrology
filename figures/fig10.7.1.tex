@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Latex,px=.0245,every node/.style={font=\footnotesize},bank/.style={SoilTan!80!black,line width=1.1pt,postaction={draw,line width=.4pt,decorate,decoration={border,segment length=1.1mm,amplitude=1.4mm,angle=#1}}}]
+\fill[FieldTeal!12] (150,865)--(186,992)--(463,992)--(505,865)--cycle;
+\draw[bank=-90] (152,865) .. controls (158,900) and (165,955) .. (186,992)--(463,992) .. controls (485,960) and (482,940) .. (486,925) .. controls (497,900) and (500,890) .. (506,865);
+\draw (150,865)--(506,865); \draw[construction] (94,890)--(500,890); \draw[construction] (123,915)--(142,915) (268,915)--(358,915) (66,993)--(186,993);
+\draw[BodyBlue,semithick] (172,865)--(252,946)--(373,946)--(454,865); \draw[BodyBlue,dashed] (221,865)--(268,915)--(358,915)--(404,865) (270,865)--(287,883)--(340,883)--(355,865);
+\pic at (313,865) {water level}; \node[right] at (372,839) {Breach}; \draw[->] (368,841)--(353,855)--(351,848)--(338,863);
+\draw (204,898)--(204,915)--(222,915); \node[left] at (203,907) {1}; \node at (214,925) {$z$}; \draw (425,896)--(425,915)--(405,915); \node[right] at (427,906) {1}; \node at (416,925) {$z$};
+\draw[dim,<->] (270,923)--node[fill=FieldTeal!12,inner sep=1pt]{$b$}(357,923); \draw[dim,<->] (252,958)--node[fill=FieldTeal!12,inner sep=1pt]{$B_w$}(373,958); \node at (317,977) {$(0\le b\le B_w)$};
+\draw[dim,<->] (104,890)--node[fill=white,inner sep=1pt]{$h$}(104,993); \draw[dim,<->] (132,915)--node[fill=white,inner sep=1pt]{$h_b$}(132,993);
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+\draw[->] (152,435)--(152,88); \draw[->] (152,435)--(438,435); \node[left] at (145,99) {$u$};
+\draw[profile] (177,355) .. controls (192,354) and (202,354) .. (213,352) .. controls (250,346) and (275,336) .. (299,321) .. controls (350,285) and (358,215) .. (381,155)--(392,124);
+\draw[ForceRed,semithick] (213,352)--(381,155) (299,321)--(381,155) (213,352)--(299,321);
+\foreach \x/\y/\n/\u/\v in {213/353/i-1/u(x-\Delta x)/x-\Delta x,299/321/i/u(x)/x,381/155/i+1/u(x+\Delta x)/x+\Delta x} {\draw[construction] (152,\y)--(\x,\y)--(\x,435); \fill (\x,\y) circle(2.1pt) node[below right,inner sep=2.5pt] {$\n$}; \node[left] at (148,\y) {$\u$}; \node[below] at (\x,441) {$\v$};}
+\node[below] at (468,441) {Distance $x$};
+\end{tikzpicture}

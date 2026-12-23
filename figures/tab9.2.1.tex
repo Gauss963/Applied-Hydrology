@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={anchor=base west,inner sep=0pt}]
+\path (0,0) node{$\displaystyle\frac1A\pd Qt$} (1.75,0) node{$+$} (2.5,0) node{$\displaystyle\frac1A\frac{\partial}{\partial x}\left(\frac{Q^2}{A}\right)$} (5,0) node{$+$} (5.65,0) node{$\displaystyle g\pd yx$} (7,0) node{$-$} (7.7,0) node{$g(S_o$} (9.1,0) node{$-$} (9.7,0) node{$S_f)$} (11,0) node{$=0$};
+\foreach \x/\a in {0/{Local\\acceleration\\term},2.5/{Convective\\acceleration\\term},5.4/{Pressure\\force\\term},7.7/{Gravity\\force\\term},9.7/{Friction\\force\\term}} \node[anchor=north west,align=left] at (\x,-.75) {\a};
+\node at (.3,-2.75) {Nonconservation form (unit width element)};
+\path (.35,-3.7) node{$\displaystyle\pd Vt$} (1.75,-3.7) node{$+$} (2.5,-3.7) node{$\displaystyle V\pd Vx$} (5,-3.7) node{$+$} (5.65,-3.7) node{$\displaystyle g\pd yx$} (7,-3.7) node{$-$} (7.7,-3.7) node{$g(S_o$} (9.1,-3.7) node{$-$} (9.7,-3.7) node{$S_f)$} (11,-3.7) node{$=0$};
+\foreach \x/\y/\t in {7.05/-4.35/Kinematic wave,5.05/-4.8/Diffusion wave,.3/-5.25/Dynamic wave} {\draw[BodyBlue] (\x,\y+.2)--(\x,\y-.1) (\x,\y)--(10.8,\y); \node[anchor=west] at (10.95,\y) {\t};}
+\end{tikzpicture}

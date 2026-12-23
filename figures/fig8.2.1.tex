@@ -1,0 +1,13 @@
+\begin{tikzpicture}[px=.0215,every node/.style={font=\footnotesize}]
+\fill[SoilTan!45] (215,226)--(241,155)--(241,283)--(215,309)--cycle;
+\draw[->] (135,351)--(135,87); \draw[->] (135,351)--(572,351); \draw[->] (135,561)--(135,376); \draw[->] (135,561)--(574,561);
+\draw[ForceRed,line width=.95pt] (135,351) .. controls (195,310) and (205,243) .. (229,185) .. controls (243,142) and (253,122) .. (288,122) .. controls (325,122) and (335,165) .. (364,222) .. controls (395,280) and (420,320) .. (457,343);
+\draw[profile] (135,351) .. controls (190,345) and (205,315) .. (241,283) .. controls (285,243) and (320,221) .. (364,221) .. controls (445,221) and (480,265) .. (555,308);
+\draw[profile] (135,557) .. controls (170,545) and (190,535) .. (215,518) .. controls (225,510) and (235,503) .. (241,496) .. controls (290,440) and (310,416) .. (363,416) .. controls (440,416) and (480,505) .. (558,534);
+\foreach \y/\x/\t in {155/241/I_{j+1},226/215/I_j,283/241/Q_{j+1},309/215/Q_j,497/241/S_{j+1},518/215/S_j} {\draw[Guide,thin] (135,\y)--(\x,\y); \node[left] at (131,\y) {$\t$};}
+\draw[Guide] (215,226)--(215,351) (241,155)--(241,351); \draw[construction] (215,385)--(215,518) (241,385)--(241,496) (364,222)--(364,561);
+\foreach \x/\y in {215/309,241/283,215/518,241/496} \fill (\x,\y) circle(1.6pt);
+\draw[->] (193,338)--(215,338); \draw[->] (264,338)--(241,338); \node at (228,338) {$\Delta t$}; \node at (203,373) {$j\Delta t$}; \node at (268,373) {$(j+1)\Delta t$};
+\node[right] at (246,200) {$(S_{j+1}-S_j)$}; \node at (200,297) {$S_j$}; \node[right] at (328,140) {Inflow}; \node[right] at (474,244) {Outflow}; \node at (338,370) {Time}; \node at (344,580) {Time};
+\node[rotate=90] at (74,220) {Discharge}; \node[rotate=90] at (70,460) {Storage};
+\end{tikzpicture}

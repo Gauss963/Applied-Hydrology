@@ -1,2 +1,21 @@
-% Reproduced from the scan.
-\includegraphics[width=.5\textwidth]{figures/fig6.5.4.png}
+% Redrawn from the scan.
+\begin{tikzpicture}[px=.0118,>=Latex,every node/.style={font=\footnotesize,inner sep=1pt},lead/.style={-{Latex[length=1.6mm]},line width=.4pt}]
+\draw[Guide,line width=2.6pt] (146,22)--(146,190) (191,22)--(191,190) (235,22)--(235,190); \draw[Guide,line width=3pt] (130,106)--(274,106); \draw[Guide,line width=2.6pt] (264,90)--(264,398);
+\draw (285,185) rectangle (404,858); \draw[fill=white] (280,331) rectangle (411,340);
+\draw (404,214) .. controls (375,206) and (330,212) .. (323,226) .. controls (312,240) and (314,250) .. (318,262) .. controls (302,280) and (308,298) .. (330,298) .. controls (345,304) and (355,306) .. (368,300) .. controls (380,288) and (392,288) .. (404,290);
+\draw (323,220)--(347,244)--(372,218); \draw[line width=1.2pt] (347,244)--(347,264); \draw (324,303)--(328,284)--(335,280)--(335,275)--(357,275)--(357,280)--(366,284)--(369,300) (331,303)--(334,290)--(360,290)--(362,302); \draw (390,262)--(384,266)--(384,290); \draw (347,316) circle[radius=5];
+\draw[fill=white] (256,357) rectangle (285,454);
+\draw (308,340) .. controls (325,358) and (385,350) .. (387,380) .. controls (390,420) and (385,435) .. (396,460) .. controls (388,480) and (375,492) .. (345,486) .. controls (320,480) and (305,474) .. (285,467);
+\draw (365,381) circle[radius=6]; \draw (365,387)--(371,402)--(376,426)--(364,450)--(362,478); \foreach \x/\y in {371/402,376/426,364/450,362/478} \fill (\x,\y) circle[radius=4];
+\draw (264,398) .. controls (268,418) and (268,390) .. (281,386) .. controls (296,390) and (292,440) .. (303,477); \draw (269,454) .. controls (268,425) and (275,420) .. (282,422)--(333,480);
+\draw (281,386) circle[radius=4] (281,422) circle[radius=4]; \draw (285,364) .. controls (276,363) and (272,368) .. (272,376);
+\draw[Guide,line width=3pt] (269,454)--(269,517) (269,540)--(269,724);
+\draw (285,579) .. controls (320,590) and (345,582) .. (348,602) .. controls (372,604) and (385,630) .. (392,650) .. controls (396,668) and (400,672) .. (404,680);
+\draw (312,586) .. controls (330,630) and (326,680) .. (331,726) (404,674) .. controls (385,680) and (370,700) .. (360,722); \draw (348,602) .. controls (335,650) and (345,690) .. (358,712);
+\draw (365,612)--(354,640)--(357,674)--(347,690)--(342,718); \foreach \x/\y in {363/618,354/640,357/674,347/690} \fill (\x,\y) circle[radius=4]; \fill (339,732)--(342,712)--(346,732)--cycle (356,732)--(359,716)--(363,732)--cycle; \draw (329,724) rectangle (333,734);
+\draw[fill=BodyBlue!10] (314,734) rectangle (377,853); \draw[line width=1.4pt] (311,734)--(380,734);
+\draw[BodyBlue,line width=.7pt] (11,724)--(285,724); \pic at (69,724) {water level}; \draw[SoilTan!70!black,line width=.7pt] (404,724)--(560,724);
+\draw[Guide,line width=2pt] (269,724) .. controls (269,734) and (255,735) .. (240,735)--(139,807)--(101,807); \draw[fill=white] (240,735) circle[radius=4] (139,807) circle[radius=4]; \draw[fill=white] (49,800) rectangle (96,814) (44,797) rectangle (50,817) (95,797) rectangle (101,817);
+\foreach \x/\y/\a/\t in {244/45/290/Directional antenna,272/146/310/Antenna mast,410/312/425/{Rain gage top\\section},288/366/418/Vent tube,378/412/418/Lifting rope,335/470/418/Signal cable,410/656/425/Main housing,382/783/418/Transmitter} {\draw[lead] (560,\y)--(\x,\y); \node[above right,align=center] at (\a,\y-2) {\t};}
+\node[above right] at (425,722) {Ground level}; \draw[lead] (118,897)--(79,820); \node at (228,917) {Pressure transducer};
+\end{tikzpicture}

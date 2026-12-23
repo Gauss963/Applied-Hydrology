@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Latex,px=.0205,every node/.style={font=\footnotesize},bank/.style={SoilTan!80!black,line width=1.1pt,postaction={draw,line width=.4pt,decorate,decoration={border,segment length=1.1mm,amplitude=1.4mm,angle=#1}}}]
+\def\y{0}
+\fill[FieldTeal!12] (892,\y+106) .. controls (990,\y+94) and (1090,\y+94) .. (1188,\y+106) .. controls (1180,\y+125) and (1160,\y+132) .. (1110,\y+132)--(1075,\y+134) .. controls (1050,\y+136) and (1065,\y+165) .. (1047,\y+178) -- (1040,\y+185)--(1030,\y+178) .. controls (1012,\y+165) and (1026,\y+136) .. (1000,\y+134)--(945,\y+132) .. controls (910,\y+130) and (898,\y+125) .. (892,\y+106);
+\draw[bank=-90] (888,\y+97) .. controls (895,\y+125) and (910,\y+130) .. (945,\y+132)--(1000,\y+134) .. controls (1026,\y+136) and (1012,\y+165) .. (1030,\y+178)--(1040,\y+185)--(1047,\y+178) .. controls (1065,\y+165) and (1050,\y+136) .. (1075,\y+134)--(1110,\y+132) .. controls (1160,\y+132) and (1182,\y+128) .. (1191,\y+97);
+\draw[BodyBlue] (892,\y+106) .. controls (990,\y+94) and (1090,\y+94) .. (1188,\y+106); \pic at (1040,\y+97) {water level};
+\draw[direction,->] (997,112)--(963,115); \draw[direction,->] (1085,112)--(1119,115); \node at (1043,212) {(\emph{a}) Transverse slope during rising flood.};
+\def\y{170}
+\fill[FieldTeal!12] (892,\y+106) .. controls (990,\y+113) and (1090,\y+113) .. (1188,\y+106) .. controls (1180,\y+125) and (1160,\y+132) .. (1110,\y+132)--(1075,\y+134) .. controls (1050,\y+136) and (1065,\y+165) .. (1047,\y+178) -- (1040,\y+185)--(1030,\y+178) .. controls (1012,\y+165) and (1026,\y+136) .. (1000,\y+134)--(945,\y+132) .. controls (910,\y+130) and (898,\y+125) .. (892,\y+106);
+\draw[bank=-90] (888,\y+97) .. controls (895,\y+125) and (910,\y+130) .. (945,\y+132)--(1000,\y+134) .. controls (1026,\y+136) and (1012,\y+165) .. (1030,\y+178)--(1040,\y+185)--(1047,\y+178) .. controls (1065,\y+165) and (1050,\y+136) .. (1075,\y+134)--(1110,\y+132) .. controls (1160,\y+132) and (1182,\y+128) .. (1191,\y+97);
+\draw[BodyBlue] (892,\y+106) .. controls (990,\y+113) and (1090,\y+113) .. (1188,\y+106); \pic at (1040,\y+111) {water level};
+\draw[direction,->] (963,288)--(997,291); \draw[direction,->] (1119,288)--(1085,291); \node at (1047,382) {(\emph{b}) Transverse slope during falling flood.};
+\begin{scope}[shift={(8,0)}]
+\fill[FieldTeal!12] (888,443) rectangle (1192,540); \fill[BodyBlue!14] (888,482) rectangle (1192,502); \draw[BodyBlue] (888,482)--(1192,482) (888,502)--(1192,502);
+\draw[bank=90] (888,443)--(1192,443); \draw[bank=-90] (888,540)--(1192,540);
+\foreach \a/\b/\y in {1002/1079/463,925/983/492,1097/1155/492,1002/1079/521} \draw[direction,->] (\a,\y)--(\b,\y);
+\node at (1046,566) {(\emph{c}) Main channel parallel to valley.};
+\end{scope}
+\begin{scope}[shift={(8,0)}]
+\fill[FieldTeal!12] (888,628) rectangle (1192,723);
+\fill[white] (888,671) .. controls (930,638) and (950,645) .. (972,662) .. controls (1010,695) and (1070,720) .. (1192,652)--(1192,669) .. controls (1080,735) and (1000,715) .. (960,680) .. controls (945,665) and (935,662) .. (888,695)--cycle;
+\draw[BodyBlue] (888,671) .. controls (930,638) and (950,645) .. (972,662) .. controls (1010,695) and (1070,720) .. (1192,652) (1192,669) .. controls (1080,735) and (1000,715) .. (960,680) .. controls (945,665) and (935,662) .. (888,695);
+\draw[bank=90] (888,628)--(1192,628); \draw[bank=-90] (888,723)--(1192,723);
+\foreach \a/\b/\y in {913/970/641,1131/1189/641,1029/1087/672,913/970/703} \draw[direction,->] (\a,\y)--(\b,\y);
+\draw[->] (917,664) .. controls (930,655) and (942,653) .. (955,661); \draw[->] (1015,702)--(1046,708); \draw[->] (1142,682)--(1171,667);
+\node at (1046,749) {(\emph{d}) Meandering main channel.};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,1000 @@
+% Source PDF 284
+\chapter{Distributed Flow Routing}
+\origpage{272}%
+
+The flow of water through the soil and stream channels of a watershed is a distributed process because the flow rate, velocity, and depth vary in space throughout the watershed. Estimates of the flow rate or water level at important locations in the channel system can be obtained using a \emph{distributed flow routing} model. This type of model is based on partial differential equations (the Saint-Venant equations for one-dimensional flow) that allow the flow rate and water level to be computed as functions of space and time, rather than of time alone as in the lumped models described in Chaps.\ 7 and 8.
+
+The computation of flood water level is needed because this level delineates the flood plain and determines the required height of structures such as bridges and levees; the computation of flood flow rate is also important; first, because the flow rate determines the water level, and second, because the design of any flood storage structure such as a detention pond or reservoir requires an estimate of its inflow hydrograph. The alternative to using a distributed flow routing model is to use a lumped model to calculate the flow rate at the desired location, then compute the corresponding water level by assuming steady nonuniform flow along the channel at the site. The advantage of a distributed flow routing model over this alternative is that the distributed model computes the flow rate and water level simultaneously instead of separately, so that the model more closely approximates the actual unsteady nonuniform nature of flow propagation in a channel.
+
+Distributed flow routing models can be used to describe the transformation of storm rainfall into runoff over a watershed to produce a flow hydrograph for the watershed outlet, and then to take this hydrograph as input at the upstream end of a river or pipe system and route it to the downstream end. Distributed models can
+% Source PDF 285
+\origpage{273}%
+also be used for routing low flows, such as irrigation water deliveries through a canal or river system. The true flow process in either of these applications varies in all three space dimensions; for example, the velocity in a river varies along the river, across it, and also from the water surface to the river bed. However, for many practical purposes, the spatial variation in velocity across the channel and with respect to the depth can be ignored, so that the flow process can be approximated as varying in only one space dimension---along the flow channel, or in the direction of flow. The \emph{Saint-Venant equations}, first developed by Barre de Saint-Venant in 1871, describe one-dimensional unsteady open channel flow, which is applicable in this case.
+
+\section{Saint-Venant Equations}
+
+The following assumptions are necessary for derivation of the Saint-Venant equations:
+\begin{enumerate}
+\item The flow is one-dimensional; depth and velocity vary only in the longitudinal direction of the channel. This implies that the velocity is constant and the water surface is horizontal across any section perpendicular to the longitudinal axis.
+\item Flow is assumed to vary gradually along the channel so that hydrostatic pressure prevails and vertical accelerations can be neglected (Chow, 1959).
+\item The longitudinal axis of the channel is approximated as a straight line.
+\item The bottom slope of the channel is small and the channel bed is fixed; that is, the effects of scour and deposition are negligible.
+\item Resistance coefficients for steady uniform turbulent flow are applicable so that relationships such as Manning's equation can be used to describe resistance effects.
+\item The fluid is incompressible and of constant density throughout the flow.
+\end{enumerate}
+
+\subsection{Continuity Equation}
+
+The \emph{continuity equation} for an unsteady variable-density flow through a control volume can be written as in Eq.\ (2.2.1):
+\begin{equation}
+0=\frac{d}{dt}\iiintcv\rho d\Vol+\iintcs\rho\vect V\cdot\vect{dA} \tag{9.1.1}
+\end{equation}
+Consider an elemental control volume of length $dx$ in a channel. Fig.~9.1.1 shows three views of the control volume: (\emph{a}) an elevation view from the side, (\emph{b}) a plan view from above, and (\emph{c}) a channel cross section. The inflow to the control volume is the sum of the flow $Q$ entering the control volume at the upstream end of the channel and the \emph{lateral inflow} $q$ entering the control volume as a distributed flow along the side of the channel. The dimensions of $q$ are those of flow per unit length of channel, so the rate of lateral inflow is $q\,dx$ and the mass inflow rate is
+% Source PDF 286
+\origpage{274}%
+\begin{equation}
+\mathop{\iint}\limits_{\text{inlet}}\rho\vect V\cdot\vect{dA}=-\rho(Q+q\,dx) \tag{9.1.2}
+\end{equation}
+This is negative because inflows are considered to be negative in the Reynolds transport theorem. The mass outflow from the control volume is
+\begin{equation}
+\mathop{\iint}\limits_{\text{outlet}}\rho\vect V\cdot\vect{dA}=\rho\left(Q+\pd Qxdx\right) \tag{9.1.3}
+\end{equation}
+% Source PDF 287
+\origpage{275}%
+where $\partial Q/\partial x$ is the rate of change of channel flow with distance. The volume of the channel element is $A\,dx$, where $A$ is the average cross-sectional area, so the rate of change of mass stored within the control volume is
+\begin{equation}
+\frac{d}{dt}\iiintcv\rho d\Vol=\pd{(\rho Adx)}{t} \tag{9.1.4}
+\end{equation}
+where the partial derivative is used because the control volume is defined to be fixed in size (though the water level may vary within it). The net outflow of mass from the control volume is found by substituting Eqs.\ (9.1.2) to (9.1.4) into (9.1.1):
+\begin{equation}
+\pd{(\rho Adx)}{t}-\rho(Q+qdx)+\rho\left(Q+\pd Qxdx\right)=0 \tag{9.1.5}
+\end{equation}
+
+\bookfig{9.1.1}{An elemental reach of channel for derivation of the Saint-Venant equations.}
+
+Assuming the fluid density $\rho$ is constant, (9.1.5) is simplified by dividing through by $\rho\,dx$ and rearranging to produce the \emph{conservation form} of the continuity equation,
+\begin{equation}
+\pd Qx+\pd At-q=0 \tag{9.1.6}
+\end{equation}
+which is applicable at a channel cross section. This equation is valid for a \emph{prismatic} or a \emph{nonprismatic} channel; a prismatic channel is one in which the cross-sectional shape does not vary along the channel and the bed slope is constant.
+
+For some methods of solving the Saint-Venant equations, the \emph{nonconservation form} of the continuity equation is used, in which the average flow velocity $V$ is a dependent variable, instead of $Q$. This form of the continuity equation can be derived for a unit width of flow within the channel, neglecting lateral inflow, as follows. For a unit width of flow $A=y\times1=y$ and $Q=VA=Vy$. Substituting into (9.1.6),
+\begin{equation}
+\pd{(Vy)}{x}+\pd yt=0 \tag{9.1.7}
+\end{equation}
+or
+\begin{equation}
+V\pd yx+y\pd Vx+\pd yt=0 \tag{9.1.8}
+\end{equation}
+
+\subsection{Momentum Equation}
+
+Newton's second law is written in the form of Reynold's transport theorem as in Eq.\ (2.4.1):
+\begin{equation}
+\Sigma\vect F=\frac{d}{dt}\iiintcv\vect V\rho d\Vol+\iintcs\vect V\rho\vect V\cdot\vect{dA} \tag{9.1.9}
+\end{equation}
+This states that the sum of the forces applied is equal to the rate of change of
+% Source PDF 288
+\origpage{276}%
+momentum stored within the control volume plus the net outflow of momentum across the control surface. This equation, in the form $\Sigma\vect F=0$, was applied to steady uniform flow in an open channel in Chap.\ 2. Here, unsteady nonuniform flow is considered.
+
+\runin{FORCES.} There are five forces acting on the control volume:
+\begin{equation}
+\Sigma F=F_g+F_f+F_e+F_w+F_p \tag{9.1.10}
+\end{equation}
+where $F_g$ is the \emph{gravity force} along the channel due to the weight of the water in the control volume, $F_f$ is the \emph{friction force} along the bottom and sides of the control volume, $F_e$ is the \emph{contraction/expansion force} produced by abrupt changes in the channel cross section, $F_w$ is the \emph{wind shear force} on the water surface, and $F_p$ is the \emph{unbalanced pressure force} [see Fig.~9.1.1 (\emph{b})]. Each of these five forces is evaluated in the following paragraphs.
+
+\runin{Gravity.} The volume of fluid in the control volume is $A\,dx$ and its weight is $\rho gA\,dx$. For a small angle of channel inclination $\theta$, $S_o\approx\sin\theta$ and the gravity force is given by
+\begin{equation}
+F_g=\rho gAdx\sin\theta\approx\rho gAS_o\,dx \tag{9.1.11}
+\end{equation}
+where the channel bottom slope $S_o$ equals $-\partial z/\partial x$.
+
+\runin{Friction.} Frictional forces created by the shear stress along the bottom and sides of the control volume are given by $-\tau_0Pdx$, where $\tau_0$ is the bed shear stress and $P$ is the wetted perimeter. From Eq.\ (2.4.9), $\tau_0=\gamma RS_f=\rho g(A/P)S_f$, hence the friction force is written as
+\begin{equation}
+F_f=-\rho gAS_f\,dx \tag{9.1.12}
+\end{equation}
+where the friction slope $S_f$ is derived from resistance equations such as Manning's equation.
+
+\runin{Contraction/expansion.} Abrupt contraction or expansion of the channel causes energy loss through eddy motion. Such losses are similar to minor losses in a pipe system. The magnitude of eddy losses is related to the change in velocity head $V^2/2g=(Q/A)^2/2g$ through the length of channel causing the losses. The drag forces creating these eddy losses are given by
+\begin{equation}
+F_e=-\rho gAS_e\,dx \tag{9.1.13}
+\end{equation}
+where $S_e$ is the eddy loss slope
+\begin{equation}
+S_e=\frac{K_e}{2g}\pd{(Q/A)^2}{x} \tag{9.1.14}
+\end{equation}
+in which $K_e$ is the nondimensional expansion or contraction coefficient, negative for channel expansion [where $\partial(Q/A)^2/\partial x$ is negative] and positive for channel contraction.
+% Source PDF 289
+\origpage{277}%
+
+\runin{Wind Shear.} The wind shear force is caused by frictional resistance of wind against the free surface of the water and is given by
+\begin{equation}
+F_w=\tau_wBdx \tag{9.1.15}
+\end{equation}
+where $\tau_w$ is the wind shear stress. The shear stress of a boundary on a fluid may be written in general as
+\begin{equation}
+\tau_w=\frac{-\rho C_f|V_r|V_r}{2} \tag{9.1.16}
+\end{equation}
+where $V_r$ is the velocity of the fluid relative to the boundary, the notation $|V_r|V_r$ is used so that $\tau_w$ will act opposite to the direction of $V_r$, and $C_f$ is a shear stress coefficient. As shown in Fig.~9.1.1(\emph{b}), the average water velocity is $Q/A$, and the wind velocity is $V_w$ in a direction at angle $\omega$ to the water velocity, so the velocity of the water relative to the air is
+\begin{equation}
+V_r=\frac QA-V_w\cos\omega \tag{9.1.17}
+\end{equation}
+The wind force is, from above,
+\begin{align}
+F_w&=\frac{-\rho C_f|V_r|V_rBdx}{2} \notag\\
+&=-W_fB\rho\,dx \tag{9.1.18}
+\end{align}
+where the \emph{wind shear factor} $W_f$ equals $C_f|V_r|V_r/2$. Note that from this equation the direction of the wind force will be opposite to the direction of the water flow.
+
+\runin{Pressure.} Referring to Fig.~9.1.1(\emph{b}), the unbalanced pressure force is the resultant of the hydrostatic force on the left side of the control volume, $F_{pl}$, the hydrostatic force on the right side of the control volume, $F_{pr}$, and the pressure force exerted by the banks on the control volume, $F_{pb}$:
+\begin{equation}
+F_p=F_{pl}-F_{pr}+F_{pb} \tag{9.1.19}
+\end{equation}
+
+As shown in Fig.~9.1.1(\emph{c}), an element of fluid of thickness $dw$ at elevation $w$ from the bottom of the channel is immersed at depth $y-w$, so the hydrostatic pressure on the element is $\rho g(y-w)$ and the hydrostatic force is $\rho g(y-w)b\,dw$, where $b$ is the width of the element across the channel. Hence, the total hydrostatic force on the left end of the control volume is
+\begin{equation}
+F_{pl}=\int_0^y\rho g(y-w)b\,dw \tag{9.1.20}
+\end{equation}
+The hydrostatic force on the right end of the control volume is
+\begin{equation}
+F_{pr}=\left(F_{pl}+\pd{F_{pl}}{x}dx\right) \tag{9.1.21}
+\end{equation}
+where $\partial F_{pl}/\partial x$ is determined using the Leibnitz rule for differentiation of an integral (Abramowitz and Stegun, 1972):
+% Source PDF 290
+\origpage{278}%
+\begin{equation}
+\begin{split}
+\pd{F_{pl}}{x}&=\int_0^y\rho g\pd yxb\,dw+\int_0^y\rho g(y-w)\pd bxdw\\
+&=\rho gA\pd yx+\int_0^y\rho g(y-w)\pd bxdw
+\end{split} \tag{9.1.22}
+\end{equation}
+because $A=\int_0^yb\,dw$. The force due to the banks is related to the rate of change in width of the channel, $\partial b/\partial x$, through the element $dx$ as
+\begin{equation}
+F_{pb}=\left[\int_0^y\rho g(y-w)\pd bxdw\right]dx \tag{9.1.23}
+\end{equation}
+Substituting Eq.\ (9.1.21) into (9.1.19) gives
+\begin{align}
+F_p&=F_{pl}-\left(F_{pl}+\pd{F_{pl}}{x}dx\right)+F_{pb} \notag\\
+&=-\pd{F_{pl}}{x}dx+F_{pb} \tag{9.1.24}
+\end{align}
+Now substituting Eqs.\ (9.1.22) and (9.1.23) into (9.1.24) and simplifying gives
+\begin{equation}
+F_p=-\rho gA\pd yxdx \tag{9.1.25}
+\end{equation}
+
+The sum of the five forces in Eq.\ (9.1.10) can be expressed, after substituting (9.1.11), (9.1.12), (9.1.13), (9.1.18), and (9.1.25), as
+\begin{equation}
+\Sigma F=\rho gAS_o\,dx-\rho gAS_f\,dx-\rho gAS_e\,dx-W_fB\rho\,dx-\rho gA\pd yxdx \tag{9.1.26}
+\end{equation}
+
+\runin{MOMENTUM.} The two momentum terms on the right-hand side of Eq.\ (9.1.9) represent the rate of change of storage of momentum in the control volume, and the net outflow of momentum across the control surface, respectively.
+
+\runin{Net momentum outflow.} The mass inflow rate to the control volume [Eq.\ (9.1.2)] is $-\rho(Q+q\,dx)$, representing both stream inflow and lateral inflow. The corresponding momentum is computed by multiplying the two mass inflow rates by their respective velocities and a momentum correction factor $\beta$:
+\begin{equation}
+\mathop{\iint}\limits_{\text{inlet}}\vect V\rho\vect V\cdot\vect{dA}=-\rho(\beta VQ+\beta v_xq\,dx) \tag{9.1.27}
+\end{equation}
+where $\rho\beta VQ$ is the momentum entering from the upstream end of the channel, and $\rho\beta v_xq\,dx$ is the momentum entering the main channel with the lateral inflow, which has a velocity $v_x$ in the $x$ direction. The term $\beta$ is known as the \emph{momentum coefficient} or \emph{Boussinesq coefficient}; it accounts for the nonuniform distribution of velocity at a channel cross section in computing the momentum. The value of $\beta$ is given by
+% Source PDF 291
+\origpage{279}%
+\begin{equation}
+\beta=\frac{1}{V^2A}\iint v^2dA \tag{9.1.28}
+\end{equation}
+where $v$ is the velocity through a small element of area $dA$ in the channel cross section. The value of $\beta$ ranges from 1.01 for straight prismatic channels to 1.33 for river valleys with floodplains (Chow, 1959; Henderson, 1966).
+
+The momentum leaving the control volume is
+\begin{equation}
+\mathop{\iint}\limits_{\text{outlet}}\vect V\rho\vect V\cdot\vect{dA}=\rho\left[\beta VQ+\pd{(\beta VQ)}{x}dx\right] \tag{9.1.29}
+\end{equation}
+The net outflow of momentum across the control surface is the sum of (9.1.27) and (9.1.29):
+\begin{equation}
+\begin{split}
+\iintcs\vect V\rho\vect V\cdot\vect{dA}&=-\rho[\beta VQ+\beta v_xq\,dx]+\rho\left[\beta VQ+\pd{(\beta VQ)}{x}dx\right]\\
+&=-\rho\left[\beta v_xq-\pd{(\beta VQ)}{x}\right]dx
+\end{split} \tag{9.1.30}
+\end{equation}
+
+\runin{Momentum storage.} The time rate of change of momentum stored in the control volume is found by using the fact that the volume of the elemental channel is $A\,dx$, so its momentum is $\rho A\,dx\,V$, or $\rho Q\,dx$, and then
+\begin{equation}
+\frac{d}{dt}\iiintcv\vect V\rho\,d\Vol=\rho\pd Qtdx \tag{9.1.31}
+\end{equation}
+After substituting the force terms from (9.1.26), and the momentum terms from (9.1.30) and (9.1.31) into the momentum equation (9.1.9), it reads
+\begin{align}
+&\rho gAS_0\,dx-\rho gAS_f\,dx-\rho gAS_e\,dx-W_fB\rho\,dx-\rho gA\pd yxdx \notag\\
+&\qquad=-\rho\left[\beta v_x-\pd{(\beta VQ)}{x}\right]dx+\rho\pd Qtdx \tag{9.1.32}
+\end{align}
+Dividing through by $\rho\,dx$, replacing $V$ with $Q/A$, and rearranging produces the conservation form of the momentum equation:
+\begin{equation}
+\pd Qt+\pd{(\beta Q^2/A)}{x}+gA\left(\pd yx-S_o+S_f+S_e\right)-\beta qv_x+W_fB=0 \tag{9.1.33}
+\end{equation}
+The depth $y$ in Eq.\ (9.1.33) can be replaced by the water surface elevation $h$, using [see Fig.~9.1.1(a)]:
+\begin{equation}
+h=y+z \tag{9.1.34}
+\end{equation}
+where $z$ is the elevation of the channel bottom above a datum such as mean sea
+% Source PDF 292
+\origpage{280}%
+level. The derivative of Eq.\ (9.1.34) with respect to the longitudinal distance $x$ along the channel is
+\begin{equation}
+\pd hx=\pd yx+\pd zx \tag{9.1.35}
+\end{equation}
+But $\partial z/\partial x=-S_o$, so
+\begin{equation}
+\pd hx=\pd yx-S_o \tag{9.1.36}
+\end{equation}
+The momentum equation can now be expressed in terms of $h$ by using (9.1.36) in (9.1.33):
+\begin{equation}
+\pd Qt+\pd{(\beta Q^2/A)}{x}+gA\left(\pd hx+S_f+S_e\right)-\beta qv_x+W_fB=0 \tag{9.1.37}
+\end{equation}
+
+The Saint-Venant equations, (9.1.6) for continuity and (9.1.37) for momentum, are the governing equations for one-dimensional, unsteady flow in an open channel. The use of the terms $S_f$ and $S_e$ in (9.1.37), which represent the rate of energy loss as the flow passes through the channel, illustrates the close relationship between energy and momentum considerations in describing the flow. Strelkoff (1969) showed that the momentum equation for the Saint-Venant equations can also be derived from energy principles, rather than by using Newton's second law as presented here.
+
+The nonconservation form of the momentum equation can be derived in a similar manner to the nonconservation form of the continuity equation. Neglecting eddy losses, wind shear effect, and lateral inflow, the nonconservation form of the momentum equation for a unit width in the flow is
+\begin{equation}
+\pd Vt+V\pd Vx+g\left(\pd yx-S_o+S_f\right)=0 \tag{9.1.38}
+\end{equation}
+
+\section{Classification of Distributed Routing Models}
+
+The Saint-Venant equations have various simplified forms, each defining a one-dimensional distributed routing model. Variations of Eqs.\ (9.1.6) and (9.1.37) in conservation and nonconservation forms, neglecting lateral inflow, wind shear, and eddy losses, are used to define various one-dimensional distributed routing models as shown in Table~9.2.1.
+
+The momentum equation consists of terms for the physical processes that govern the flow momentum. These terms are: the \emph{local acceleration} term, which describes the change in momentum due to the change in velocity over time, the \emph{convective acceleration} term, which describes the change in momentum due to change in velocity along the channel, the \emph{pressure force} term, proportional to the change in the water depth along the channel, the \emph{gravity force} term, proportional to the bed slope $S_o$, and the \emph{friction force} term, proportional to the friction slope
+% Source PDF 293
+\origpage{281}%
+$S_f$. The local and convective acceleration terms represent the effect of inertial forces on the flow.
+
+\begin{table}[tp]
+\tabcap{9.2.1}{Summary of the Saint-Venant equations*}
+\small
+\begin{tabular}{@{}p{\textwidth}@{}}
+\toprule
+\emph{Continuity equation}\\[1ex]
+\quad\makebox[5cm][l]{Conservation form}$\displaystyle\quad\pd Qx+\pd At=0$\\[2.2ex]
+\quad\makebox[5cm][l]{Nonconservation form}$\displaystyle V\pd yx+y\pd Vx+\pd yt=0$\\[2ex]
+\emph{Momentum equation}\\[1ex]
+\quad Conservation form\\[1ex]
+\input{figures/tab9.2.1.tex}\\
+\bottomrule
+\end{tabular}
+\tabsource{* Neglecting lateral inflow, wind shear, and eddy losses, and assuming $\beta=1$.}
+\end{table}
+
+When the water level or flow rate is changed at a particular point in a channel carrying a subcritical flow, the effects of these changes propagate back upstream. These \emph{backwater effects} can be incorporated into distributed routing methods through the local acceleration, convective acceleration, and pressure terms. Lumped routing methods may not perform well in simulating the flow conditions when backwater effects are significant and the river slope is mild, because these methods have no hydraulic mechanisms to describe upstream propagation of changes in flow momentum.
+
+As shown in Table~9.2.1, alternative distributed flow routing models are produced by using the full continuity equation while eliminating some terms of the momentum equation. The simplest distributed model is the \emph{kinematic wave model}, which neglects the local acceleration, convective acceleration, and pressure terms in the momentum equation; that is, it assumes $S_o=S_f$ and the friction and gravity forces balance each other. The \emph{diffusion wave model} neglects the local and convective acceleration terms but incorporates the pressure term. The \emph{dynamic wave model} considers all the acceleration and pressure terms in the momentum equation.
+
+The momentum equation can also be written in forms that take into account whether the flow is steady or unsteady, and uniform or nonuniform, as shown
+% Source PDF 294
+\origpage{282}%
+in Eqs.\ (9.2.1). In the continuity equation, $\partial A/\partial t=0$ for a steady flow, and the lateral inflow $q$ is zero for a uniform flow.
+
+Conservation form:
+\begin{equation}
+-\frac{1}{gA}\pd Qt-\frac{1}{gA}\pd{(Q^2/A)}{x}-\pd yx+S_o=S_f \tag{9.2.1\emph{a}}
+\end{equation}
+
+Nonconservation form:
+\begin{equation}
+\begin{tikzpicture}[baseline=(a.base),x=1cm,y=1cm]
+\node[anchor=base west,inner sep=0pt] (a) at (0,0) {$\displaystyle-\frac1g\pd Vt$}; \node[anchor=base west,inner sep=0pt] (b) at (1.5,0) {$\displaystyle-\frac Vg\pd Vx$}; \node[anchor=base west,inner sep=0pt] (c) at (3.7,0) {$\displaystyle-\pd yx+S_o=S_f$};
+\foreach \x/\y/\t in {4.75/-.85/{Steady, uniform flow},1.55/-1.35/{Steady, nonuniform flow},.05/-1.85/{Unsteady, nonuniform flow}} {\draw (\x,\y)--(5.05,\y) node[right] {\t}; \draw (\x,\y-.17)--(\x,\y+.17);}
+\end{tikzpicture} \tag{9.2.1\emph{b}}
+\end{equation}
+
+\section{Wave Motion}
+
+Kinematic waves govern flow when inertial and pressure forces are not important. Dynamic waves govern flow when these forces are important, such as in the movement of a large flood wave in a wide river. In a kinematic wave, the gravity and friction forces are balanced, so the flow does not accelerate appreciably. Fig.~9.3.1 illustrates the difference between kinematic and dynamic wave motion within a differential element from the viewpoint of a stationary observer on the
+% Source PDF 295
+\origpage{283}%
+river bank. For a kinematic wave, the energy grade line is parallel to the channel bottom and the flow is steady and uniform ($S_o=S_f$) within the differential length, while for a dynamic wave the energy grade line and water surface elevation are not parallel to the bed, even within a differential element.
+
+\bookfig{9.3.1}{Kinematic and dynamic waves in a short reach of channel as seen by a stationary observer.}
+
+\subsection{Kinematic Wave Celerity}
+
+A wave is a variation in a flow, such as a change in flow rate or water surface elevation, and the \emph{wave celerity} is the velocity with which this variation travels along the channel. The celerity depends on the type of wave being considered and may be quite different from the water velocity. For a kinematic wave the acceleration and pressure terms in the momentum equation are negligible, so the wave motion is described principally by the equation of continuity. The name kinematic is thus applicable, as \emph{kinematics} refers to the study of motion exclusive of the influence of mass and force; in \emph{dynamics} these quantities are included.
+
+The kinematic wave model is defined by the following equations.
+
+Continuity:
+\begin{equation}
+\pd Qx+\pd At=q \tag{9.3.1}
+\end{equation}
+
+Momentum:
+\begin{equation}
+S_o=S_f \tag{9.3.2}
+\end{equation}
+
+The momentum equation can also be expressed in the form
+\begin{equation}
+A=\alpha Q^\beta \tag{9.3.3}
+\end{equation}
+For example, Manning's equation written with $S_o=S_f$ and $R=A/P$ is
+\begin{equation}
+Q=\frac{1.49S_o^{1/2}}{nP^{2/3}}A^{5/3} \tag{9.3.4}
+\end{equation}
+which can be solved for $A$ as
+\begin{equation}
+A=\left(\frac{nP^{2/3}}{1.49\sqrt{S_o}}\right)^{3/5}Q^{3/5} \tag{9.3.5}
+\end{equation}
+so $\alpha=[nP^{2/3}/(1.49\sqrt{S_o})]^{0.6}$ and $\beta=0.6$ in this case.
+
+Equation (9.3.1) contains two dependent variables, $A$ and $Q$, but $A$ can be eliminated by differentiating (9.3.3):
+\begin{equation}
+\pd At=\alpha\beta Q^{\beta-1}\left(\pd Qt\right) \tag{9.3.6}
+\end{equation}
+and substituting for $\partial A/\partial t$ in (9.3.1) to give
+\begin{equation}
+\pd Qx+\alpha\beta Q^{\beta-1}\left(\pd Qt\right)=q \tag{9.3.7}
+\end{equation}
+% Source PDF 296
+\origpage{284}%
+
+Kinematic waves result from changes in $Q$. An increment in flow, $dQ$, can be written as
+\begin{equation}
+dQ=\pd Qxdx+\pd Qtdt \tag{9.3.8}
+\end{equation}
+Dividing through by $dx$ and rearranging produces:
+\begin{equation}
+\pd Qx+\od tx\pd Qt=\od Qx \tag{9.3.9}
+\end{equation}
+Equations (9.3.7) and (9.3.9) are identical if
+\begin{equation}
+\od Qx=q \tag{9.3.10}
+\end{equation}
+and
+\begin{equation}
+\od xt=\frac{1}{\alpha\beta Q^{\beta-1}} \tag{9.3.11}
+\end{equation}
+Differentiating Eq.\ (9.3.3) and rearranging gives
+\begin{equation}
+\od QA=\frac{1}{\alpha\beta Q^{\beta-1}} \tag{9.3.12}
+\end{equation}
+and by comparing (9.3.11) and (9.3.12), it can be seen that
+\begin{equation}
+\od xt=\od QA \tag{9.3.13}
+\end{equation}
+or
+\begin{equation}
+c_k=\od QA=\od xt \tag{9.3.14}
+\end{equation}
+where $c_k$ is the kinematic wave celerity. This implies that an observer moving at a velocity $dx/dt=c_k$ with the flow would see the flow rate increasing at a rate of $dQ/dx=q$. If $q=0$, the observer would see a constant discharge. Eqs.\ (9.3.10) and (9.3.14) are the \emph{characteristic equations} for a kinematic wave, two ordinary differential equations that are mathematically equivalent to the governing continuity and momentum equations.
+
+The kinematic wave celerity can also be expressed in terms of the depth $y$ as
+\begin{equation}
+c_k=\frac1B\od Qy \tag{9.3.15}
+\end{equation}
+where $dA=Bdy$.
+
+Both kinematic and dynamic wave motion are present in natural flood waves. In many cases the channel slope dominates in the momentum equation (9.2.1); therefore, most of a flood wave moves as a kinematic wave. Lighthill
+% Source PDF 297
+\origpage{285}%
+and Whitham (1955) proved that the velocity of the main part of a natural flood wave approximates that of a kinematic wave. If the other momentum terms [$\partial V/\partial t$, $V(\partial V/\partial x)$, and $(1/g)\partial y/\partial x$] are not negligible, then a dynamic wave front exists which can propagate both upstream and downstream from the main body of the flood wave, as shown in Fig.~9.3.2. Miller (1984) summarizes several criteria for determining when the kinematic wave approximation is applicable, but there is no single, universal criterion for making this decision.
+
+\bookfig{9.3.2}{Motion of a flood wave.}
+
+As previously shown, if a wave is kinematic ($S_f=S_o$) the kinematic wave celerity varies with $dQ/dA$. For Manning's equation, wave celerity increases as $Q$ increases. As a result, the kinematic wave theoretically should advance downstream with its rising limb getting steeper. However, the wave does not get longer, or attenuate, so it does not subside, and the flood peak stays at the same maximum depth. As the wave becomes steeper the other momentum equation terms become more important and introduce dispersion and attenuation. The celerity of a flood wave departs from the kinematic wave celerity because the discharge is not a function of depth alone, and, at the wave crest, $Q$ and $y$ do not remain constant.
+
+Lighthill and Whitham (1955) illustrated that the profile of a wave front can be determined by combining the Chezy equation (2.5.5)
+\begin{equation}
+Q=CA\sqrt{RS_f} \tag{9.3.16}
+\end{equation}
+with the momentum equation (9.2.1\emph{b}) to produce
+\begin{equation}
+Q=CA\sqrt{R\left(S_o-\pd yx-\frac Vg\pd Vx-\frac1g\pd Vt\right)} \tag{9.3.17}
+\end{equation}
+in which $C$ is the Chezy coefficient and $R$ is the hydraulic radius.
+
+\subsection{Dynamic Wave Celerity}
+
+The dynamic wave celerity can be found by developing the characteristic equations for the Saint-Venant equations. Beginning with the nonconservation form of
+% Source PDF 298
+\origpage{286}%
+the Saint-Venant equations (Table~9.2.1), it may be shown that the corresponding characteristic equations are (Henderson, 1966):
+\begin{equation}
+\od xt=V\pm c_d \tag{9.3.18}
+\end{equation}
+and
+\begin{equation}
+\frac{d}{dt}(V\pm2c_d)=g(S_o-S_f) \tag{9.3.19}
+\end{equation}
+in which $c_d$ is the dynamic wave celerity, given for a rectangular channel by
+\begin{equation}
+c_d=\sqrt{gy} \tag{9.3.20}
+\end{equation}
+where $y$ is the depth of flow. For a channel of arbitrary cross section, $c_d=\sqrt{gA/B}$. This celerity $c_d$ measures the velocity of a dynamic wave with respect to still water. As shown in Fig.~9.3.2, in moving water there are two dynamic waves, one proceeding upstream with velocity $V-c_d$ and the other proceeding downstream with velocity $V+c_d$. For the upstream wave to move up the channel requires $V<c_d$, or, equivalently, that the flow be subcritical, since $V=\sqrt{gy}$ is the \emph{critical velocity} of a rectangular, open-channel flow.
+
+\begin{example}{9.3.1}
+A rectangular channel is 200 feet wide, has bed slope 1 percent and Manning roughness 0.035. Calculate the water velocity $V$, the kinematic and dynamic wave celerities $c_k$ and $c_d$, and the velocity of propagation of dynamic waves $V\pm c_d$ at a point in the channel where the flow rate is 5000 cfs.
+
+\solution Manning's equation with $R\approx y$, $S_o=S_f$, and channel width $B$ is written
+\begin{align*}
+Q&=\frac{1.49}{n}S_f^{1/2}AR^{2/3}\\
+&=\frac{1.49}{n}S_o^{1/2}(By)y^{2/3}
+\end{align*}
+which is solved for y as
+\begin{align*}
+y&=\left(\frac{nQ}{1.49S_o^{1/2}B}\right)^{3/5}\\
+&=\left(\frac{0.035\times5000}{1.49\times0.01^{1/2}\times200}\right)^{3/5}\\
+&=2.89\text{ ft}
+\end{align*}
+Hence, the water velocity is
+\begin{align*}
+V&=\frac{Q}{By}\\
+&=\frac{5000}{200\times2.89}\\
+&=8.65\text{ ft/s}
+\end{align*}
+% Source PDF 299
+\origpage{287}%
+The kinematic wave celerity $c_k$ is given by (9.3.15):
+\begin{align*}
+c_k&=\frac1B\od Qy\\
+&=\frac1B\frac{d}{dy}\left(\frac{1.49S_o^{1/2}B}{n}y^{5/3}\right)\\
+&=\left(\frac{1.49S_o^{1/2}}{n}\right)\left(\frac53\right)y^{2/3}\\
+&=\frac{1.49\times0.01^{1/2}\times5\times(2.89)^{2/3}}{0.035\times3}\\
+&=14.4\text{ ft/s}
+\end{align*}
+The dynamic wave celerity is
+\begin{align*}
+c_d&=\sqrt{gy}\\
+&=\sqrt{32.2\times2.89}\\
+&=9.65\text{ ft/s}
+\end{align*}
+The velocity of propagation of the upstream dynamic wave is
+\[
+V-c_d=8.65-9.65=-1.0\text{ ft/s}
+\]
+and that of the downstream dynamic wave is
+\[
+V+c_d=8.65+9.65=18.3\text{ ft/s}
+\]
+In interpreting these results with Fig.~9.3.2, it can be seen that a flood wave traveling at the kinematic wave celerity (14.4 ft/s) will move down the channel faster than the water velocity (8.65 ft/s), while the dynamic waves move upstream ($-1.0$ ft/s) and downstream (18.3 ft/s) at the same time.
+
+In the event that the approximation $S_o=S_f$ is not valid, the various velocities and celerities can be determined using the full momentum equation to describe $S_f$ as in Eq.\ (9.3.17).
+\end{example}
+
+\section{Analytical Solution of the Kinematic Wave}
+
+The solution of the kinematic wave equations specifies the distribution of the flow as a function of distance $x$ along the channel and time $t$. The solution may be obtained numerically by using finite difference approximations to Eq.\ (9.3.7), or analytically by solving simultaneously the characteristic equations (9.3.10) and (9.3.14). In this section the analytical method is presented for the special case when lateral inflow is negligible; numerical solution is discussed in Sec.~9.6.
+
+The solution for $Q(x,t)$ requires knowledge of the \emph{initial condition} $Q(x,0)$, or the value of the flow along the channel at the beginning of the calculations, and the \emph{boundary condition} $Q(0,t)$, the inflow hydrograph at the upstream end of the channel. The objective is to determine the outflow hydrograph at the downstream
+% Source PDF 300
+\origpage{288}%
+end of the channel, $Q(L,t)$, as a function of the inflow hydrograph, any lateral flow occurring along the sides of the channel, and the dynamics of flow in the channel as expressed by the kinematic wave equations.
+
+If the lateral flow is neglected, (9.3.10) reduces to $dQ/dx=0$, or $Q=$ a constant. Thus, if the flow rate is known at a point in time and space, this flow value can be propagated along the channel at the kinematic wave celerity, as given by
+\begin{equation}
+c_k=\od QA=\od xt \tag{9.4.1}
+\end{equation}
+
+The solution can be visualized on an $x$--$t$ plane, as shown in Fig.~9.4.1(\emph{b}), where distance is plotted on the horizontal axis, and time on the vertical axis. Each point in the $x$--$t$ plane has a value of $Q$ associated with it, which is the flow rate at that location along the channel, at that point in time. These values of $Q$ may be thought of as being plotted on an axis coming out of the page perpendicular to the $x$--$t$ plane. In particular, the inflow hydrograph $Q(0,t)$ is shown in Fig.~9.4.1(\emph{a}) folded down to the left, and the outflow hydrograph $Q(L,t)$ is shown in Fig 9.4.1(\emph{c}) folded down to the right of the $x$--$t$ plane. These two
+% Source PDF 301
+\origpage{289}%
+hydrographs are connected by the \emph{characteristic lines} shown in part (\emph{b}) of the figure. The equations for these lines are found by solving (9.4.1):
+\[
+\int_0^xdx=\int_{t_o}^tc_kdt
+\]
+or
+\begin{equation}
+x=c_k(t-t_o) \tag{9.4.2}
+\end{equation}
+so the time at which a discharge $Q$ entering a channel of length $L$ at time $t_o$ will appear at the outlet is
+\begin{equation}
+t=t_o+\frac{L}{c_k} \tag{9.4.3}
+\end{equation}
+
+\bookfig{9.4.1}{Kinematic wave routing of a flow hydrograph through a channel reach of length $L$ using propagation of the flow along characteristic lines in the $x$--$t$ plane. If flow rate were plotted on a third axis, perpendicular to the $x$--$t$ plane (\emph{b}), then the inflow hydrograph (\emph{a}) is the variation of flow through time at $x=0$ folded down to the left of the $x$--$t$ plane; the outflow hydrograph (\emph{c}) is the variation of flow rate through time at $x=L$ and is folded down to the right of the $x$--$t$ plane in the figure. The dashed lines indicate the propogation of specific flow rates along characteristic lines in the $x$--$t$ plane.}
+
+The slope of the characteristic line is $c_k=dQ/dA$ for the particular value of flow rate being considered. The lines shown in Fig.~9.4.1(\emph{b}) are straight because $q=0$, and $Q$ is constant along them. If $q\ne0$, $Q$ and $c_k$ vary along the characteristic lines, which then become curved.
+
+\subsection{Rainfall-runoff Process}
+
+The kinematic wave method has been applied to describe flow over planes, as a model of the rainfall-runoff process. In this application the lateral flow is equal to the difference between the rates of rainfall and infiltration, and the channel flow is taken to be flow per unit width of plane. The characteristic equations can be solved analytically to simulate the outflow hydrograph in response to rainfall of a specified duration. By accumulating the flow from many such planes laid out over a watershed, an approximate model can be developed for the conversion of rainfall into streamflow at the watershed outlet.
+
+The kinematic wave model of the rainfall-runoff process offers the advantage over the unit hydrograph method that it is a solution of the physical equations governing the surface flow, but the solution is only for one-dimensional flow, whereas the actual watershed surface flow is two-dimensional as the water follows the land surface contour. As a consequence, the kinematic wave parameters, such as Manning's roughness coefficient, must be adjusted to produce a realistic outflow hydrograph. Eagleson (1970), Overton and Meadows (1976), and Stephenson and Meadows (1986) present detailed information on kinematic wave models for the rainfall-runoff process.
+
+\begin{example}{9.4.1}
+A 200-foot-wide rectangular channel is 15,000 feet long, has a bed slope of 1 percent, and a Manning's roughness factor of 0.035. The inflow hydrograph to the channel is given in columns 1 and 2 of Table~9.4.1. Calculate the outflow hydrograph by analytical solution of the kinematic wave equations.
+
+\solution The kinematic wave celerity for a given value of the flow rate is calculated in the same manner as shown in Example 9.3.1, where it was shown that for this channel, $c_k=14.4$ ft/s for $Q=5000$ cfs. The corresponding values for the other flow
+% Source PDF 302
+\origpage{290}%
+rates on the inflow hydrograph are shown in column 3 of Table~9.4.1. The travel time through a reach of length $L$ is $L/c_k$ so for $L=15{,}000$ ft and $c_k=14.4$ ft/s, the travel time is $15{,}000/14.4=1042$ s $=17.4$ min, as shown in column 4 of the table. The time when this discharge on the rising limb of the hydrograph will arrive at the outlet of the channel is, by Eq.\ (9.4.3) $t=t_o+L/c_k=48+17.4=65.4$ min, as shown in column 5. The inflow and outflow hydrographs for this example are plotted in Fig.~9.4.1. It can be seen that the kinematic wave is a wave of translation without attenuation; the maximum discharge of 6000 cfs is undiminished by passage through the channel.
+\end{example}
+
+\begin{table}[tp]
+\begin{minipage}{.8\textwidth}
+\tabcap{9.4.1}{Routing of a flow hydrograph by analytical solution of the kinematic wave (Example 9.4.1).}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\textbf{Column:} & \multicolumn{1}{l}{\textbf{1}} & \multicolumn{1}{l}{\textbf{2}} & \multicolumn{1}{l}{\textbf{3}} & \multicolumn{1}{l}{\textbf{4}} & \multicolumn{1}{l@{}}{\textbf{5}}\\
+& \multicolumn{1}{l}{\textbf{Inflow}} & \multicolumn{1}{l}{\textbf{Inflow}} & \multicolumn{1}{l}{\textbf{Kinematic}} & \multicolumn{1}{l}{\textbf{Travel}} & \multicolumn{1}{l@{}}{\textbf{Outflow*}}\\
+& \multicolumn{1}{l}{\textbf{Time}} & \multicolumn{1}{l}{\textbf{Rate}} & \multicolumn{1}{l}{\textbf{wave}} & \multicolumn{1}{l}{\textbf{time}} & \multicolumn{1}{l@{}}{\textbf{time}}\\
+& & & \multicolumn{1}{l}{\textbf{celerity}}\\
+& \multicolumn{1}{l}{\textbf{(min)}} & \multicolumn{1}{l}{\textbf{(cfs)}} & \multicolumn{1}{l}{\textbf{(ft/s)}} & \multicolumn{1}{l}{\textbf{(min)}} & \multicolumn{1}{l@{}}{\textbf{(min)}}\\
+\midrule
+& 0 & 2000 & 10.0 & 25.1 & 25.1\\
+& 12 & 2000 & 10.0 & 25.1 & 37.1\\
+& 24 & 3000 & 11.7 & 21.3 & 45.3\\
+& 36 & 4000 & 13.2 & 19.0 & 55.0\\
+& 48 & 5000 & 14.4 & 17.4 & 65.4\\
+& 60 & 6000 & 15.5 & 16.1 & 76.1\\
+& 72 & 5000 & 14.4 & 17.4 & 89.4\\
+& 84 & 4000 & 13.2 & 19.0 & 103.0\\
+& 96 & 3000 & 11.7 & 21.3 & 117.3\\
+& 108 & 2000 & 10.0 & 25.1 & 133.1\\
+& 120 & 2000 & 10.0 & 25.1 & 145.1\\
+\bottomrule
+\end{tabular*}
+\tabsource{*Outflow time = Inflow time + Travel time.}
+\end{minipage}
+\end{table}
+
+\section{Finite-Difference Approximations}
+
+The Saint-Venant equations for distributed routing are not amenable to analytical solution except in a few special simple cases. They are partial differential equations that, in general, must be solved using numerical methods. Methods for solving partial differential equations may be classified as \emph{direct numerical methods} and \emph{characteristic methods}. In direct methods, finite-difference equations are formulated from the original partial differential equations for continuity and momentum. Solutions for the flow rate and water surface elevation are then obtained for incremental times and distances along the stream or river. In characteristic methods, the partial differential equations are first transformed to a characteristic form, and the characteristic equations are solved analytically, as shown previously for the kinematic wave, or by using a finite-difference representation.
+
+In numerical methods for solving partial differential equations, the calculations are performed on a grid placed over the $x$--$t$ plane. The \emph{$x$--$t$ grid} is a network of points defined by taking distance increments of length $\Delta x$ and time increments of duration $\Delta t$. As shown in Fig.~9.5.1, the distance points are denoted by index
+% Source PDF 303
+\origpage{291}%
+$i$ and the time points by index $j$. A \emph{time line} is a line parallel to the $x$ axis through all the distance points at a given value of time.
+
+\bookfig{9.5.1}{The grid on the $x$--$t$ plane used for numerical solution of the Saint-Venant equations by finite differences.}
+
+Numerical schemes transform the governing partial differential equations into a set of algebraic finite-difference equations, which may be linear or nonlinear. The finite-difference equations represent the spatial and temporal derivatives in terms of the unknown variables on both the current time line, $j+1$, and the preceding time line, $j$, where all the values are known from previous computation (see Fig.~9.5.1). The solution of the Saint-Venant equations advances from one time line to the next.
+
+\subsection{Finite Differences}
+
+Finite-difference approximations can be derived for a function $u(x)$ as shown in Fig.~9.5.2. A Taylor series expansion of $u(x)$ at $x+\Delta x$ produces
+\begin{equation}
+u(x+\Delta x)=u(x)+\Delta xu'(x)+\frac12\Delta x^2u''(x)+\frac16\Delta x^3u'''(x)+\ldots \tag{9.5.1}
+\end{equation}
+where $u'(x)=\partial u/\partial x$, $u''(x)=\partial^2u/\partial x^2,\ldots,$ and so on. The Taylor series expansion at $x-\Delta x$ is
+\begin{equation}
+u(x-\Delta x)=u(x)-\Delta xu'(x)+\frac12\Delta x^2u''(x)-\frac16\Delta x^3u'''(x)+\ldots \tag{9.5.2}
+\end{equation}
+
+A \emph{central-difference} approximation uses the difference defined by subtracting (9.5.2) from (9.5.1)
+\begin{equation}
+u(x+\Delta x)-u(x-\Delta x)=2\,\Delta xu'(x)+0(\Delta x^3) \tag{9.5.3}
+\end{equation}
+where $0(\Delta x^3)$ represents a residual containing the third and higher order terms. Solving for $u'(x)$ assuming $0(\Delta x^3)\approx0$ results in
+\begin{equation}
+u'(x)\approx\frac{u(x+\Delta x)-u(x-\Delta x)}{2\,\Delta x} \tag{9.5.4}
+\end{equation}
+% Source PDF 304
+\origpage{292}%
+which has an error of approximation of order $\Delta x^2$. This approximation error, due to dropping the higher order terms, is also referred to as a \emph{truncation error}.
+
+\bookfig{9.5.2}{Finite difference approximations for the function $u(x)$.}
+
+A \emph{forward difference} approximation is defined by subtracting $u(x)$ from (9.5.1):
+\begin{equation}
+u(x+\Delta x)-u(x)=\Delta xu'(x)+0(\Delta x^2) \tag{9.5.5}
+\end{equation}
+Assuming second and higher order terms are negligible, solving for $u'(x)$ gives
+\begin{equation}
+u'(x)\approx\frac{u(x+\Delta x)-u(x)}{\Delta x} \tag{9.5.6}
+\end{equation}
+which has an error of approximation of order $\Delta x$.
+
+The \emph{backward-difference} approximation uses the difference defined by subtracting (9.5.2) from $u(x)$,
+\begin{equation}
+u(x)-u(x-\Delta x)=\Delta xu'(x)+0(\Delta x^2) \tag{9.5.7}
+\end{equation}
+so that solving for $u'(x)$ gives
+\begin{equation}
+u'(x)\approx\frac{u(x)-u(x-\Delta x)}{\Delta x} \tag{9.5.8}
+\end{equation}
+
+A finite-difference method may employ either an \emph{explicit scheme} or an \emph{implicit scheme} for solution. The main difference between the two is that in the explicit method, the unknown values are solved \emph{sequentially} along a time line from one distance point to the next, while in the implicit method the unknown values on a given time line are all determined \emph{simultaneously}. The explicit method is simpler but can be unstable, which means that small values of $\Delta x$ and $\Delta t$ are required for convergence of the numerical procedure. The explicit method is
+% Source PDF 305
+\origpage{293}%
+convenient because results are given at the grid points, and it can treat slightly varying channel geometry from section to section, but it is less efficient than the implicit method and hence not suitable for routing flood flows over a long time period.
+
+The implicit method is mathematically more complicated, but with the use of computers this is not a serious problem once the method is programmed. The method is stable for large computation steps with little loss of accuracy and hence works much faster than the explicit method. The implicit method can also handle channel geometry varying significantly from one channel cross section to the next.
+
+\subsection{Explicit Scheme}
+
+The finite-difference representation is shown by the mesh of points on the time-distance plane shown in Fig.~9.5.1. Assuming that at time $t$ (time line $j$), the hydraulic quantities $u$ are known, the problem is to determine the unknown quantity at point $(i,j+1)$ at time $t+\Delta t$, that is, $u_i^{j+1}$.
+
+The simplest scheme determines the partial derivatives at point $(i,j+1)$ in terms of the quantities at adjacent points $(i-1,j),(i,j)$, and $(i+1,j)$ using
+\begin{equation}
+\pd{u_i^{j+1}}{t}=\frac{u_i^{j+1}-u_i^j}{\Delta t} \tag{9.5.9}
+\end{equation}
+and
+\begin{equation}
+\pd{u_i^j}{x}=\frac{u_{i+1}^j-u_{i-1}^j}{2\,\Delta x} \tag{9.5.10}
+\end{equation}
+A forward-difference scheme is used for the time derivative and a central-difference scheme is used for the spatial derivative.
+
+Note that the spatial derivative is written using known terms on time line $j$. Implicit schemes on the other hand use finite-difference approximations for both the temporal and spatial derivatives in terms of the unknown time line $j+1$.
+
+The discretization of the $x$--$t$ plane into a grid for the integration of the finite-difference equations introduces numerical errors into the computation. A finite-difference scheme is stable if such errors are not amplified during successive computation from one time line to the next. The numerical stability of the computation depends on the relative grid size. A necessary but insufficient condition for stability of an explicit scheme is the \emph{Courant condition} (Courant and Friedrichs, 1948). For the kinematic wave equations, the Courant condition is
+\begin{equation}
+\Delta t\le\frac{\Delta x_i}{c_k} \tag{9.5.11}
+\end{equation}
+where $c_k$ is the kinematic wave celerity. For the dynamic wave equations, $c_k$ is replaced by $V+c_d$ in (9.5.11). The Courant condition requires that the time step
+% Source PDF 306
+\origpage{294}%
+be less than the time for a wave to travel the distance $\Delta x_i$. If $\Delta t$ is so large that the Courant condition is not satisfied, then there is, in effect, an accumulation or piling up of water. The Courant condition does not apply to the implicit scheme.
+
+For computational purposes in an explicit scheme, $\Delta x$ is specified and kept fixed throughout the computations, while $\Delta t$ is determined at each time step. To do this, a $\Delta t_i$ just meeting the Courant condition is computed at each grid point $i$ on time line $j$, and the smallest $\Delta t_i$ is used. Because the explicit method is unstable unless $\Delta t$ is small, it is sometimes advisable to determine the minimum $\Delta t_i$ at a time line $j$ then reduce it by some percentage. The Courant condition does not guarantee stability, and therefore is only a guideline.
+
+\subsection{Implicit Scheme}
+
+Implicit schemes use finite-difference approximations for both the temporal and spatial derivative in terms of the dependent variable on the unknown time line. As a simple example the space and time derivatives can be written for the unknown point $(i+1,j+1)$ as
+\begin{equation}
+\pd{u_{i+1}^{j+1}}{x}=\frac{u_{i+1}^{j+1}-u_i^{j+1}}{\Delta x} \tag{9.5.12}
+\end{equation}
+and
+\begin{equation}
+\pd{u_{i+1}^{j+1}}{t}=\frac{u_{i+1}^{j+1}-u_{i+1}^j}{\Delta t} \tag{9.5.13}
+\end{equation}
+This scheme is used in Sec.~9.6 for the kinematic wave model. In Chap.\ 10 a more complex implicit scheme, referred to as a weighted 4-point implicit scheme, is used for the full dynamic wave model.
+
+\section{Numerical Solution of the Kinematic Wave}
+
+As shown in Eq.\ (9.3.7), the continuity and momentum equations for the kinematic wave can be combined to produce an equation with $Q$ as the only dependent variable:
+\begin{equation}
+\pd Qx+\alpha\beta Q^{\beta-1}\pd Qt=q \tag{9.6.1}
+\end{equation}
+The objective of the numerical solution is to solve (9.6.1) for $Q(x,t)$ at each point on the $x$--$t$ grid, given the channel parameters $\alpha$ and $\beta$, the lateral inflow $q(t)$, and the initial and boundary conditions. In particular, the purpose of the solution is to determine the outflow hydrograph $Q(L,t)$. The numerical solution of the kinematic wave equation is more flexible than the analytical solution described in Sec.~9.4; it can more easily handle variation in the channel properties and in the initial and boundary conditions, and it serves as an introduction to numerical solution of the dynamic wave equations, presented in Chap.\ 10.
+% Source PDF 307
+\origpage{295}%
+
+To solve Eq.\ (9.6.1) numerically, the time and space derivatives of $Q$ are approximated on the $x$--$t$ grid as shown in Fig.~9.6.1. The unknown value is $Q_{i+1}^{j+1}$. The values of $Q$ on the $j$th time line have been previously determined, and so has $Q_i^{j+1}$. Two schemes for setting up the finite difference equations are described in this section: a \emph{linear scheme}, in which $Q_{i+1}^{j+1}$ is computed as a linear function of the known values of $Q$, and a \emph{nonlinear scheme}, in which the finite-difference form of (9.6.1) is a nonlinear equation.
+
+\bookfig{9.6.1}{Finite difference box for solution of the linear kinematic wave equation showing the finite difference equations.}
+
+\subsection{Linear Scheme}
+
+The backward-difference method is used to set up the finite-difference equations. The finite-difference form of the space derivative of $Q_{i+1}^{j+1}$ is found by substituting the values of $Q$ on the $(j+1)$th time line into (9.5.12):
+\begin{equation}
+\pd Qx\approx\frac{Q_{i+1}^{j+1}-Q_i^{j+1}}{\Delta x} \tag{9.6.2}
+\end{equation}
+The finite-difference form of the time derivative is found likewise by substituting
+% Source PDF 308
+\origpage{296}%
+the values of $Q$ on the $(i+1)$th distance line into (9.5.13):
+\begin{equation}
+\pd Qt\approx\frac{Q_{i+1}^{j+1}-Q_{i+1}^j}{\Delta t} \tag{9.6.3}
+\end{equation}
+If the value of $Q_{i+1}^{j+1}$ were used for $Q$ in the term $\alpha\beta Q^{\beta-1}$ in Eq.\ (9.6.1), the resulting equation would be nonlinear in $Q_{i+1}^{j+1}$. To create a linear equation, the value of $Q$ used in $\alpha\beta Q^{\beta-1}$ is found by averaging the values across the diagonal in the box shown in Fig.~9.6.1:
+\begin{equation}
+Q\approx\frac{Q_{i+1}^j+Q_i^{j+1}}{2} \tag{9.6.4}
+\end{equation}
+The value of lateral inflow $q$ is found by averaging the values on the $(i+1)$th distance line (these are assumed to be given in the problem).
+\begin{equation}
+q\approx\frac{q_{i+1}^{j+1}+q_{i+1}^j}{2} \tag{9.6.5}
+\end{equation}
+By substituting Eqs.\ (9.6.2) to (9.6.5) into (9.6.1), the finite-difference form of the linear kinematic wave is obtained:
+\begin{equation}
+\frac{Q_{i+1}^{j+1}-Q_i^{j+1}}{\Delta x}+\alpha\beta\left(\frac{Q_{i+1}^j+Q_i^{j+1}}{2}\right)^{\beta-1}\left(\frac{Q_{i+1}^{j+1}-Q_{i+1}^j}{\Delta t}\right)=\frac{q_{i+1}^{j+1}+q_{i+1}^j}{2} \tag{9.6.6}
+\end{equation}
+This equation, solved for the unknown $Q_{i+1}^{j+1}$, is
+\begin{equation}
+Q_{i+1}^{j+1}=\frac{\left[\dfrac{\Delta t}{\Delta x}Q_i^{j+1}+\alpha\beta Q_{i+1}^j\left(\dfrac{Q_{i+1}^j+Q_i^{j+1}}{2}\right)^{\beta-1}+\Delta t\left(\dfrac{q_{i+1}^{j+1}+q_{i+1}^j}{2}\right)\right]}{\left[\dfrac{\Delta t}{\Delta x}+\alpha\beta\left(\dfrac{Q_{i+1}^j+Q_i^{j+1}}{2}\right)^{\beta-1}\right]} \tag{9.6.7}
+\end{equation}
+
+A flow chart for routing a kinematic wave using this scheme is given in Fig.~9.6.2. $Q$ was chosen as the dependent variable because this results in smaller relative errors than if cross-sectional area $A$ were chosen as the dependent variable (Henderson, 1966). This is shown by taking the logarithm of (9.3.3):
+\begin{equation}
+\ln A=\ln\alpha+\beta\ln Q \tag{9.6.8}
+\end{equation}
+and differentiating:
+\begin{equation}
+\frac{dQ}{Q}=\frac1\beta\left(\frac{dA}{A}\right) \tag{9.6.9}
+\end{equation}
+to define the relationship between the relative errors $dA/A$ and $dQ/Q$. Using either Manning's equation or the Darcy-Weisbach equation, $\beta$ is generally less than 1, and it follows that the discharge estimation error would be magnified by the ratio
+% Source PDF 309
+\origpage{297}%
+$1/\beta$ if the cross-sectional area were the dependent variable instead of the flow rate.
+
+\bookfig{9.6.2}{Flowchart for linear kinematic wave computation.}
+
+\begin{example}{9.6.1}
+Using the same data for the rectangular channel in Example 9.4.1 (width = 200 ft, length = 15,000 ft, slope = 1 percent, and Manning's $n=0.035$), develop a linear kinematic wave model and route the inflow hydrograph given in columns 1 and 2 of Table~9.4.1 through the channel using $\Delta x=3000$ ft and $\Delta t=3$ min. There is no lateral inflow. The initial condition is a uniform flow of 2000 cfs along the channel.
+% Source PDF 310
+\origpage{298}%
+
+\solution The value of $\beta$ is 0.6, and $\alpha$ is found using $n=0.035$, $P\approx B=200$ ft, and $S_o=0.01$ following Eq.\ (9.3.5) as
+\[
+\alpha=\left(\frac{nP^{2/3}}{1.49S_o^{1/2}}\right)^{0.6}=\left[\frac{0.035\times(200)^{2/3}}{1.49(0.01)^{1/2}}\right]^{0.6}=3.49
+\]
+For $\Delta t=3$ min $=180$ s and $\Delta x=3000$ ft, Eq.\ (9.6.7) with $q=0$ gives
+\[
+Q_{i+1}^{j+1}=\frac{\left[\dfrac{180}{3000}Q_i^{j+1}+(3.49)(0.6)Q_{i+1}^j\left(\dfrac{Q_{i+1}^j+Q_i^{j+1}}{2}\right)^{(0.6-1)}\right]}{\left[\dfrac{180}{3000}+(3.49)(0.6)\left(\dfrac{Q_{i+1}^j+Q_i^{j+1}}{2}\right)^{(0.6-1)}\right]}
+\]
+
+This problem is solved following the algorithm given in Fig.~9.6.2. Computations proceed from upstream to downstream as shown in Table~9.6.1, in which the distance axis is laid out horizontally, $i=1,2,\ldots,6$, while the time axis runs vertically down the page, $j=1,2,\ldots.$ The initial condition is $Q_i^1=2000$ cfs, covering the first row of discharge values. The upstream boundary condition is the inflow hydrograph $Q_1^j$ in the first column of discharge values. The inflows at $t=0,12,24,\ldots$ min are obtained from Table~9.4.1, and the remainder are filled in by linear interpolation between the tabulated values.
+
+The first time the inflow departs from 2000 cfs is after $t=12$ min, so the calculations for $Q$ on the 15-min time line are used as an illustration. The computational sequence is indicated in Table~9.6.1 by the sequence of boxes. With $j=5$ and $i=1$, the first unknown value is $Q_{i+1}^{j+1}=Q_2^6$, which is the discharge at distance 3000 ft on the 15-min time line. It is found as a function of $Q_{i+1}^j=Q_2^5=2000$ cfs, the discharge at 3000 ft on the 12-min time line, and of $Q_i^{j+1}=Q_1^6=2250$ cfs, the value of the inflow hydrograph at $x=0$ on the 15-min time line. Substituting these values into the finite-difference equation:
+\[
+Q_2^6=\frac{\left[\dfrac{180}{3000}(2250)+(3.49)(0.6)(2000)\left(\dfrac{2000+2250}{2}\right)^{(0.6-1)}\right]}{\left[\dfrac{180}{3000}+(3.49)(0.6)\left(\dfrac{2000+2250}{2}\right)^{(0.6-1)}\right]}=2095\text{ cfs}
+\]
+as shown in the table. Moving along the 15-min time line ($j=6$), the second unknown is $Q_3^6$, the value at distance 6000 ft, calculated as a function of $Q_{i+1}^j=Q_3^5=2000$ cfs, now at 6000 ft on the 12-min time line, and of $Q_i^{j+1}=Q_2^6=2095$ cfs, the value just computed for 3000 ft at 15 min. The same procedure as above produces $Q_3^6=2036$ cfs as shown in Table~9.6.1. All the unknown values are determined in the same manner. The outflow hydrograph is the column of flow rates for $i=6$ at 15,000 ft.
+
+The values of $\Delta t=3$ min and $\Delta x=3000$ ft were chosen so that the Courant condition (9.5.11) would be satisfied everywhere in the $x$--$t$ plane. As shown in Table~9.4.1, the maximum wave celerity is 15.5 ft/s, for a discharge of 6000 cfs. Here $\Delta x/\Delta t=3000/180=16.7$ ft/s, which is greater than the maximum wave celerity, thus satisfying the Courant condition throughout.
+% Source PDF 311
+\origpage{299}%
+
+Fig.~9.6.3(\emph{a}) shows plots of the columns of Table~9.6.1, the flow hydrographs at the various points along the channel. It can be seen that the peak discharge diminishes as the wave passes down the channel, also marked by the italicized values in the table. Fig.~9.6.3(\emph{b}) shows plots of rows from Table~9.6.1, representing the distribution of flow along the channel for various points in time, which shows the rise and fall of the flow as the wave passes down the channel. Fig.~9.6.4 is a comparison of the analytical solution calculated in Example 9.4.1 with two
+% Source PDF 312
+\origpage{300}%
+numerical solutions, the one calculated here with $\Delta x=3000$ ft and $\Delta t=3$ min, and another solution similarly computed with $\Delta x=1000$ ft and $\Delta t=1$ min. It can be seen that the numerical scheme introduces dispersion of the flood wave into the solution, with the degree of dispersion increasing with the size of the $\Delta x$ and $\Delta t$ increments.
+\end{example}
+
+\begin{table}[tp]
+\tabcap{9.6.1}{Numerical solution of the linear kinematic wave (Example 9.6.1.). Values given in the table are flow rates in cfs. The italicized values show the propagation of the peak discharge. The boxes show the computational sequence for obtaining the flows along the 15-min time line.}
+\newcommand{\kw}[2]{\tikz[remember picture,baseline=(#1.base)]\node[inner sep=0pt] (#1) {#2};}
+\newcommand{\pk}[1]{\textbf{\textit{#1}}}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrr@{\hspace{6pt}}}
+\toprule
+& & \multicolumn{6}{c}{\textbf{Distance along channel (ft)}}\\
+\multicolumn{1}{@{}l}{\textbf{Time}} & \multicolumn{1}{l}{\textbf{Time}} & \textbf{0} & \textbf{3000} & \textbf{6000} & \textbf{9000} & \textbf{12000} & \textbf{15000}\\
+\cmidrule{3-8}
+\multicolumn{1}{@{}l}{\textbf{(min)}} & \multicolumn{1}{l}{\textbf{index} $\bm j$} & $\bm{i=1}$ & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6}\\
+\midrule
+0 & 1 & 2000 & 2000 & 2000 & 2000 & 2000 & 2000\\
+3 & 2 & 2000 & 2000 & 2000 & 2000 & 2000 & 2000\\
+6 & 3 & 2000 & 2000 & 2000 & 2000 & 2000 & 2000\\
+9 & 4 & 2000 & 2000 & 2000 & 2000 & 2000 & 2000\\[1ex]
+12 & 5 & 2000 & \kw{ka2}{2000} & \kw{ka3}{2000} & \kw{ka4}{2000} & \kw{ka5}{2000} & \kw{ka6}{2000}\\[1ex]
+15 & 6 & \kw{kb1}{2250} & \kw{kb2}{2095} & \kw{kb3}{2036} & \kw{kb4}{2013} & \kw{kb5}{2005} & \kw{kb6}{2002}\\[1ex]
+18 & 7 & 2500 & 2252 & 2118 & 2053 & 2023 & 2010\\
+21 & 8 & 2750 & 2449 & 2246 & 2127 & 2062 & 2030\\
+24 & 9 & 3000 & 2672 & 2414 & 2238 & 2129 & 2067\\
+27 & 10 & 3250 & 2910 & 2613 & 2385 & 2228 & 2129\\
+30 & 11 & 3500 & 3158 & 2836 & 2566 & 2360 & 2218\\
+$\vdots$ & $\vdots$ & $\vdots$\, & $\vdots$\, & $\vdots$\, & $\vdots$\, & $\vdots$\, & $\vdots$\,\\
+48 & 17 & 5000 & 4695 & 4374 & 4037 & 3694 & 3358\\
+51 & 18 & 5250 & 4952 & 4638 & 4307 & 3965 & 3620\\
+54 & 19 & 5500 & 5209 & 4902 & 4578 & 4239 & 3892\\
+57 & 20 & 5750 & 5465 & 5165 & 4848 & 4516 & 4171\\
+60 & 21 & \pk{6000} & 5720 & 5427 & 5118 & 4793 & 4452\\
+63 & 22 & 5750 & \pk{5734} & 5573 & 5332 & 5043 & 4723\\
+66 & 23 & 5500 & 5623 & \pk{5597} & 5457 & 5237 & 4961\\
+69 & 24 & 5250 & 5447 & 5526 & \pk{5489} & 5356 & 5145\\
+72 & 25 & 5000 & 5238 & 5390 & 5443 & \pk{5397} & 5263\\
+75 & 26 & 4750 & 5012 & 5213 & 5335 & 5368 & \pk{5312}\\
+78 & 27 & 4500 & 4777 & 5011 & 5184 & 5281 & 5298\\
+$\vdots$ & $\vdots$ & $\vdots$\, & $\vdots$\, & $\vdots$\, & $\vdots$\, & $\vdots$\, & $\vdots$\,\\
+144 & 49 & 2000 & 2001 & 2008 & 2028 & 2067 & 2133\\
+147 & 50 & 2000 & 2001 & 2005 & 2019 & 2049 & 2101\\
+150 & 51 & 2000 & 2001 & 2004 & 2013 & 2036 & 2076\\
+\bottomrule
+\end{tabular*}%
+\begin{tikzpicture}[remember picture,overlay,ForceRed,densely dashed,thin]
+\foreach \p/\n in {1/2,2/3,3/4,4/5,5/6} \draw ([shift={(-3pt,4pt)}]kb\p.north west)--([shift={(-6pt,4pt)}]kb\n.north west)--([shift={(-6pt,3pt)}]ka\n.north west)--([shift={(3pt,3pt)}]ka\n.north east)--([shift={(3pt,-3pt)}]kb\n.south east)--([shift={(-3pt,-3pt)}]kb\p.south west)--cycle;
+\end{tikzpicture}
+\end{table}
+
+\bookfig{9.6.3}{Numerical solution of the linear kinematic wave equation in space and time (Example 9.6.1).}
+
+\bookfig{9.6.4}{Routing of the kinematic wave by analytical and numerical methods. The analytical solution shows no wave attenuation, while the numerical solutions disperse the wave, the degree of dispersion increasing with the size of the time and distance steps. (\emph{a}) Inflow. (\emph{b}) Numerical solution, using $\Delta t=1$ min and $\Delta x=1000$ ft. (\emph{c}) Numerical solution, $\Delta t=3$ min, $\Delta x=3000$ ft. (\emph{d}) Analytical solution.}
+
+\subsection{Nonlinear Kinematic Wave Scheme}
+
+The finite-difference form of Eq.\ (9.6.1) can also be expressed as
+\begin{equation}
+\frac{Q_{i+1}^{j+1}-Q_i^{j+1}}{\Delta x}+\frac{A_{i+1}^{j+1}-A_{i+1}^j}{\Delta t}=\frac{q_{i+1}^{j+1}+q_{i+1}^j}{2} \tag{9.6.10}
+\end{equation}
+As for the linear scheme, $Q$ is taken as the independent variable; using Eq.\ (9.3.3),
+% Source PDF 313
+\origpage{301}%
+\begin{equation}
+A_{i+1}^{j+1}=\alpha\left(Q_{i+1}^{j+1}\right)^\beta \tag{9.6.11}
+\end{equation}
+and
+\begin{equation}
+A_{i+1}^j=\alpha\left(Q_{i+1}^j\right)^\beta \tag{9.6.12}
+\end{equation}
+Eqs.\ (9.6.11) and (9.6.12) are substituted into (9.6.10) to obtain, after rearranging,
+\begin{equation}
+\frac{\Delta t}{\Delta x}Q_{i+1}^{j+1}+\alpha\left(Q_{i+1}^{j+1}\right)^\beta=\frac{\Delta t}{\Delta x}Q_i^{j+1}+\alpha\left(Q_{i+1}^j\right)^\beta+\Delta t\left(\frac{q_{i+1}^{j+1}+q_{i+1}^j}{2}\right) \tag{9.6.13}
+\end{equation}
+This equation has been arranged so that the unknown discharge $Q_{i+1}^{j+1}$ is on the left-hand side, and all the known quantities are on the right-hand side. It is nonlinear in $Q_{i+1}^{j+1}$; so a numerical solution scheme such as Newton's method will be required (see Sec.~5.6 for an introduction to Newton's method).
+
+The known right-hand side at each finite-difference grid point is
+\begin{equation}
+C=\frac{\Delta t}{\Delta x}Q_i^{j+1}+\alpha\left(Q_{i+1}^j\right)^\beta+\Delta t\left(\frac{q_{i+1}^{j+1}+q_{i+1}^j}{2}\right) \tag{9.6.14}
+\end{equation}
+from which a \emph{residual error} $f(Q_{i+1}^{j+1})$ is defined using Eq.\ (9.6.13) as
+\begin{equation}
+f\left(Q_{i+1}^{j+1}\right)=\frac{\Delta t}{\Delta x}Q_{i+1}^{j+1}+\alpha\left(Q_{i+1}^{j+1}\right)^\beta-C \tag{9.6.15}
+\end{equation}
+The first derivative of $f(Q_{i+1}^{j+1})$ is
+\begin{equation}
+f'\left(Q_{i+1}^{j+1}\right)=\frac{\Delta t}{\Delta x}+\alpha\beta\left(Q_{i+1}^{j+1}\right)^{\beta-1} \tag{9.6.16}
+\end{equation}
+The objective is to find $Q_{i+1}^{j+1}$ that forces $f(Q_{i+1}^{j+1})$ to equal 0.
+% Source PDF 314
+\origpage{302}%
+
+Using Newton's method with iterations $k=1,2,\ldots$
+\begin{equation}
+\left(Q_{i+1}^{j+1}\right)_{k+1}=\left(Q_{i+1}^{j+1}\right)_k-\frac{f\left(Q_{i+1}^{j+1}\right)_k}{f'\left(Q_{i+1}^{j+1}\right)_k} \tag{9.6.17}
+\end{equation}
+The convergence criterion for the iterative process is
+\begin{equation}
+\left|f\left(Q_{i+1}^{j+1}\right)_{k+1}\right|\le\epsilon \tag{9.6.18}
+\end{equation}
+where $\epsilon$ is an error criterion. A flowchart for the nonlinear kinematic wave scheme is presented in Fig.~9.6.5.
+
+The initial estimate for $Q_{i+1}^{j+1}$ is important for the convergence of the iterative scheme. One approach is to use the solution from the linear scheme, Eq.\ (9.6.7), as the first approximation to the nonlinear scheme. Li, Simons, and Stevens (1975) performed a stability analysis indicating that the scheme using Eq.\ (9.6.13) is unconditionally stable. They also showed that a wide range of values of $\Delta t/\Delta x$ could be used without introducing large errors in the shape of the discharge hydrograph.
+
+\bookfig{9.6.5}{Flowchart for nonlinear kinematic wave computation.}
+
+\section{Muskingum-Cunge Method}
+
+Several variations of the kinematic wave routing method have been proposed. Cunge (1969) proposed a method based on the Muskingum method, a method traditionally applied to linear hydrologic storage routing. Referring to the time-space computational grid shown in Fig.~9.6.1, the Muskingum routing equation (8.4.7) can be written for the discharge at $x=(i+1)\Delta x$ and $t=(j+1)\Delta t$:
+\begin{equation}
+Q_{i+1}^{j+1}=C_1Q_i^{j+1}+C_2Q_i^j+C_3Q_{i+1}^j \tag{9.7.1}
+\end{equation}
+in which $C_1$, $C_2$, and $C_3$ are as defined in Eqs.\ (8.4.8) through (8.4.10). In those equations, $K$ is a storage constant having dimensions of time, and $X$ is a factor expressing the relative influence of inflow on storage levels. Cunge showed that when $K$ and $\Delta t$ are taken as constant, Eq.\ (9.7.1) is an approximate solution of the kinematic wave equations [Eqs.\ (9.3.1) and (9.3.2)]. He further demonstrated that (9.7.1) can be considered an approximate solution of a modified diffusion equation (Table~9.2.1) if
+\begin{equation}
+K=\frac{\Delta x}{c_k}=\frac{\Delta x}{dQ/dA} \tag{9.7.2}
+\end{equation}
+and
+\begin{equation}
+X=\frac12\left(1-\frac{Q}{Bc_kS_o\Delta x}\right) \tag{9.7.3}
+\end{equation}
+where $c_k$ is the celerity corresponding to $Q$ and $B$, and $B$ is the width of the water surface. The right-hand side of (9.7.2) represents the time of propagation
+% Source PDF 315, 316
+\origpage{303}\origpage{304}%
+of a given discharge along a reach of length $\Delta x$. Cunge (1969) showed that for numerical stability it is required that $0\le X\le1/2$.
+
+Muskingum-Cunge routing is carried out by solving the algebraic equation (9.7.1). The coefficients in Eq.\ (9.7.1) are computed by using Eqs.\ (9.7.2) and (9.7.3) along with Eqs.\ (8.4.8) through (8.4.10) for each time and space point of computation, since $K$ and $X$ both change with respect to time and space.
+
+The Muskingum-Cunge method offers two advantages over the standard kinematic wave methods. First, the solution is obtained through a linear algebraic equation (9.7.1) instead of a finite difference or characteristic approximation of a partial differential equation; this allows the entire hydrograph to be obtained at required cross sections instead of requiring solution over the entire length of the channel for each time step, as in the kinematic wave method. Second, the solution using (9.7.1) will tend to show less wave attenuation, permitting a more flexible choice of time and space increments for the computations as compared to the kinematic wave method.
+
+The comprehensive British Flood Studies report (Natural Environment Research Council, 1975) concluded that the Muskingum-Cunge method is preferable to methods using a diffusion wave model (see Table~9.2.1) because of its simplicity; its accuracy is similar. Disadvantages of the Muskingum-Cunge method are that it cannot handle downstream disturbances that propagate upstream and that it does not accurately predict the discharge hydrograph at a downstream boundary when there are large variations in the kinematic wave speed such as those which result from the inundation of large flood plains.
+
+\backsection{References}
+\begin{references}
+\item Abramowitz, M., and I. A. Stegun, \emph{Handbook of Mathematical Functions}, Dover, New York, 1972.
+\item Chow, V. T., \emph{Open-channel Hydraulics}, McGraw-Hill, New York, 1959.
+\item Courant, R., and K. O. Friedrichs, \emph{Supersonic Flow and Shock Waves}, Interscience Publishers, New York, 1948.
+\item Cunge, J. A., On the subject of a flood propagation method (Muskingum method), \emph{J. Hydraulics Research}, International Association of Hydraulics Research, vol.\ 7, no.\ 2, pp.\ 205--230, 1969.
+\item Eagleson, P. S., \emph{Dynamic Hydrology}, McGraw-Hill, New York, 1970.
+\item Henderson, F. M., \emph{Open Channel Flow}, Macmillan, New York, 1966.
+\item Li, R.-M., D. B. Simons, and M. A. Stevens, Nonlinear kinematic wave approximation for water routing, \emph{Water Resour.\ Res.}, vol.\ 11, no.\ 2, pp.\ 245--252, 1975.
+\item Lighthill, M. J., and G. B. Whitham, On kinematic waves, I: flood movement in long rivers, \emph{Proc.\ R. Soc.\ London A}, vol.\ 229, no.\ 1178, pp.\ 281--316, May, 1955.
+\item Miller, J. E., Basic concepts of kinematic-wave models, \emph{U. S. Geol.\ Surv.\ Prof.\ Pap.\ 1302}, 1984.
+\item Natural Environment Research Council, \emph{Flood Studies Report, Vol.\ III, Flood Routing Studies}, Institute of Hydrology, Wallingford, England, 1975.
+\item Overton, D. E., and M. E. Meadows, \emph{Stormwater Modeling}, Academic Press, New York, 1976.
+\item Saint-Venant, Barre de, Theory of unsteady water flow, with application to river floods and to propagation of tides in river channels, \emph{French Academy of Science}, vol.\ 73.\ pp.\ 148--154, 237--240, 1871.
+\item Stephenson, D., and M. E. Meadows, \emph{Kinematic Hydrology and Modeling}, Developments in Water Science 26, Elsevier, Amsterdam, 1986.
+\item Strelkoff, T., One-dimensional equations of open-channel flow, \emph{J. Hydr.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 95, no.\ HY3, pp.\ 861--876, 1969.
+\end{references}
+% Source PDF 317
+\origpage{305}%
+
+\backsection{Bibliography}
+\bibhead{Explicit solution of the Saint-Venant equations}
+\begin{references}
+\item Amein, M., and C. S. Fang, Streamflow routing (with application to North Carolina rivers), rep.\ no.\ 17, Water Resources Res.\ Inst.\ of the Univ.\ of North Carolina, Raleigh, N. C., 1969.
+\item Garrison, J. M., J.-P. P. Granju, and J. T. Price, Unsteady flow simulation in rivers and reservoirs, \emph{J. Hydr.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 95, no.\ HY5, pp.\ 1559--1576, 1969.
+\item Isaacson, E., J. J. Stoker, and A. Troesch, Numerical solution of flood prediction and river regulation problems, reps.\ IMM-205, IMM-235, Inst.\ for Math.\ and Mech., New York Univ., New York, 1954, 1956.
+\item Isaacson, E., J. J. Stoker, and A. Troesch, Numerical solution of flow problems in rivers, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 84, no.\ HY5, pp.\ 1-18, 1958.
+\item Johnson, B., Unsteady flow computations on the Ohio-Cumberland-Tennessee-Mississippi river system, tech.\ rep.\ H-74-8, Hyd.\ Lab., U. S. Army Eng.\ Waterways Exper.\ Sta., Vicksburg, Miss., 1974.
+\item Liggett, J. A., and D. A. Woolhiser, Difference solutions of the shallow-water equations, \emph{J. Eng.\ Mech.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 93, no.\ EM2, pp.\ 39--71, 1967.
+\item Martin, C. S., and F. G. De Fazio, Open channel surge simulation by digital computer, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 95, no.\ HY6, pp.\ 2049--2070, 1969.
+\item Ragan, R. M., Synthesis of hydrographs and water surface profiles for unsteady open channel flow with lateral inflows, \emph{Ph.\ D. dissertation}, Cornell University, Ithaca, New York, 1965.
+\item Strelkoff, T., Numerical solution of Saint-Venant equations, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 96, no.\ HY1, pp.\ 223--252, 1970.
+\item Stoker, J. J., Numerical solution of flood prediction and river regulation problems.\ rep.\ IMM-200, Inst.\ for Math.\ and Mech., New York Univ., New York, 1953.
+\end{references}
+\bibhead{Kinematic wave models of overland flow and river flow}
+\begin{references}
+\item Borah, D. K., S. N. Prasad, and C. V. Alonso, Kinematic wave routing incorporating shock fitting, \emph{Water Resour.\ Res.}, vol.\ 16, no.\ 3, pp.\ 529--541, 1980.
+\item Brakensiek, D. L., A simulated watershed flow system for hydrograph prediction: a kinematic application, \emph{Proceedings}, International Hydrology Symposium, Fort Collins, Colo., vol.\ 1, pp.\ 3.1--3.7, September 1967.
+\item Constantinides, C. A., Two-dimensional kinematic overland flow modeling, \emph{Proceedings}, Second International Conference on Urban Storm Drainage, University of Illinois at Urbana-Champaign, ed.\ by B. C. Yen, vol.\ 1, pp.\ 49--58, June 1981.
+\item Dawdy, D. R., J. C. Schaake, Jr., and W. W. Alley, User's guide for distributed routing rainfall-runoff model, \emph{Water Resources Investigation 78-90}, U. S. Geological Survey, September 1978.
+\item DeVries, J. J., and R. C. MacArthur, Introduction and application of kinematic wave routing techniques using HEC-1, \emph{training document no.\ 10}, Hydrologic Engineering Center, U. S. Army Corps of Engineers, Davis, Calif., May 1979.
+\item Gburek, W. J., and D. E. Overton, Subcritical kinematic flow in a stable stream, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 99, no.\ HY9, pp.\ 1433--1447, 1973.
+\item Harley, B. M., F. E. Perkins, and P. S. Eagleson, A modular distributed model of catchment dynamics, report 133, Ralph M. Parsons Lab., Mass.\ Inst.\ Tech., December 1970.
+\item Henderson, F. M., and R. A. Wooding, Overland flow and groundwater from a steady rainfall of finite duration, \emph{J. Geophys.\ Res.}, vol.\ 69, no.\ 8, pp.\ 1531--1540, April, 1964.
+\item Kibler, D. F., and D. A. Woolhiser, The kinematic cascade as a hydrologic model, hydrology paper no.\ 39, Colorado State University, Fort Collins, Colo., March 1970.
+\item Leclerc, G., and J. C. Schaake, Methodology for assessing the potential impact of urban development on urban runoff and the efficiency of runoff control alternatives, report no.\ 167, Ralph M. Parsons Lab., Mass.\ Inst.\ Tech., 1973.
+\item Morris, E. M., and D. A. Woolhiser, Unsteady one-dimensional flow over a plane: partial equilibrium and recession hydrographs, \emph{Water Resour.\ Res.}, vol.\ 16, no.\ 2, pp.\ 355--360, 1980.
+% Source PDF 318
+\origpage{306}%
+\item Overton, D. E., Route or convolute? \emph{Water Resour.\ Res.}, vol.\ 6, no.\ 1, pp.\ 43--52, 1970.
+\item Overton, D. E., Estimation of surface water lag time from the kinematic wave equations, \emph{Water Resour.\ Bull.}, vol.\ 7, no.\ 3, pp.\ 428--440, 1971.
+\item Overton, D. E., Kinematic flow on long impermeable planes, \emph{Water Resour.\ Bull.}, vol.\ 8, no.\ 6, pp.\ 1198--1204, 1972.
+\item Overton, D. E., and D. L. Brakensiek, A kinematic model of surface runoff response, \emph{Proceedings Symp.}, Results of Research on Representative and Experimental Basins, Wellington, New Zealand, December 1970, UNESCO-IAHS, vol.\ 1, Paris, 1973.
+\item Ponce, V. M., R.-M. Li, and D. B. Simons, Applicability of kinematic and diffusion models. \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 104, no.\ HY3, pp.\ 353--360, 1978.
+\item Schaake, J. C., Jr., Deterministic urban runoff model, \emph{Treatise on Urban Water Systems}, Colorado State University, pp.\ 357--383, July 1971.
+\item Sherman, B., and V. P. Singh, A kinematic model for surface irrigation, \emph{Water Resour.\ Res.}, vol.\ 14, no.\ 2, pp.\ 357--364, 1978.
+\item Sherman, B., and V. P. Singh, A kinematic model for surface irrigation: an extension, \emph{Water Resour.\ Res.}, vol.\ 18, no.\ 3, pp.\ 659--667, 1982.
+\item Wooding, R. A., A hydraulic model for the catchment-stream problem, I. kinematic wave theory, \emph{J. Hydrol.}, vol.\ 3, pp.\ 254--267, 1965a.
+\item Wooding, R. A., A hydraulic model for the catchment-stream problem, II. numerical solutions, \emph{J. Hydrol.}, vol.\ 3, no.\ 1, pp.\ 268--282, 1965b.
+\item Wooding, R. A., A hydraulic model for the catchment-stream problem, III. comparison with runoff observations, \emph{J. Hydrol.}, vol.\ 4, no.\ 1, pp.\ 21--37, 1966.
+\item Woolhiser, D. A., and J. A. Liggett, Unsteady one-dimensional flow over a plane---the rising hydrograph, \emph{Water Resour.\ Res.}, vol.\ 3, no.\ 3, pp.\ 753--771, 1967.
+\end{references}
+\bibhead{Kinematic wave models of pipe flow}
+\begin{references}
+\item Book, D. E., J. W. Labadie, and D. M. Morrow, Dynamic vs.\ kinematic routing in modeling urban storm drainage, \emph{Proceedings}, Second International Conference on Urban Storm Drainage, University of Illinois at Urbana-Champaign, ed.\ by B. C. Yen, vol.\ 1, pp.\ 154-164, June 1981.
+\item Brandstetter, A., Comparative analysis of urban stormwater models, Battelle Institute, Washington, D.C. 1974.
+\item Brandstetter, A., R. L. Engel, and D. B. Cearlock, A mathematical model for optimum design and control of metropolitan wastewater management systems, \emph{Water Resour.\ Bull.}, vol.\ 9, no.\ 6, pp.\ 1188--1200, 1973.
+\item Huber, W. C., et al., Storm water management model---User's Manual Version II, Environmental Protection Series, EPA-670/2-75-017, March 1975.
+\item Joliffe, I. B., Unsteady free surface flood wave movement in pipe networks, \emph{Ph.D. thesis}, University of Newcastle, New South Wales, Australia, 1980.
+\item Yen, B. C., and N. Pansic, Surcharge of sewer systems, research report no.\ 149, Water Resources Center, University of Illinois at Urbana-Champaign, March 1980.
+\item Yen, B. C., and A. S. Sevuk, Design of storm sewer networks, \emph{J. Env.\ Eng.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 101, no.\ EE4, pp.\ 535--553, 1975.
+\item Yen, B. C., H.G. Wenzel, Jr., L. W. Mays, and W. H. Tang, Advanced methodologies for design of storm sewer systems, research report no.\ 112, Water Resources Center, University of Illinois at Urbana-Champaign, August 1976.
+\end{references}
+
+\begin{problems}
+\prob{9.1.1} Derive the nonconservation form of the momentum equation (9.2.1\emph{b}) for a unit width of flow in a channel from the conservation form (9.2.1\emph{a}).
+\prob{9.1.2} (\emph{a}) Describe the advantages and disadvantages of lumped system (hydrologic) routing vs.\ distributed system (hydraulic) routing.
+% Source PDF 319
+\origpage{307}%
+\par(\emph{b}) What are the limitations of the kinematic wave approximation?
+\par(\emph{c}) In what type of situation would the kinematic wave model be justified as compared to the dynamic wave model?
+\par(\emph{d}) Describe the difference between a linear and a nonlinear kinematic wave model.
+\prob{9.1.3} Determine the momentum coefficient $\beta$, defined by Eq.\ (9.1.28), for the streamflow data given in Prob.\ 6.3.1.
+\prob{9.1.4} Determine the momentum coefficient $\beta$ defined by Eq.\ (9.1.28), for the streamflow data given in Prob.\ 6.3.5.
+\prob{9.3.1} Calculate the water velocity $V$, the kinematic wave celerity $c_k$, the dynamic wave celerity $c_d$, and the velocities of propagation of dynamic waves $V\pm c_d$ for the channel described in Example 9.3.1 in the text and flow rates of 10, 50, 100, 500, 1000, 5000, and 10,000 cfs. Plot the results to show the variation of the velocities and celerities as a function of the flow rate.
+\prob{9.4.1} Compare the analytical and numerical methods for solving the kinematic wave equations and indicate where each may be applicable.
+\prob{9.4.2} Prove that the kinematic wave celerity is $c_k=5V/3$, where $V$ is the average velocity, when Manning's equation is used to describe the flow resistance in a wide, rectangular channel.
+\prob{9.4.3} Prove that the travel time $T$ of a kinematic wave in a wide rectangular channel of width $B$, length $L$, slope $S_o$, and Manning roughness $n$ carrying a flow of $Q$ is given approximately by
+\[
+T=\frac35\left(\frac{nB^{2/3}}{1.49S_o^{1/2}}\right)^{3/5}Q^{-2/5}L
+\]
+If $B=200$ ft, $L=265$ mi, $S_o=0.00035$, $n=0.045$, and $Q=2000$ cfs, calculate the travel time in days.
+\prob{9.4.4} You are in charge of releasing water from a reservoir into a river with channel properties given in the previous problem. There are four downstream water users whose daily withdrawals during a one-week period are forecast as shown below. Calculate the amount of water you would release from the reservoir on the first day of this period to supply these users and to have a surplus of 200 cfs flowing past the last user. Assume the release was constant at 2500 cfs for the previous week, the withdrawls were constant during that week at the values shown for day 1 in the table, and that there is no lateral inflow.
+\par\smallskip
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{User} & \textbf{Distance} & \multicolumn{7}{c@{}}{\textbf{Withdrawal on day (cfs)}}\\
+& \textbf{downstream}\\
+\cmidrule(l){3-9}
+& \textbf{(mi)} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7}\\
+\midrule
+1 & 183 & 531 & 531 & 531 & 479 & 407 & 383 & 383\\
+2 & 187 & 409 & 395 & 378 & 360 & 341 & 285 & 239\\
+3 & 228 & 79 & 79 & 154 & 150 & 157 & 80 & 82\\
+4 & 265 & 698 & 698 & 702 & 702 & 672 & 674 & 674\\
+\bottomrule
+\end{tabular}\par\smallskip
+Discuss your answer. What assumptions have you made? How might these assumptions affect the result?
+% Source PDF 320
+\origpage{308}%
+\prob{9.4.5} A flood of 100,000 cfs peak discharge has just passed a gaging station on a river. There is a community adjacent to the river 100 miles downstream, for which a flood warning must be issued. How long will it be before the flood peak reaches this community? Assume that the channel is rectangular, with width 500 ft, slope 1 percent, and Manning roughness 0.040.
+\prob{9.6.1} Develop the finite-difference equations for the linear kinematic wave model for flood-wave routing in a trapezoidal channel. Assume no lateral inflow.
+\prob{9.6.2} Develop an algorithm to solve the routing scheme for the kinematic wave model in a trapezoidal channel. Describe the step-by-step procedure that you would use to route an inflow hydrograph through a given reach. Divide the reach into $n$ sections, each of length $\Delta x$. Use flowcharts or any other guides that you wish to explain the algorithm. This procedure would be the first step in developing a computer program for the routing procedure.
+\prob{9.6.3} Take the inflow hydrograph given below and use the analytical kinematic wave solution method to route it through a uniform rectangular concrete channel 300 feet wide and 10,000 feet long with a bed slope of 0.015. Assume Manning's $n=0.020$ and the initial condition is a uniform flow of 500 cfs.
+\par\smallskip
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\textbf{Time (min)} & 0 & 20 & 40 & 60 & 80 & 100 & 120 & 140 & 160\\
+\textbf{Flow (cfs)} & 500 & 1402 & 9291 & 11576 & 10332 & 5458 & 2498 & 825 & 569\\
+\bottomrule
+\end{tabular}\par\smallskip
+\prob{9.6.4} Calculate the solution to Prob.\ 9.6.3 by the linear numerical kinematic wave solution method, using $\Delta t=1$ min, and $\Delta x=2000$ ft. Consider only $0\le t\le20$ min.
+\prob{9.6.5} Calculate the complete solution to Prob.\ 9.6.3 for a time horizon of 160 minutes by the linear kinematic wave method, using $\Delta t=1$ min and $\Delta x=2000$ ft.
+\prob{9.6.6} Write a computer program for the linear kinematic wave model developed for a rectangular channel. The upstream boundary condition is an inflow hydrograph and the initial condition is uniform flow.
+\prob{9.6.7} Consider a concrete, rectangular, 100-foot-wide drainage channel that is 8000 feet long and has a slope of 0.006 ft/ft and a Manning's roughness factor of $n=0.015$. Use the computer program developed in Prob.\ 9.6.6 for the kinematic wave model to route through the reach the hypothetical flood described by
+\[
+Q=Q_b+\frac{Q_p}{2}\left(1-\cos\frac{2\pi t}{T}\right)
+\]
+in which $Q$ is the discharge, $Q_b$ is the base flow, $Q_p$ is the peak discharge (amplitude), and $T$ is the duration of the flood wave. Use the values $Q_p=6000$ cfs, $Q_b=2000$ cfs, and $T=120$ min. Assume $Q=Q_b$ for $t>T$.
+\prob{9.6.8} Consider a rectangular channel, 100 feet wide, with bed slope of 0.015 and Manning's $n=0.035$. In a numerical routing scheme, $\Delta x=5000$ ft and $\Delta t=10$ min. Given the following flow rates:
+\par\smallskip
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Point} & $i,j+1$ & $i,j$ & $i+1,j$\\
+\textbf{\emph{Q} (cfs)} & 1040 & 798 & 703\\
+\bottomrule
+\end{tabular}\par\smallskip
+determine $Q_{i+1}^{j+1}$ using an implicit finite-difference scheme for a linear kinematic model. Assume $R=y$ in development of the kinematic wave model.
+% Source PDF 321
+\origpage{309}%
+\prob{9.6.9} Solve Prob.\ 9.6.8 using the nonlinear kinematic wave model with Newton's method.
+\prob{9.7.1} Write a computer program for the Muskingum-Cunge model to route flow through a circular storm sewer pipe. Consider a pipe which is 6 ft in diameter, 1000 ft long, has Manning's $n$ 0.015 and slope 0.001. Route through this pipe an inflow hydrograph described by the equation given in problem (9.6.7) with $Q_b=20$ cfs, $Q_p=60$ cfs and $T=20$ min. Assume inflow $Q_b$ for $t>T$.
+\prob{9.7.2} Write a computer program for the Muskingum-Cunge model to route flood waves through a rectangular channel. Route the hydrograph in Prob.\ 9.6.3 through the rectangular channel described in that problem.
+\prob{9.7.3} Solve Prob.\ 9.6.7 by the Muskingum-Cunge method.
+\end{problems}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Latex,px=.0215,every node/.style={font=\footnotesize}]
+\def\X#1#2{\draw[ForceRed,semithick] (#1-4,#2-4)--(#1+4,#2+4) (#1-4,#2+4)--(#1+4,#2-4);}
+\draw[BodyBlue,semithick] (357,92)--(357,580) (357,228)--(490,228) (357,300)--(490,300) (74,462)--(357,462);
+\foreach \y in {92,135,181,309,360,404,446,544,580} {\X{357}{\y}} \foreach \x in {74,151,204,255,294} {\X{\x}{462}} \X{490}{228} \X{490}{300}
+\foreach \y in {110,150,167,200,216,240,269,291,337,380,428,475,486,508,521,558} \draw (351,\y)--(363,\y); \foreach \x in {126,177,229,269,317,340} \draw (\x,456)--(\x,468); \foreach \x in {390,424,457} \foreach \y in {228,300} \draw (\x,\y-6)--(\x,\y+6);
+\draw[->] (322,121)--(355,121); \draw[->] (392,121)--(359,121); \draw[->] (334,199)--(334,234); \draw[->] (334,366)--(334,402); \draw[->] (334,503)--(334,538); \draw[->] (457,211)--(422,211); \draw[->] (457,287)--(422,287); \draw[->] (229,420)--(229,456); \draw[->] (190,483)--(228,483); \draw[->] (373,318)--(362,300);
+\node[left] at (350,92) {(mile 1076.5) Shawneetown}; \node[left] at (326,117) {Saline River}; \node[left] at (345,137) {Ford's Ferry}; \node[left] at (346,181) {Golconda}; \node[left] at (346,309) {Paducah}; \node[right] at (390,117) {Tradewater River}; \node at (441,198) {Cumberland}; \node[right] at (497,228) {Barkley Dam}; \node[right] at (497,247) {(mile 30.6)}; \node at (440,274) {Tennessee}; \node[right] at (497,300) {Kentucky Dam}; \node[right] at (497,320) {(mile 22.4)}; \node[right] at (366,326) {Clark River};
+\foreach \y/\t in {361/Metropolis,404/Grand Chain,446/Cairo (mile 955.8),543/New Madrid,580/Caruthersville (mile 846.4)} \node[right] at (366,\y) {\t};
+\begin{scope}[every node/.append style={rotate=90,anchor=west}] \node at (74,455) {Chester (mile 109.9)}; \node at (151,455) {Red Rock}; \node at (204,455) {Grand Tower}; \node at (229,418) {Big Muddy River}; \node at (255,455) {Cape Girardeau}; \node at (294,455) {Price Landing}; \node at (320,234) {Ohio}; \node at (320,402) {Ohio}; \node at (320,560) {Mississippi}; \end{scope}
+\node at (212,494) {Upper Mississippi};
+\begin{scope}[shift={(0,4)}] \draw[Guide] (230,606) rectangle (445,706); \draw[BodyBlue] (244,623)--(280,623) (244,666)--(280,666); \X{262}{623} \draw (262,660)--(262,672); \draw[->] (244,689)--(280,689); \node[right,align=left] at (287,633) {Gaging station and\\computational node}; \node[right] at (287,666) {Computational node}; \node[right] at (287,689) {Lateral inflow}; \end{scope}
+\end{tikzpicture}

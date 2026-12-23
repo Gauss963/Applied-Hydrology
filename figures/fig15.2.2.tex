@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Latex,px=.0245,every node/.style={font=\footnotesize}]
+\node[right] at (60,860) {\underline{Components}};
+\draw (66,886) rectangle (125,927); \node[right,align=left] at (142,906) {Subarea\\surface\\runoff};
+\draw (77,991)--(114,991)--(95,960)--cycle; \node[right] at (142,975) {Reservoir};
+\draw (77,1024)--(114,1024); \fill (86,1018)--(107,1024)--(86,1030)--cycle; \node[right,align=left] at (142,1024) {Channel\\routing};
+\draw (95,1094) circle[radius=20.5]; \node[right,align=left] at (142,1092) {Analysis point\\and hydrograph\\combination};
+\draw (287,943)--(390,1046) (317,1017)--(385,1050) (504,942)--(416,1046) (488,1017)--(421,1051) (503,894)--(503,912);
+\begin{scope}[BodyBlue,thick,every node/.append style={text=black}]
+\draw (257,902) rectangle (317,943) node[midway]{SUB2}; \draw (257,985) rectangle (317,1027) node[midway]{SUB3}; \draw (473,853) rectangle (533,894) node[midway]{SUB4}; \draw (488,985) rectangle (548,1027) node[midway]{SUB1};
+\filldraw[fill=white] (485,942)--(522,942)--(503,911)--cycle; \filldraw[fill=white] (403,1060) circle[radius=20.5];
+\end{scope}
+\fill (351,1007)--(332,997)--(341,988)--cycle; \fill (449,1007)--(467,995)--(458,987)--cycle;
+\node[right] at (528,926) {RES4}; \node at (403,1099) {OUT};
+\end{tikzpicture}

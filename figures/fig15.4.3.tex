@@ -1,0 +1,12 @@
+% Peak discharges read from the scan.
+\begin{tikzpicture}[>=Latex,x=.175cm,y=.118cm,every node/.style={font=\footnotesize}]
+\draw[BodyBlue,semithick] (0,0)--(10,56.7)--(10,56.7)--(20,0);
+\draw[BodyBlue,semithick] (0,0)--(10,45.6)--(20,45.6)--(30,0);
+\draw[BodyBlue,semithick] (0,0)--(10,38.2)--(30,38.2)--(40,0);
+\draw[BodyBlue,semithick] (0,0)--(10,33.2)--(40,33.2)--(50,0);
+\draw[<-] (10.2,56.85)--++(3.2,2.2) node[right,inner sep=1pt]{$T_d=10$ minutes};\draw[<-] (20.2,45.75)--++(3.2,2.2) node[right,inner sep=1pt]{$T_d=20$};\draw[<-] (30.2,38.35)--++(3.2,2.2) node[right,inner sep=1pt]{$T_d=30$};\draw[<-] (40.2,33.35)--++(3.2,2.2) node[right,inner sep=1pt]{$T_d=40$};
+\draw[->] (0,0)--(0,72); \draw[->] (0,0)--(55,0); \node[below left] at (0,0) {0};
+\foreach \y in {10,20,...,60} \draw (0,\y)--(-.7,\y) node[left]{\y}; \foreach \x in {5,15,...,45} \draw (\x,0)--(\x,-1); \foreach \x in {10,20,...,50} \draw (\x,0)--(\x,-1) node[below]{\x};
+\draw[dashed,thick] (10,0)--(10,62) node[above,rotate=90,anchor=west,align=center]{Proposed time\\of concentration\\$t_c$};
+\node at (26,-8) {Time (min)}; \node[rotate=90] at (-6.5,35) {$Q$ (cfs)};
+\end{tikzpicture}

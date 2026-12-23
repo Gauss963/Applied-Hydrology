@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Latex,px=.0195,every node/.style={font=\footnotesize}]
+\draw[->] (884,996)--(884,824); \draw[->] (884,996)--(1210,996); \draw[->] (1267,996)--(1267,824); \draw[->] (1267,996)--(1606,996);
+\draw[profile] plot[domain=-137:165,samples=90,shift={(1022,995)}] (\x,{-144*exp(-(\x/27)^2/2)}); \draw[profile,ForceRed] plot[domain=-137:165,samples=90,shift={(1022,995)}] (\x,{-85*exp(-(\x/52)^2/2)});
+\draw (1022,996)--(1022,986) (1396,996)--(1396,986); \node at (1022,1012) {$\mu$}; \node at (1397,1012) {$\mu$}; \node at (1046,1034) {$x$}; \node at (1435,1034) {$x$}; \node[rotate=90] at (866,916) {$f(x)$}; \node[rotate=90] at (1248,916) {$f(x)$};
+\node at (1161,863) {$C_s=0$}; \node[right] at (1062,885) {Small $\sigma$}; \draw[->] (1062,884)--(1044,890); \node[right] at (1106,922) {Large $\sigma$}; \draw[->] (1106,924)--(1070,944);
+\draw[profile] (1308,995) .. controls (1346,985) and (1348,898) .. (1371,898) .. controls (1396,898) and (1385,985) .. (1572,994); \draw[profile,ForceRed] (1484,995) .. controls (1446,985) and (1443,898) .. (1417,898) .. controls (1396,898) and (1405,975) .. (1268,994);
+\node[align=center] at (1306,919) {Negatively\\skewed;\\$C_s<0$}; \draw[->] (1332,938)--(1372,948); \node[align=center] at (1488,919) {Positively\\skewed;\\$C_s>0$}; \draw[->] (1460,938)--(1424,950);
+\node at (1046,1058) {(\emph{a}) Standard deviation $\sigma$.}; \node at (1435,1058) {(\emph{b}) Coefficient of skewness $C_s$.};
+\end{tikzpicture}

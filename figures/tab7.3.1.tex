@@ -1,0 +1,37 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+\draw (848,134) rectangle (1612,1153) (1191,134)--(1191,1153); \node at (1021,153) {\underline{Linear system}}; \node at (1393,153) {\underline{Unit hydrograph}};
+\node at (866,196) {1.};
+\node at (866,357) {2.};
+\node at (866,537) {3.};
+\node at (866,703) {4.};
+\node at (1210,196) {1.};
+\node at (1210,357) {2.};
+\node at (1210,537) {3.};
+\node at (1210,703) {4.};
+\draw[flow box] (975,189) rectangle (1097,247); \node at (1036,217) {System}; \draw[->] (902,218)-- node[above]{Input} node[below]{$P_m$} (975,218); \draw[->] (1097,218)-- node[above]{Output} node[below]{$Q_n$} (1172,218); \node at (1036,288) {$\displaystyle Q_n=\sum_{m=1}^{n\le M}P_mU_{n-m+1}$};
+\node at (1312,190) {Excess rainfall $P_m$}; \draw[->] (1361,203)--(1361,230); \draw[construction] (1361,229) ellipse[x radius=59,y radius=14] (1302,322) arc[start angle=180,end angle=360,x radius=59*.0205cm,y radius=12*.0205cm] (1302,322) arc[start angle=180,end angle=0,x radius=59*.0205cm,y radius=12*.0205cm] (1302,229)--(1302,322) (1420,229)--(1420,322);
+\draw[profile,fill=BodyBlue!8] (1420,302) .. controls (1385,300) and (1365,257) .. (1325,257) .. controls (1295,257) and (1295,290) .. (1330,298) .. controls (1360,304) and (1390,306) .. (1420,302); \draw[BodyBlue] (1312,280) .. controls (1350,285) and (1380,296) .. (1420,302) (1322,266)--(1345,285) (1345,264)--(1372,291); \node[fill=white,inner sep=.5pt] at (1387,254) {Watershed}; \draw[->] (1378,263)--(1368,276); \draw[->] (1420,302)--(1440,302) node[right] {Direct runoff $Q_n$};
+\begin{scope}[shift={(944,0)}]
+\draw[->] (0,490)--(0,363); \draw[->] (0,490)--(180,490); \draw[ForceRed,pattern=north west lines,pattern color=ForceRed!80] (0,387) rectangle (41,419); \draw[BodyBlue,dashed,semithick] (0,490) .. controls (22,480) and (24,427) .. (41,427) .. controls (62,430) and (60,485) .. (153,490); \foreach \x/\y in {0/490,41/428,79/467,115/482,153/490} {\draw (\x,490)--(\x,\y); \fill[BodyBlue] (\x,\y) circle(1.7pt);} \node at (-20,423) {$U_n$}; \draw[->] (-18,503)--(0,503); \draw[->] (60,503)--(41,503); \node at (21,504) {$\Delta t$}; \node at (168,504) {$n$};
+\node[right] at (65,395) {Unit pulse input}; \draw[->] (66,395)--(44,405); \node[right,align=center] at (76,444) {Discrete pulse response\\function}; \draw[->] (84,438)--(62,446);
+\draw[->] (0,668)--(0,560); \draw[->] (0,668)--(180,668); \draw[ForceRed,dashed] (0,604)--(90,604); \draw[profile] (0,668) .. controls (50,662) and (35,606) .. (90,604)--(172,604); \node[left] at (-12,577) {$g(t)$}; \node[left] at (-12,604) {1}; \node[left] at (-12,668) {0}; \node at (170,682) {$t$};
+\node[right,align=center] at (28,582) {Unit step input}; \draw[->] (31,582) .. controls (18,584) and (15,592) .. (15,602); \node[right,align=center] at (64,637) {Unit step response\\function}; \draw[->] (66,628)--(50,628);
+\draw[->] (0,834)--(0,725); \draw[->] (0,834)--(180,834); \draw[ForceRed,line width=2.4pt] (0,833)--(0,740); \draw[profile] (0,834) .. controls (18,820) and (20,759) .. (34,759) .. controls (52,759) and (52,830) .. (110,834); \node[left] at (-12,738) {$u(l)$}; \node[left] at (-12,834) {0}; \node at (170,847) {$l$};
+\node[right,align=center] at (32,725) {Unit impulse}; \draw[->] (33,727)--(3,747); \node[right,align=center] at (76,794) {Impulse response\\function}; \draw[->] (78,786)--(58,797); \end{scope}
+\begin{scope}[shift={(1289,0)}]
+\draw[->] (0,490)--(0,363); \draw[->] (0,490)--(180,490); \draw[ForceRed,pattern=north west lines,pattern color=ForceRed!80] (0,387) rectangle (41,419); \draw[BodyBlue,dashed,semithick] (0,490) .. controls (22,480) and (24,427) .. (41,427) .. controls (62,430) and (60,485) .. (153,490); \foreach \x/\y in {0/490,41/428,79/467,115/482,153/490} {\draw (\x,490)--(\x,\y); \fill[BodyBlue] (\x,\y) circle(1.7pt);} \node at (-20,423) {$U_n$}; \draw[->] (-18,503)--(0,503); \draw[->] (60,503)--(41,503); \node at (21,504) {$\Delta t$}; \node at (168,504) {$n$};
+\node[right] at (65,395) {1 in or cm excess rainfall}; \draw[->] (66,395)--(44,405); \node[right,align=center] at (80,444) {Unit hydrograph of\\duration $\Delta t$}; \draw[->] (84,438)--(62,446);
+\draw[->] (0,668)--(0,560); \draw[->] (0,668)--(180,668); \draw[ForceRed,dashed] (0,604)--(90,604); \draw[profile] (0,668) .. controls (50,662) and (35,606) .. (90,604)--(172,604); \node[left] at (-12,577) {$g(t)$}; \node[left] at (-12,604) {1}; \node[left] at (-12,668) {0}; \node at (170,682) {$t$};
+\node[right,align=center] at (28,582) {1 in/h or cm/h excess\\rainfall}; \draw[->] (31,582) .. controls (18,584) and (15,592) .. (15,602); \node[right,align=center] at (64,637) {S-hydrograph}; \draw[->] (66,628)--(50,628);
+\draw[->] (0,834)--(0,725); \draw[->] (0,834)--(180,834); \draw[ForceRed,line width=2.4pt] (0,833)--(0,740); \draw[profile] (0,834) .. controls (18,820) and (20,759) .. (34,759) .. controls (52,759) and (52,830) .. (110,834); \node[left] at (-12,738) {$u(l)$}; \node[left] at (-12,834) {0}; \node at (170,847) {$l$};
+\node[right,align=center] at (32,733) {1 in or cm instantaneous\\excess rainfall}; \draw[->] (33,727)--(3,747); \node[right,align=center] at (76,794) {Instantaneous unit\\hydrograph}; \draw[->] (78,786)--(58,797); \end{scope}
+\node[anchor=north west,text width=6.6cm,inner sep=1pt] at (854,898) {\hangindent=1.1em 5. System starts from rest.};
+\node[anchor=north west,text width=8.1cm,inner sep=1pt] at (1198,898) {\hangindent=1.1em 5. Direct runoff hydrograph starts from zero. All previous rainfall is absorbed by watershed (initial abstraction or loss).};
+\node[anchor=north west,text width=6.6cm,inner sep=1pt] at (854,973) {\hangindent=1.1em 6. System is linear.};
+\node[anchor=north west,text width=8.1cm,inner sep=1pt] at (1198,973) {\hangindent=1.1em 6. Direct runoff hydrograph is calculated using principles of proportionality and superposition.};
+\node[anchor=north west,text width=6.6cm,inner sep=1pt] at (854,1030) {\hangindent=1.1em 7. Transfer function has constant coefficients.};
+\node[anchor=north west,text width=8.1cm,inner sep=1pt] at (1198,1030) {\hangindent=1.1em 7. Watershed response is time invariant, not changing from one storm to another.};
+\node[anchor=north west,text width=6.6cm,inner sep=1pt] at (854,1087) {\hangindent=1.1em 8. System obeys continuity.};
+\node[anchor=north west,text width=8.45cm,inner sep=1pt] at (1196,1087) {\hangindent=1.1em\footnotesize\hspace{0pt}8. Total depths of excess rainfall and direct runoff are equal.};
+\node at (1000,1128) {$\dfrac{dS}{dt}=I(t)-Q(t)$}; \node at (1393,1127) {$\displaystyle\sum_nQ_n=\sum_mP_m$};
+\end{tikzpicture}

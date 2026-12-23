@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Latex,px=.0205,every node/.style={font=\footnotesize}]
+\path[pattern=north west lines,pattern color=ForceRed] (311,953) .. controls (319,962) and (331,966) .. (331,977) .. controls (331,990) and (319,997) .. (311,1008)--cycle;
+\draw (311,924) .. controls (312,955) and (331,962) .. (331,977) .. controls (331,994) and (312,1003) .. (311,1037)--cycle;
+\draw[->] (124,1170)--(124,846); \draw[->] (124,1170)--(408,1170); \node at (326,1185) {Return period $T$}; \node[align=center] at (88,872) {Variate\\$x$};
+\draw[profile] (181,1111)--(409,885); \draw[ForceRed,semithick] (180,1073) .. controls (255,1022) and (330,945) .. (409,837) (181,1151) .. controls (260,1056) and (335,985) .. (409,925);
+\draw[construction] (124,953)--(311,953) (124,981)--(311,981) (124,1008)--(311,1008); \node[left] at (121,953) {$U_{T,\alpha}$}; \node[left] at (121,981) {$x_T$}; \node[left] at (121,1008) {$L_{T,\alpha}$}; \node[above] at (188,955) {Upper limit}; \node[above] at (188,1010) {Lower limit};
+\node[right] at (340,1010) {Probability $\beta=1-2\alpha$}; \draw[->] (341,1008)--(321,985);
+\node[right] at (292,1053) {Control curves}; \draw[->] (294,1052)--(240,1028); \draw[->] (294,1053)--(272,1052); \node[right] at (292,1084) {Frequency curve}; \draw[->] (294,1082)--(238,1056);
+\end{tikzpicture}

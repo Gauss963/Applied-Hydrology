@@ -1,0 +1,20 @@
+\begin{tikzpicture}[px=.0215,every node/.style={font=\footnotesize}]
+% (a)
+\draw[->] (927,283)--(927,88); \draw[->] (927,283)--(1432,283) node[above left] {$t$}; \draw[ForceRed,semithick] (927,110)--(1400,110) (927,134)--(1400,134); \foreach \i in {1,...,9} \draw[ForceRed] (927+46.4*\i,110)--(927+46.4*\i,134);
+\node[left] at (922,110) {$1/\Delta t$}; \node[left] at (922,134) {0}; \draw[Guide] (973,95)--(973,108); \draw[<->] (927,100)-- node[above,inner sep=1pt]{$\Delta t$} (973,100); \node at (1160,92) {Continuous rainfall as a sequence of pulses};
+\draw[profile] (930,283) .. controls (965,265) and (965,178) .. (1055,163)--(1400,163);
+\foreach \i in {0,...,8} \draw[FieldTeal,semithick] (932+43.7*\i,283) .. controls (950+43.7*\i,276) and (951+43.7*\i,236) .. (966+43.7*\i,236) .. controls (984+43.7*\i,236) and (978+43.7*\i,274) .. (1026+43.7*\i,283);
+\draw[FieldTeal,semithick] (1325,283) .. controls (1343,276) and (1344,236) .. (1359,236); \draw[FieldTeal,semithick,dashed] (1359,236) .. controls (1368,238) and (1370,248) .. (1376,262);
+\node[right] at (1062,179) {$g(t)=\Delta t[h(t)+h(t-\Delta t)+h(t-2\Delta t)+\ldots]$}; \node at (1200,200) {S-hydrograph}; \draw[->] (1062,178)--(1046,167);
+\node[right] at (980,220) {$h(t)$}; \draw[->] (982,222)--(971,235); \node[right] at (1027,220) {$h(t-\Delta t)$}; \draw[->] (1029,222)--(1015,235); \node at (1165,313) {(\emph{a})};
+% (b)
+\draw[->] (930,564)--(930,370); \draw[->] (930,564)--(1432,564) node[above left] {$t$}; \draw[ForceRed,semithick] (930,391)--(1400,391) (930,415)--(1400,415); \draw[ForceRed,pattern=north east lines,pattern color=ForceRed!80] (930,391) rectangle (1000,415);
+\node[left] at (922,390) {1}; \node[left] at (922,414) {0}; \draw[Guide] (1000,374)--(1000,389); \draw[<->] (930,381)-- node[above,inner sep=1pt]{$\Delta t'$} (1000,381); \node[right] at (1008,403) {Single pulse of duration $\Delta t'$};
+\draw[profile] (933,564) .. controls (962,550) and (965,458) .. (1062,444)--(1400,444); \draw[FieldTeal,line width=.95pt] (996,564) .. controls (1025,550) and (1035,455) .. (1140,445)--(1400,445);
+\node at (962,460) {$g(t)$}; \draw[->] (976,463)--(995,474); \node[right] at (1064,502) {$g'(t)=g(t-\Delta t')$}; \node at (1137,524) {Offset S-hydrograph}; \draw[->] (1066,499)--(1051,486); \node at (1165,596) {(\emph{b})};
+% (c)
+\draw[->] (930,804)--(930,652); \draw[->] (930,804)--(1432,804) node[above left] {$t$}; \draw[ForceRed,pattern=north east lines,pattern color=ForceRed!80] (930,707) rectangle (1000,687);
+\node[left] at (922,687) {$1/\Delta t'$}; \node[left] at (922,709) {0}; \draw[Guide] (1000,670)--(1000,685); \draw[<->] (930,678)-- node[above,inner sep=1pt]{$\Delta t'$} (1000,678);
+\draw[profile] (932,804) .. controls (955,790) and (970,766) .. (1003,766) .. controls (1040,766) and (1060,800) .. (1133,804);
+\node at (1140,732) {Unit hydrograph of duration $\Delta t'$}; \node[right] at (1041,757) {$h'(t)=\frac1{\Delta t'}[g(t)-g(t-\Delta t')]$}; \draw[->] (1042,758)--(1027,770); \node at (1168,834) {(\emph{c})};
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Curve traced from the scan (the book gives no data).
+\begin{tikzpicture}
+\begin{axis}[book axis,scale only axis,axis lines=left,axis line style={-},clip=false,xmin=0,ymin=0,xlabel={Distance downstream of dam (mi)},legend columns=2,legend style={at={(.5,-.3)},anchor=north,column sep=6pt},xmax=66,ymax=1.8,width=6cm,height=5cm,xtick={10,20,...,60},ytick={0.2,0.4,...,1.8},ylabel={Discharge (1,000,000 cfs)},yticklabel style={/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=1}]
+\addplot[ForceRed,only marks,mark=*,mark size=1.7pt,mark options={fill=white}] coordinates {(7.94,1.067) (41.52,0.09412) (59.93,0.07843)}; \addlegendentry{Observed}
+\addplot[BodyBlue,semithick,smooth,tension=.5] coordinates {(0.00,1.694) (2.17,1.553) (3.61,1.396) (6.50,1.2) (10.83,1.059) (13.00,0.8863) (15.16,0.5333) (17.33,0.3373) (20.22,0.251) (28.16,0.1961) (33.57,0.1569) (42.60,0.1176) (59.93,0.07843)}; \addlegendentry{Computed}
+\end{axis}
+\end{tikzpicture}

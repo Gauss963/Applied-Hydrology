@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Latex,every node/.style={font=\footnotesize},node distance=5mm,dec/.style={flow box,diamond,aspect=2,inner sep=1pt}]
+\node[flow box] (a) {Compute initial conditions defined by\\baseflow at time $t=0$ on time line $j=1$.};
+\node[flow box,below=7mm of a] (b) {Advance to next time step:\\$t=t+\Delta t,\ j=j+1$};
+\node[flow box,below=of b] (c) {Use inflow hydrograph to determine discharge\\$Q_1^{j+1}$ at upstream boundary.};
+\node[flow box,below=7mm of c] (d) {Increment to next interior point\\$x=x+\Delta x$ on time line $j+1$.};
+\node[flow box,below=of d] (e) {Solve for initial estimate of $Q_{k=1}=Q_{i+1}^{j+1}$\\using the linear scheme estimate from (9.6.7);\\find $f(Q_k)$ for $k=1$ using (9.6.15).};
+\node[flow box,below=7mm of e] (f) {Determine $f'(Q_k)$ using (9.6.16).}; \node[flow box,below=of f] (g) {Solve for $Q_{k+1}$ using (9.6.17).}; \node[flow box,below=of g] (h) {Determine $f(Q_{k+1})$ using (9.6.15).};
+\node[dec,below=of h] (i) {Check convergence;\\$|f(Q^{k+1})|\le\epsilon$?}; \node[flow box,left=14mm of i] (k) {$k=k+1$}; \node[dec,below=6mm of i] (l) {Last interior point\\(Downstream discharge\\computed?)}; \node[dec,below=6mm of l] (m) {Last time\\step?}; \node[flow box,rounded corners=3pt,below=6mm of m] (n) {Stop};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g,g/h,h/i} \draw[->] (\x)--(\y); \foreach \x/\y in {i/l,l/m,m/n} \draw[->] (\x)-- node[right]{Yes} (\y);
+\draw[->] (i)-- node[above]{No} (k); \draw[->] (k.north) |- ($(e.south)!.5!(f.north)$);
+\path (l.east)-- ++(1.2,0) coordinate (r1) -- ++(1.1,0) coordinate (r2); \draw[->] (l.east)-- node[above]{No} (r1) |- ($(c.south)!.5!(d.north)$); \draw[->] (m.east)-- node[above,pos=.2]{No} (m.east -| r2) |- ($(a.south)!.5!(b.north)$);
+\end{tikzpicture}

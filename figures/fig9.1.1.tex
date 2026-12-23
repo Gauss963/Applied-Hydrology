@@ -1,0 +1,34 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize},
+ bank/.style={SoilTan!80!black,line width=1.1pt,postaction={draw,line width=.4pt,decorate,decoration={border,segment length=1.1mm,amplitude=1.4mm,angle=#1}}}]
+% (a)
+\fill[BodyBlue!8] (142,146)--(562,183)--(562,305)--(142,226)--cycle;
+\draw[Guide] (142,88) rectangle (562,354); \draw[dashed,ForceRed,semithick] (142,88)--(562,146); \draw[profile] (142,146)--(562,183); \pic at (352,164.5) {water level};
+\draw[bank=-60] (122,221)--(592,311); \draw[->] (592,311)--(618,316) node[above left] {$x$}; \draw[dashed] (76,354)--(562,354); \node[above] at (280,352) {Datum};
+\draw[Guide] (104,88)--(142,88) (76,146)--(142,146) (104,223)--(130,223);
+\draw[dim] (113,88)--(113,146); \draw[dim] (113,146)-- node[fill=white,inner sep=1pt,text=black]{$y$} (113,223); \draw[dim] (113,223)-- node[fill=white,inner sep=1pt,text=black]{$z$} (113,354); \draw[dim] (85,146)-- node[fill=white,inner sep=1pt,text=black]{$h$} (85,354);
+\node[left] at (104,116) {$\dfrac{V^2}{2g}$}; \node[right] at (408,104) {Energy grade line}; \draw[->] (408,106) .. controls (396,108) .. (391,121);
+\draw[direction] (143,184)-- node[above,text=black]{$Q$} (186,193); \draw[direction] (518,234)--(561,243); \node at (510,213) {$Q+\pd Qxdx$};
+\draw[load arrow] (480,162)--(434,158); \node at (485,151) {$F_w$}; \draw[load arrow] (482,280)--(436,271); \node at (490,267) {$F_f$};
+\draw (320,260)--(320,278)--(413,278); \node[left] at (319,274) {$S_o$}; \node[below] at (367,277) {1}; \draw[angle arc,->] (345,256) .. controls (326,256) and (326,271) .. (352,271); \node[AngleInk] at (349,249) {$\theta$};
+\draw[Guide] (142,226)--(136,268) (562,305)--(554,349); \draw[dim] (137,262)-- node[fill=white,inner sep=1pt,text=black]{$dx$} (555,343);
+\node[right] at (632,346) {(\emph{a}) Elevation view.};
+% (b)
+\begin{scope}
+\fill[BodyBlue!8] (142,469)--(558,432)--(558,582)--(142,545)--cycle; \draw[Guide] (142,469)--(142,545) (558,432)--(558,582);
+\draw[bank=60] (92,473)--(578,430); \draw[bank=-60] (92,541)--(578,584);
+\foreach \x/\y/\u/\v in {126/438/157/465,326/421/357/448,469/408/500/436,126/574/157/547,326/592/357/565,469/604/500/577} \draw[direction] (\x,\y)--(\u,\v); \node at (458,406) {$q$};
+\tikzset{fat/.style={draw=ForceRed,double,double distance=1.6pt,-{Latex[open,length=2.4mm,width=2.4mm]},thin}}
+\draw[fat] (206,447)--(313,447); \node at (232,428) {$F_{pb}$}; \draw[fat] (206,567)--(313,567); \node at (235,584) {$F_{pb}$};
+\draw[fat] (92,507)--(138,507); \node[left] at (90,507) {$F_{pl}$}; \draw[fat] (598,507)--(562,507); \node[right] at (598,507) {$F_{pr}$};
+\node at (255,524) {Control Volume}; \draw[direction] (402,507)--(473,507); \node at (457,493) {$Q/A$}; \draw[->,thick] (427,512)--(382,486); \node at (393,480) {$V_w$}; \draw[angle arc] (424,507) arc[start angle=0,end angle=-150,radius=13]; \node[AngleInk] at (429,493) {$\omega$};
+\node[right] at (632,597) {(\emph{b}) Plan view.};
+\end{scope}
+% (c)
+\fill[BodyBlue!8] (193,711) .. controls (212,740) and (222,790) .. (245,816) .. controls (265,842) and (295,845) .. (320,845) .. controls (350,845) and (375,835) .. (395,806) .. controls (420,770) and (435,740) .. (452,711)--cycle;
+\fill[pattern=north east lines,pattern color=ForceRed] (222,768) rectangle (413,779); \draw[ForceRed] (222,768) rectangle (413,779);
+\draw[bank=60] (505,669) .. controls (470,680) and (455,708) .. (440,733) .. controls (425,760) and (412,782) .. (395,806) .. controls (375,835) and (350,845) .. (320,845) .. controls (295,845) and (265,842) .. (245,816) .. controls (222,790) and (212,740) .. (193,711) .. controls (183,697) and (172,690) .. (155,687);
+\draw[profile] (193,711)--(452,711); \pic at (322,711) {water level}; \draw[Guide] (195,672)--(195,692) (451,672)--(451,692); \draw[dim] (195,682)-- node[above,text=black]{$B$} (451,682); \draw[dim] (223,757)-- node[fill=BodyBlue!8,inner sep=1pt,text=black]{$b$} (412,757);
+\draw[Guide] (188,768)--(222,768) (188,779)--(222,779) (420,779)--(455,779) (362,843)--(505,843) (476,711)--(553,711); \draw[->] (199,752)--(199,768); \draw[->] (199,796)--(199,779); \node[left] at (186,773) {$dw$};
+\draw[dim] (438,779)-- node[right,text=black]{$w$} (438,843); \draw[dim] (438,843)-- node[right,text=black]{$z$} (438,882); \draw[dim] (491,711)-- node[right,text=black]{$y$} (491,843); \draw[dim] (539,711)-- node[fill=white,inner sep=1pt,text=black]{$h$} (539,882); \draw[dashed] (152,882)--(555,882); \node[above] at (296,880) {Datum};
+\node[right] at (632,875) {(\emph{c}) Cross section.};
+\end{tikzpicture}

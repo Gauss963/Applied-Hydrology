@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Latex,px=.0185,every node/.style={font=\scriptsize}]
+\begin{scope}[BodyBlue,thick]
+\draw (1127,83)--(1293,83)--(1281,136)--(1140,136)--cycle; \draw (1449,1069)--(1615,1069)--(1602,1122)--(1463,1122)--cycle;
+\draw (1127,164) rectangle (1293,216);\draw (1127,243) rectangle (1293,296);\draw (1127,322) rectangle (1293,375);\draw (1117,401) rectangle (1303,454);\draw (1127,477) rectangle (1293,530);\draw (1105,553) rectangle (1315,606);\draw (920,730) rectangle (1085,783);\draw (1127,832) rectangle (1293,886);\draw (1127,908) rectangle (1293,961);
+\draw (1210,628)--(1289,689)--(1210,750)--(1131,689)--cycle (1208,985)--(1287,1045)--(1208,1106)--(1129,1045)--cycle;
+\end{scope}
+\draw (1210,136)--(1210,164) (1210,216)--(1210,243) (1210,296)--(1210,322) (1210,375)--(1210,401) (1210,454)--(1210,477) (1210,530)--(1210,553) (1210,606)--(1210,628) (1208,810)--(1208,832) (1208,886)--(1208,908) (1208,961)--(1208,985);
+\draw (1131,689)--(1005,689)--(1005,730) (1289,689)--(1414,689)--(1414,810)--(1005,810)--(1005,783);
+\draw[->] (1129,1045)--(885,1045)--(885,150)--(1210,150); \draw (1287,1045)--(1532,1045)--(1532,1069);
+\node[align=center,inner sep=1pt] at (1210,110) {Read basic data\\and design storm};
+\node[align=center,inner sep=1pt] at (1210,190) {Read cards\\for next reach};
+\node[align=center,inner sep=1pt] at (1210,269.5) {Compute paved\\area hydrograph};
+\node[align=center,inner sep=1pt] at (1210,348.5) {Compute grassed-\\area supply rate};
+\node[align=center,inner sep=1pt] at (1210,427.5) {Compute the\\grassed area hydrograph};
+\node[align=center,inner sep=1pt] at (1210,503.5) {Combine the paved-\\and grassed-area\\hydrographs};
+\node[align=center,inner sep=1pt] at (1210,579.5) {Combine other hydrographs\\tributary to this point};
+\node[align=center,inner sep=1pt] at (1210,692) {What\\is the mode\\at this\\reach?};
+\node[align=center,inner sep=1pt] at (1002,756) {Determine the\\proper pipe size};
+\node[align=center,inner sep=1pt] at (1210,859) {Route hydrograph\\to next design point};
+\node[align=center,inner sep=1pt] at (1210,934.5) {Print reach results\\on output};
+\node[align=center,inner sep=1pt] at (1208,1040) {Is\\this the\\outfall?};
+\node[align=center,inner sep=1pt] at (1532,1095.5) {Print outfall\\hydrograph};
+\node[align=center,inner sep=1pt] at (1066,676) {Design};
+\node[align=center,inner sep=1pt] at (1352,676) {Evaluation};
+\node[align=center,inner sep=1pt] at (1004,1032) {NO};
+\node[align=center,inner sep=1pt] at (1408,1032) {YES};
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Latex,px=.026,every node/.style={font=\footnotesize}]
+\draw[BodyBlue,thick] (148,801) rectangle (227,870);\node at (184,834) {I};
+\draw[BodyBlue,thick] (245,801) rectangle (342,870);\node at (293,834) {II};
+\draw[BodyBlue,thick] (65,889) rectangle (130,1010);\node at (96,948) {III};
+\draw[BodyBlue,thick] (148,889) rectangle (227,1010);\node at (187,948) {IV};
+\draw[BodyBlue,thick] (246,889) rectangle (342,1010);\node at (294,948) {V};
+\draw[BodyBlue,thick] (138,1030) rectangle (227,1120);\node at (182,1073) {VI};
+\draw[BodyBlue,thick] (246,1030) rectangle (338,1120);\node at (291,1073) {VII};
+\draw[->] (200,858) ..controls +(8,4) and +(-14,-7).. (225,869);
+\draw[->] (272,858) ..controls +(-8,4) and +(14,-7).. (247,869);
+\draw[->] (103,998) ..controls +(8,4) and +(-14,-7).. (128,1009);
+\draw[->] (200,998) ..controls +(8,4) and +(-14,-7).. (225,1009);
+\draw[->] (273,998) ..controls +(-8,4) and +(14,-7).. (248,1009);
+\draw[->] (200,1108) ..controls +(8,4) and +(-14,-7).. (225,1119);
+\draw[->] (273,1108) ..controls +(-8,4) and +(14,-7).. (248,1119);
+\draw[line width=1.2pt,FieldTeal] (236,880)--(236,1127) (141,1020)--(236,1020);
+\draw[->,FieldTeal,thick] (236,1127)--(236,1158)--(239,1161)--(234,1165)--(237,1168)--(237,1180);
+\foreach \x/\y/\n/\p in {236/880/A/right,236/1020/B/right,236/1127/C/right,141/1020/E/left} \filldraw[fill=white] (\x,\y) circle[radius=2pt] node[\p]{\n};
+\node[right] at (239,1177) {D};
+\end{tikzpicture}

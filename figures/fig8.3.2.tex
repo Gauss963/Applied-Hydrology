@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Latex,every node/.style={font=\footnotesize},node distance=5mm]
+\node[flow box] (a) {Initial conditions\\Reservoir water surface elevation, $t=0,\,j=1,\,H_j=\ ?$};
+\node[flow box,below=6mm of a] (b) {Vary time $t_{j+1}=t_j+\Delta t$};
+\node[flow box,below=of b] (c) {Determine from inflow hydrograph:\\[2pt]$I(t_j),\;I(t_j+\frac{\Delta t}3),\;I(t_j+\frac23\Delta t)$};
+\node[flow box,below=of c] (d) {Determine $Q(H_j)$ from elevation-discharge relationship\\[3pt]$\Delta H_1=\left[\dfrac{I(t_j)-Q(H_j)}{A(H_j)}\right]\Delta t$};
+\node[flow box,below=of d] (e) {Determine $Q(H_j+\frac{\Delta H_1}3)$\\[3pt]$\Delta H_2=\left[\dfrac{I(t_j+\frac{\Delta t}3)-Q(H_j+\frac{\Delta H_1}3)}{A(H_j+\frac{\Delta H_1}3)}\right]\Delta t$};
+\node[flow box,below=of e] (f) {Determine $Q(H_j+\frac23\Delta H_2)$\\[3pt]$\Delta H_3=\left[\dfrac{I(t_j+\frac23\Delta t)-Q(H_j+\frac23\Delta H_2)}{A(H_j+\frac23\Delta H_2)}\right]\Delta t$};
+\node[flow box,below=of f] (g) {$\Delta H=\dfrac{\Delta H_1}4+\dfrac34\Delta H_3$};
+\node[flow box,below=of g] (h) {$H_{j+1}=H_j+\Delta H$};
+\node[flow box,diamond,aspect=1.5,inner sep=1.5pt,right=1.2cm of h] (i) {End ?}; \node[flow box,right=1.2cm of i] (j) {$j=j+1$}; \node[flow box,below=of i] (k) {Stop};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g,g/h,h/i} \draw[->] (\x)--(\y);
+\draw[->] (i)-- node[above]{No} (j); \draw[->] (i)-- node[right]{Yes} (k); \draw[->] (j.north) |- ($(a.south)!.4!(b.north)$);
+\end{tikzpicture}

@@ -1,0 +1,871 @@
+% Source PDF 322
+\chapter{Dynamic Wave Routing}
+\origpage{310}%
+
+The propagation of flow in space and time through a river or a network of rivers is a complex problem. The desire to build and live along rivers creates the necessity for accurate calculation of water levels and flow rates and provides the impetus to develop complex flow routing models, such as dynamic wave models. Another impetus for developing dynamic wave models is the need for more accurate hydrologic simulation, in particular, simulation of flow in urban watersheds and storm drainage systems. The dynamic wave model can also be used for routing low flows through rivers or irrigation channels to provide better control of water distribution. The propagation of flow along a river channel or an urban drainage system is an unsteady nonuniform flow, unsteady because it varies in time, nonuniform because flow properties such as water surface elevation, velocity, and discharge are not constant along the channel.
+
+One-dimensional distributed routing methods have been classified in Chap.\ 9 as kinematic wave routing, diffusion wave routing, and dynamic wave routing. Kinematic waves govern the flow when the inertial and pressure forces are not important, that is, when the gravitational force of the flow is balanced by the frictional resistance force. Chapter 9 demonstrated that the kinematic wave approximation is useful for applications where the channel slopes are steep and backwater effects are negligible. When pressure forces become important but inertial forces remain unimportant, a diffusion wave model is applicable. Both the kinematic wave model and the diffusion wave model are helpful in describing downstream wave propagation when the channel slope is greater than about 0.5 ft/mi (0.01 percent) and there are no waves propagating upstream due to
+% Source PDF 323
+\origpage{311}%
+disturbances such as tides, tributary inflows, or reservoir operations. When both inertial and pressure forces are important, such as in mild-sloped rivers, and backwater effects from downstream disturbances are not negligible, then both the inertial force and pressure force terms in the momentum equation are needed. Under these circumstances the dynamic wave routing method is required, which involves numerical solution of the full Saint-Venant equations. Dynamic routing was first used by Stoker (1953) and by Isaacson, Stoker, and Troesch (1954, 1956) in their pioneering investigation of flood routing for the Ohio River. This chapter describes the theoretical development of dynamic wave routing models using \emph{implicit finite-difference approximations} to solve the Saint-Venant equations.
+
+\section{Dynamic Stage-Discharge Relationships}
+
+The momentum equation is written in the conservation form [from (9.1.33)] as
+\begin{equation}
+\pd Qt+\pd{(\beta Q^2/A)}{x}+gA\left(\pd yx-S_o+S_f+S_e\right)-\beta qv_x+W_fB=0 \tag{10.1.1}
+\end{equation}
+Uniform flow occurs when the bed slope $S_o$ is equal to the friction slope $S_f$ and all other terms are negligible, so that the relationship between discharge, or flow rate, and stage height, or water surface elevation, is a single-valued function derived from Manning's equation, as shown by the uniform flow rating curve in Fig.~10.1.1. When other terms in the momentum equation are not negligible, the stage-discharge relationship forms a loop as shown by the outer curve in Fig.~10.1.1, because the depth or stage is not just a function of discharge, but also a function of a variable energy slope. For a given stage, the discharge is usually higher on the rising limb of a flood hydrograph than on the recession limb. As the discharge rises and falls, the rating curve may even exhibit multiple loops as shown in Fig.~10.1.2 for the Red River (Fread, 1973c). The rating curve for uniform flow is typical of lumped or hydrologic routing methods in which
+% Source PDF 324
+\origpage{312}%
+$S=f(Q)$, while the loop rating curve is typical of distributed or hydraulic routing methods.
+
+\bookfig{10.1.1}{Loop rating curves. The uniform flow rating curve does not reflect backwater effects, whereas the looped curve does.}
+
+\bookfig{10.1.2}{Looped stage-discharge relation for the Red River, Alexandria, Louisiana (May 5--June 17, 1964. \emph{Source:} Fread, 1973c).}
+
+Flow propagation in natural rivers is complicated by several factors: junctions and tributaries, variations in cross section, variations in resistance as a function both of flow depth and of location along the river, inundated areas, and meandering of the river. The interaction between the main channel and the flood plain or inundated valley is one of the most important factors affecting flood propagation. During the rising part of a flood wave, water flows into the flood plain or valley from the main channel, and during the falling flood, water flows from the inundated valley back into the main channel. The effect of the valley storage is to decrease the discharge during the falling flood. Also, some losses occur in the valley due to infiltration and evaporation.
+
+The flood plain has an effect on the wave celerity because the flood wave progresses more slowly in the inundated valley than in the main channel of a river. This difference in wave celerities disperses the flood wave and causes flow from the main channel to the flood plain during the rising flood by creating a transverse water surface slope away from the channel. During the falling flood, the transverse slope is inward from the inundated valley into the main channel, and water then moves from the flood plain back into the main channel [see Fig.~10.1.3(\emph{a}) and (\emph{b})].
+
+Because the longitudinal axes of the main channel and the flood plain valley are rarely parallel, the situation described above is even more complicated in a
+% Source PDF 325
+\origpage{313}%
+meandering river. For a large flood, the axis of the flow becomes parallel to the valley axis [Fig.~10.1.3(\emph{c}) and (\emph{d})]. The valley water slope and valley water velocity (if depths are sufficient) can be greater than in the main channel, which has a longer flow path than the valley. This situation makes it difficult for flow to go from the main channel to the flood plain valley during the rising flood and vice versa during the falling flood. Flood wave propagation is more complex when the flow is varying rapidly. The description is also more complicated for a branching river system with tributaries and the possibility of flood peaks from different tributaries coinciding. Also, with tributaries, the effects on flood propagation of backwater at the junctions must be considered.
+
+\bookfig{10.1.3}{Aspects of flow in natural rivers.}
+
+When backwater effects exist, the loop rating curve may consist of a series of loops, each corresponding to a different feature controlling water level in the channel (see Fig.~10.1.4). Backwater effects of reservoirs, channel junctions, narrowing of the natural river channel, and bridges can demonstrate this characteristic.
+% Source PDF 326
+\origpage{314}%
+
+\bookfig{10.1.4}{Loop rating curve with significant backwater effects. Backwater effects are due to downstream reservoirs, channel junctions, highway crossings, narrowing of the river section. These produce a series of rating curves with each corresponding to a given backwater level. The backwater effects cause a variable energy slope that can be modeled using the full dynamic wave model.}
+
+\section{Implicit Dynamic Wave Model}
+
+Implicit finite-difference methods advance the solution of the Saint-Venant equation from one time line to the next simultaneously for all points along the time line. A system of algebraic equations is generated by applying the Saint-Venant equations simultaneously to all the unknown values on a time line. Implicit methods were developed because of the limitation on the time-step size required for numerical stability of explicit methods. For example, an explicit method might require a time step of one minute for stability, while an implicit method applied to the same problem could use a time step of one hour or longer.
+
+The implicit finite-difference scheme uses a weighted four-point method between adjacent time lines at a point M, as shown in Fig.~10.2.1. If a given variable describing the flow, such as flow rate or water surface level, is denoted by $u$, the time derivative of $u$ is approximated by the average of the finite difference values at distance points $i$ and $i+1$. The value at the $i$th distance point is $(u_i^{j+1}-u_i^j)/\Delta t$, and that at the $(i+1)$th distance point is $(u_{i+1}^{j+1}-u_{i+1}^j)/\Delta t$, so the approximation is
+\begin{equation}
+\pd ut\approx\frac{u_i^{j+1}+u_{i+1}^{j+1}-u_i^j-u_{i+1}^j}{2\,\Delta t} \tag{10.2.1}
+\end{equation}
+for the point M located midway between the $i$th and $(i+1)$th distance points in Fig.~10.2.1.
+
+A slightly different approach is adopted to estimate the spatial derivative $\partial u/\partial x$ and the variable $u$. For the spatial derivative, the difference terms at the $j$th and $(j+1)$th time lines are calculated: $(u_{i+1}^j-u_i^j)/\Delta x$, and $(u_{i+1}^{j+1}-u_i^{j+1})/\Delta x$, respectively; then a weighting factor $\theta$ is applied to define the spatial derivative as
+\begin{equation}
+\pd ux\approx\theta\frac{u_{i+1}^{j+1}-u_i^{j+1}}{\Delta x}+(1-\theta)\frac{u_{i+1}^j-u_i^j}{\Delta x} \tag{10.2.2}
+\end{equation}
+% Source PDF 327
+\origpage{315}%
+
+\bookfig{10.2.1}{The $x$--$t$ solution plane. The finite-difference forms of the Saint-Venant equations are solved at a discrete number of points (values of the independent variables $x$ and $t$) arranged to form the rectangular grid shown. Lines parallel to the time axis represent locations along the channel, and those parallel to the distance axis represent times. (After Fread, 1974a).}
+
+\noindent and an average value for $u$ is calculated similarly as
+\begin{equation}
+\overline u=\theta\frac{u_i^{j+1}+u_{i+1}^{j+1}}{2}+(1-\theta)\frac{u_i^j+u_{i+1}^j}{2} \tag{10.2.3}
+\end{equation}
+The value of $\theta=\Delta t'/\Delta t$ locates point M vertically in the box in Fig.~10.2.1. A scheme using $\theta=0.5$ is called a \emph{box scheme}. When $\theta=0$, the point M is located on the $j$th time line and the scheme is \emph{fully explicit}, while a value of $\theta=1$ is used in a \emph{fully implicit} scheme with M lying in the $(j+1)$th time line. Implicit schemes are those with $\theta$ in the range 0.5 to 1.0; Fread (1973a, 1974a) recommends a value of 0.55 to 0.6.
+
+A major difference between the explicit and implicit methods is that implicit methods are conditionally stable for all time steps, whereas explicit methods are numerically stable only for time steps less than a critical value determined by the Courant condition. Fread (1973a, 1974a) has shown that the weighted four-point scheme is unconditionally linearly stable for any time step if $0.5\le\theta\le1.0$. This scheme has a second-order accuracy when $\theta=0.5$ and a first-order accuracy when $\theta=1.0$.
+% Source PDF 328
+\origpage{316}%
+
+\bookfig{10.2.2}{Values of the flow rate at four points in the $x$--$t$ plane (Example 10.2.1).}
+
+\begin{example}{10.2.1}
+The values of flow rate $Q$ at four points in the space-time grid are as shown in Fig.~10.2.2. Using $\Delta t=1$ h, $\Delta x=1000$ ft, and $\theta=0.55$, calculate the values of $\partial Q/\partial t$ and $\partial Q/\partial x$ by the four-point implicit method.
+
+\solution As shown in Fig.~10.2.2, the values of flow rate at the four points are $Q_i^j=3500$ cfs, $Q_{i+1}^j=3386$ cfs, $Q_i^{j+1}=3583$ cfs, and $Q_{i+1}^{j+1}=3470$ cfs. The time derivative is calculated using (10.2.1) with $u=Q$ and $\Delta t=1$ h $=3600$ s:
+\begin{align*}
+\pd Qt&=\frac{Q_i^{j+1}+Q_{i+1}^{j+1}-Q_i^j-Q_{i+1}^j}{2\,\Delta t}\\
+&=\frac{3583+3470-3500-3386}{2\times3600}\\
+&=0.023\text{ cfs/s}
+\end{align*}
+The spatial derivative is calculated using (10.2.2):
+\begin{align*}
+\pd Qx&=\theta\frac{Q_{i+1}^{j+1}-Q_i^{j+1}}{\Delta x}+(1-\theta)\frac{Q_{i+1}^j-Q_i^j}{\Delta x}\\
+&=(0.55)\frac{(3470-3583)}{1000}+(1-0.55)\frac{(3386-3500)}{1000}\\
+&=-0.113\text{ cfs/ft}
+\end{align*}
+\end{example}
+
+\section{Finite Difference Equations}
+
+The conservation form of the Saint-Venant equations is used because this form provides the versatility required to simulate a wide range of flows from gradual long-duration flood waves in rivers to abrupt waves similar to those caused by a dam failure. The equations are developed from (9.1.6) and (9.1.37) as follows.
+% Source PDF 329
+\origpage{317}%
+
+Continuity:
+\begin{equation}
+\pd Qx+\pd{(A+A_o)}{t}-q=0 \tag{10.3.1}
+\end{equation}
+
+Momentum:
+\begin{equation}
+\pd Qt+\pd{(\beta Q^2/A)}{x}+gA\left(\pd hx+S_f+S_e\right)-\beta qv_x+W_fB=0 \tag{10.3.2}
+\end{equation}
+where
+\par\smallskip
+{\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{@{\quad}r@{${}={}$}p{.84\textwidth}@{}}
+$x$ & longitudinal distance along the channel or river\\
+$t$ & time\\
+$A$ & cross-sectional area of flow\\
+$A_o$ & cross-sectional area of off-channel dead storage (contributes to continuity, but not momentum)\\
+$q$ & lateral inflow per unit length along the channel\\
+$h$ & water surface elevation\\
+$v_x$ & velocity of lateral flow in the direction of channel flow\\
+$S_f$ & friction slope\\
+$S_e$ & eddy loss slope\\
+$B$ & width of the channel at the water surface\\
+$W_f$ & wind shear force\\
+$\beta$ & momentum correction factor\\
+$g$ & acceleration due to gravity.
+\end{tabular}}\par\smallskip
+
+The weighted four-point finite difference approximations given by Eqs.\ (10.2.1) -- (10.2.3) are used for dynamic routing with the Saint-Venant equations. The spatial derivatives $\partial Q/\partial x$ and $\partial h/\partial x$ are estimated between adjacent time lines according to (10.2.2):
+\begin{align}
+\pd Qx&=\theta\frac{Q_{i+1}^{j+1}-Q_i^{j+1}}{\Delta x_i}+(1-\theta)\frac{Q_{i+1}^j-Q_i^j}{\Delta x_i} \tag{10.3.3}\\
+\pd hx&=\theta\frac{h_{i+1}^{j+1}-h_i^{j+1}}{\Delta x_i}+(1-\theta)\frac{h_{i+1}^j-h_i^j}{\Delta x_i} \tag{10.3.4}
+\end{align}
+and the time derivatives are estimated using (10.2.1):
+\begin{align}
+\pd{(A+A_o)}{t}&=\frac{(A+A_o)_i^{j+1}+(A+A_o)_{i+1}^{j+1}-(A+A_o)_i^j-(A+A_o)_{i+1}^j}{2\,\Delta t_j} \tag{10.3.5}\\
+% Source PDF 330
+\pd Qt&=\frac{Q_i^{j+1}+Q_{i+1}^{j+1}-Q_i^j-Q_{i+1}^j}{2\,\Delta t_j} \tag{10.3.6}
+\end{align}
+\origpage{318}%
+The nonderivative terms, such as $q$ and $A$, are estimated between adjacent time lines using (10.2.3):
+\begin{align}
+\begin{split}
+q&=\theta\frac{q_i^{j+1}+q_{i+1}^{j+1}}{2}+(1-\theta)\frac{q_i^j+q_{i+1}^j}{2}\\
+&=\theta\overline q_i^{\,j+1}+(1-\theta)\overline q_i^{\,j}
+\end{split} \tag{10.3.7}\\
+\begin{split}
+A&=\theta\frac{A_i^{j+1}+A_{i+1}^{j+1}}{2}+(1-\theta)\frac{A_i^j+A_{i+1}^j}{2}\\
+&=\theta\overline A_i^{\,j+1}+(1-\theta)\overline A_i^{\,j}
+\end{split} \tag{10.3.8}
+\end{align}
+where $\overline q_i$ and $\overline A_i$ indicate the lateral flow and cross-sectional area averaged over the reach $\Delta x_i$.
+
+The finite-difference form of the continuity equation is produced by substituting Eqs.\ (10.3.3), (10.3.5), and (10.3.7) into (10.3.1):
+\begin{equation}
+\begin{split}
+&\theta\left(\frac{Q_{i+1}^{j+1}-Q_i^{j+1}}{\Delta x_i}-\overline q_i^{\,j+1}\right)+(1-\theta)\left(\frac{Q_{i+1}^j-Q_i^j}{\Delta x_i}-\overline q_i^{\,j}\right)\\
+&\quad+\frac{(A+A_o)_i^{j+1}+(A+A_o)_{i+1}^{j+1}-(A+A_o)_i^j-(A+A_o)_{i+1}^j}{2\,\Delta t_j}=0
+\end{split} \tag{10.3.9}
+\end{equation}
+
+Similarly, the finite-difference form of the momentum equation is written as:
+\begin{align}
+&\frac{Q_i^{j+1}+Q_{i+1}^{j+1}-Q_i^j-Q_{i+1}^j}{2\,\Delta t_j}+\theta\Bigg[\frac{(\beta Q^2/A)_{i+1}^{j+1}-(\beta Q^2/A)_i^{j+1}}{\Delta x_i} \notag\\
+&\quad+g\overline A_i^{\,j+1}\left(\frac{h_{i+1}^{j+1}-h_i^{j+1}}{\Delta x_i}+\left(\overline S_f\right)_i^{j+1}+\left(\overline S_e\right)_i^{j+1}\right)-\left(\overline{\beta qv_x}\right)_i^{j+1}+\left(\overline W_f\overline B\right)_i^{j+1}\Bigg] \notag\\
+&\quad+(1-\theta)\Bigg[\frac{(\beta Q^2/A)_{i+1}^j-(\beta Q^2/A)_i^j}{\Delta x_i}+g\overline A_i^{\,j}\left(\frac{h_{i+1}^j-h_i^j}{\Delta x_i}+\left(\overline S_f\right)_i^j+\left(\overline S_e\right)_i^j\right) \notag\\
+&\qquad\qquad-\left(\overline{\beta qv_x}\right)_i^j+\left(\overline W_f\overline B\right)_i^j\Bigg]=0 \tag{10.3.10}
+\end{align}
+
+The four-point finite-difference form of the continuity equation can be further modified by multiplying Eq.\ (10.3.9) by $\Delta x_i$ to obtain
+% Source PDF 331
+\origpage{319}%
+\begin{align}
+&\theta(Q_{i+1}^{j+1}-Q_i^{j+1}-\overline q_i^{\,j+1}\Delta x_i)+(1-\theta)(Q_{i+1}^j-Q_i^j-\overline q_i^{\,j}\Delta x_i) \notag\\
+&\quad+\frac{\Delta x_i}{2\,\Delta t_j}\left[(A+A_o)_i^{j+1}+(A+A_o)_{i+1}^{j+1}-(A+A_o)_i^j-(A+A_o)_{i+1}^j\right]=0 \tag{10.3.11}
+\end{align}
+Similarly, the momentum equation can be modified by multiplying by $\Delta x_i$ to obtain
+\begin{align}
+&\frac{\Delta x_i}{2\,\Delta t_j}\left(Q_i^{j+1}+Q_{i+1}^{j+1}-Q_i^j-Q_{i+1}^j\right) \notag\\
+&\ +\theta\Bigg\{\left(\frac{\beta Q^2}{A}\right)_{i+1}^{j+1}-\left(\frac{\beta Q^2}{A}\right)_i^{j+1}+g\overline A_i^{\,j+1}\bigg[h_{i+1}^{j+1}-h_i^{j+1}+\left(\overline S_f\right)_i^{j+1}\Delta x_i+\left(\overline S_e\right)_i^{j+1}\Delta x_i\bigg] \notag\\
+&\qquad\qquad-\left(\overline{\beta qv_x}\right)_i^{j+1}\Delta x_i+\left(\overline W_f\overline B\right)_i^{j+1}\Delta x_i\Bigg\} \notag\\
+&\ +(1-\theta)\Bigg\{\left(\frac{\beta Q^2}{A}\right)_{i+1}^j-\left(\frac{\beta Q^2}{A}\right)_i^j+g\overline A_i^{\,j}\bigg[h_{i+1}^j-h_i^j+\left(\overline S_f\right)_i^j\Delta x_i+\left(\overline S_e\right)_i^j\Delta x_i\bigg] \notag\\
+&\qquad\qquad-\left(\overline{\beta qv_x}\right)_i^j\Delta x_i+\left(\overline W_f\overline B\right)_i^j\Delta x_i\Bigg\}=0 \tag{10.3.12}
+\end{align}
+where the average values (marked with $\overline{\phantom{x}}$) over a reach are defined as
+\begin{align}
+\overline\beta_i&=\frac{\beta_i+\beta_{i+1}}{2} \tag{10.3.13}\\
+\overline A_i&=\frac{A_i+A_{i+1}}{2} \tag{10.3.14}\\
+\overline B_i&=\frac{B_i+B_{i+1}}{2} \tag{10.3.15}\\
+\overline Q_i&=\frac{Q_i+Q_{i+1}}{2} \tag{10.3.16}
+\end{align}
+Also,
+\begin{equation}
+\overline R_i=\frac{\overline A_i}{\overline B_i} \tag{10.3.17}
+\end{equation}
+for use in Manning's equation. Manning's equation may be solved for $S_f$ and written in the form shown below, where the term $|Q|Q$ has magnitude $Q^2$ and sign positive or negative depending on whether the flow is downstream or upstream, respectively:
+% Source PDF 332
+\origpage{320}%
+\begin{equation}
+\left(\overline S_f\right)_i=\frac{\overline n_i^2|\overline Q_i|\overline Q_i}{2.208\overline A_i^{\,2}\,\overline R_i^{\,4/3}} \tag{10.3.18}
+\end{equation}
+
+The minor head losses arising from contraction and expansion of the channel are proportional to the difference between the squares of the downstream and upstream velocities, with a contraction/expansion loss coefficient $K_e$:
+\begin{equation}
+\left(\overline S_e\right)_i=\frac{(K_e)_i}{2g\,\Delta x_i}\left[\left(\frac QA\right)_{i+1}^2-\left(\frac QA\right)_i^2\right] \tag{10.3.19}
+\end{equation}
+The velocity of the wind relative to the water surface, $V_r$, is defined by
+\begin{equation}
+\left(\overline V_r\right)_i=\left(\frac{\overline Q_i}{\overline A_i}\right)-(\overline V_w)_i\cos\omega \tag{10.3.20}
+\end{equation}
+where $\omega$ is the angle between the wind and the water directions. The wind shear factor is then given by
+\begin{equation}
+\left(\overline W_f\right)_i=(C_w)_i\left|\left(\overline V_r\right)_i\right|\left(\overline V_r\right)_i \tag{10.3.21}
+\end{equation}
+where $C_w$ is a friction drag coefficient [$C_w=C_f/2$ given in (9.1.18)].
+
+The terms having superscript $j$ in Eqs.\ (10.3.11) and (10.3.12) are known either from initial conditions, or from a solution of the Saint-Venant equations for a previous time line. The terms $g$, $\Delta x_i$, $\beta_i$, $K_e$, $C_w$, and $V_w$ are known and must be specified independently of the solution. The unknown terms are $Q_i^{j+1}$, $Q_{i+1}^{j+1}$, $h_i^{j+1}$, $h_{i+1}^{j+1}$, $A_i^{j+1}$, $A_{i+1}^{j+1}$, $B_i^{j+1}$, and $B_{i+1}^{j+1}$. However, all the terms can be expressed as functions of the unknowns, $Q_i^{j+1}$, $Q_{i+1}^{j+1}$, $h_i^{j+1}$, and $h_{i+1}^{j+1}$, so there are actually four unknowns. The unknowns are raised to powers other than unity, so (10.3.11) and (10.3.12) are nonlinear equations.
+
+The continuity and momentum equations are considered at each of the $N-1$ rectangular grids shown in Fig.~10.2.1, between the upstream boundary at $i=1$ and the downstream boundary at $i=N$. This yields $2N-2$ equations. There are two unknowns at each of the $N$ grid points ($Q$ and $h$), so there are $2N$ unknowns in all. The two additional equations required to complete the solution are supplied by the upstream and downstream boundary conditions. The upstream boundary condition is usually specified as a known inflow hydrograph, while the downstream boundary condition can be specified as a known stage hydrograph, a known discharge hydrograph, or a known relationship between stage and discharge, such as a rating curve.
+
+\section{Finite Difference Solution}
+
+The following discussion for the solution of a system of finite difference equations follows that of Fread (1976b). The system of nonlinear equations can be expressed
+% Source PDF 333
+\origpage{321}%
+in functional form in terms of the unknowns $h$ and $Q$ at time level $j+1$, as follows:
+\begin{equation}
+\begin{array}{@{}l@{\hspace{2.5em}}l@{}}
+UB(h_1,Q_1)=0 & \text{upstream boundary condition}\\
+C_1(h_1,Q_1,h_2,Q_2)=0 & \text{continuity for grid 1}\\
+M_1(h_1,Q_1,h_2,Q_2)=0 & \text{momentum for grid 1}\\
+\vdots\\
+C_i(h_i,Q_i,h_{i+1},Q_{i+1})=0 & \text{continuity for grid }i\\
+M_i(h_i,Q_i,h_{i+1},Q_{i+1})=0 & \text{momentum for grid }i\\
+\vdots\\
+C_{N-1}(h_{N-1},Q_{N-1},h_N,Q_N)=0 & \text{continuity for grid }N-1\\
+M_{N-1}(h_{N-1},Q_{N-1},h_N,Q_N)=0 & \text{momentum for grid }N-1\\
+DB(h_N,Q_N)=0 & \text{downstream boundary condition}
+\end{array} \tag{10.4.1}
+\end{equation}
+
+This system of $2N$ nonlinear equations in $2N$ unknowns is solved for each time step by the Newton-Raphson method. The computational procedure for each time $j+1$ starts by assigning trial values to the $2N$ unknowns at that time. These trial values of $Q$ and $h$ can be the values known at time $j$ from the initial condition (if $j=1$) or from calculations during the previous time step. Using the trial values in the system (10.4.1) results in $2N$ residuals. For the $k$th iteration these residuals can be expressed as
+\begin{equation}
+\begin{array}{@{}l@{\hspace{2em}}l@{}}
+UB(h_1^k,Q_1^k)=RUB^k & \text{residual for upstream boundary condition}\\
+C_1(h_1^k,Q_1^k,h_2^k,Q_2^k)=RC_1^k & \text{residual for continuity at grid 1}\\
+M_1(h_1^k,Q_1^k,h_2^k,Q_2^k)=RM_1^k & \text{residual for momentum at grid 1}\\
+\vdots\\
+C_i(h_i^k,Q_i^k,h_{i+1}^k,Q_{i+1}^k)=RC_i^k & \text{residual for continuity at grid }i\\
+M_i(h_i^k,Q_i^k,h_{i+1}^k,Q_{i+1}^k)=RM_i^k & \text{residual for momentum at grid }i\\
+\vdots\\
+C_{N-1}(h_{N-1}^k,Q_{N-1}^k,h_N^k,Q_N^k)=RC_{N-1}^k & \text{residual for continuity at grid }N-1\\
+M_{N-1}(h_{N-1}^k,Q_{N-1}^k,h_N^k,Q_N^k)=RM_{N-1}^k & \text{residual for momentum at grid }N-1\\
+DB(h_N^k,Q_N^k)=RDB^k & \text{residual for downstream boundary condition}
+\end{array} \tag{10.4.2}
+\end{equation}
+% Source PDF 334
+\origpage{322}%
+The solution is approached by finding values of the unknowns $Q$ and $h$ so that the residuals are forced to zero or very close to zero.
+
+The Newton-Raphson method is an iterative technique for solving a system of nonlinear algebraic equations. It uses the same idea as was presented in Chap.\ 5 for the determination of flow depth in Manning's equation, except that here the solution is for a vector of variables rather than for a single variable. Consider the system of equations (10.4.2) denoted in vector form as
+\begin{equation}
+f(\bm x)=0 \tag{10.4.3}
+\end{equation}
+where $\bm x=(Q_1,h_1,Q_2,h_2,\ldots,Q_N,h_N)$ is the vector of unknown quantities and for iteration $k$, $\bm x^k=(Q_1^k,h_1^k,Q_2^k,h_1^k,\ldots,Q_N^k,h_N^k)$. The nonlinear system can be linearized to
+\begin{equation}
+f(\bm x^{k+1})\approx f(\bm x^k)+J(\bm x^k)(\bm x^{k+1}-\bm x^k) \tag{10.4.4}
+\end{equation}
+where $J(\bm x^k)$ is the \emph{Jacobian}, which is a coefficient matrix made up of the first partial derivatives of $f(\bm x)$ evaluated at $\bm x^k$. The right-hand side of Eq.\ (10.4.4) is the linear vector function of $\overline{\bm x}^k$. Basically, an iterative procedure is used to determine $\bm x^{k+1}$ that forces the residual error $f(\overline{\bm x}^{k+1})$ in Eq.\ (10.4.4) to zero. This can be accomplished by setting $f(\overline{\bm x}^{k+1})=0$ rearranging (10.4.4) to read
+\begin{equation}
+J(\bm x^k)(\bm x^{k+1}-\bm x^k)=-f(\bm x^k) \tag{10.4.5}
+\end{equation}
+This system is solved for $(\bm x^{k+1}-\bm x^k)=\Delta\bm x^k$, and the improved estimate of the solution, $\bm x^{k+1}$, is determined knowing $\Delta\bm x^k$. The process is repeated until $(\bm x^{k+1}-\bm x^k)$ is smaller than some specified tolerance.
+
+The system of linear equations represented by (10.4.5) involves $J(\bm x^k)$, the Jacobian of the set of equations (10.4.1) with respect to $h$ and $Q$, and $-f(\bm x^k)$, the vector of the negatives of the residuals in (10.4.2). The resulting system of equations is
+\begin{equation}
+\begin{aligned}
+&\pd{UB}{h_1}dh_1+\pd{UB}{Q_1}dQ_1=-RUB^k\\
+&\pd{C_1}{h_1}dh_1+\pd{C_1}{Q_1}dQ_1+\pd{C_1}{h_2}dh_2+\pd{C_1}{Q_2}dQ_2=-RC_1^k\\
+&\pd{M_1}{h_1}dh_1+\pd{M_1}{Q_1}dQ_1+\pd{M_1}{h_2}dh_2+\pd{M_1}{Q_2}dQ_2=-RM_1^k\\
+&\hspace{8em}\vdots\\
+&\pd{C_i}{h_i}dh_i+\pd{C_i}{Q_i}dQ_i+\pd{C_i}{h_{i+1}}dh_{i+1}+\pd{C_i}{Q_{i+1}}dQ_{i+1}=-RC_i^k\\
+&\pd{M_i}{h_i}dh_i+\pd{M_i}{Q_i}dQ_i+\pd{M_i}{h_{i+1}}dh_{i+1}+\pd{M_i}{Q_{i+1}}dQ_{i+1}=-RM_i^k\\
+&\hspace{8em}\vdots\\
+% Source PDF 335
+&\pd{C_{N-1}}{h_{N-1}}dh_{N-1}+\pd{C_{N-1}}{Q_{N-1}}dQ_{N-1}+\pd{C_{N-1}}{h_N}dh_N+\pd{C_{N-1}}{Q_N}dQ_N=-RC_{N-1}^k\\
+&\pd{M_{N-1}}{h_{N-1}}dh_{N-1}+\pd{M_{N-1}}{Q_{N-1}}dQ_{N-1}+\pd{M_{N-1}}{h_N}dh_N+\pd{M_{N-1}}{Q_N}dQ_N=-RM_{N-1}^k\\
+&\pd{DB}{h_N}dh_N+\pd{DB}{Q_N}dQ_N=-RDB^k
+\end{aligned} \tag{10.4.6}
+\end{equation}
+\origpage{323}%
+In Fig.~10.4.1 these equations are presented in matrix form for a river divided into four reaches (five cross sections). The partial derivative terms are described in detail in App.\ 10.A.
+
+\bookfig{10.4.1}{System of linear equations for an iteration of the Newton-Raphson method for a river with four reaches (five cross sections).}
+
+Gaussian elimination or matrix inversion can be used to solve this set of equations (Conte, 1965). The Jacobian coefficient matrix is a sparse matrix with a band width of at most four elements along the main diagonal. Fread (1971) developed a very efficient solution technique to solve such a system of equations taking advantage of this banded (quad-diagonal) structure. Solving (10.4.6) provides values of $dh_i$ and $dQ_i$. The values for the unknowns at the
+% Source PDF 336, 337
+\origpage{324}\origpage{325}%
+$(k+1)$th iteration are then given by
+\begin{align}
+h_i^{k+1}&=h_i^k+dh_i \tag{10.4.7}\\
+Q_i^{k+1}&=Q_i^k+dQ_i \tag{10.4.8}
+\end{align}
+
+The flow chart in Fig.~10.4.2 outlines the procedure for solving the system of difference equations for one time step using the Newton-Raphson method.
+
+\bookfig{10.4.2}{Procedure for solving a system of difference equations at one time step using the Newton-Raphson method.}
+
+\section{DWOPER Model}
+
+In the early 1970s, the U.S. National Weather Service (NWS) Hydrologic Research Laboratory began to develop a dynamic wave routing model based upon the implicit finite-difference solution of the Saint-Venant equations described in the previous section. This model, known as DWOPER (Dynamic Wave Operational Model) has been implemented on various rivers with backwater effects and mild bottom slopes.{\renewcommand{\thefootnote}{*}\footnotetext{A computer program for DWOPER can be obtained from the Hydrologic Research Laboratory, Office of Hydrology, NOAA, National Weather Service, Silver Spring, Maryland, 20910.}} It has been applied to the Mississippi, Ohio, Columbia, Missouri, Arkansas, Red, Atchafalaya, Cumberland, Tennessee, Willamette, Platte, Kamar, Verdigris, Ouachita, and Yazoo rivers in the United States (Fread, 1978), and has also been used in many other countries.
+
+One of the DWOPER applications described by Fread (1978) deals with the Mississippi-Ohio-Cumberland-Tennessee system, a branching river system consisting of 393 miles of the Mississippi, Ohio, Cumberland, and Tennessee rivers as shown in Fig.~10.5.1. Eleven gaging stations located at Fords Ferry, Golconda, Paducah, Metropolis, Grand Chain, Cairo, New Madrid, Red Rock, Grand Tower, Cape Girardeau, and Price Landing were used to evaluate the simulation by comparing the observed and calculated water levels and flow rates at those locations. Figure 10.5.2 shows the observed vs.\ simulated stages at Cape Girardeau, Missouri, and at Cairo, Illinois, for a flood in 1970.
+
+In applying DWOPER to this system, the main stem river is considered to be the Ohio--Lower Mississippi segment, with the Cumberland, Tennessee, and upper Mississippi rivers considered first-order tributaries (Fread, 1973b). The channel bottom slope is mild, varying from about 0.25 to about 0.50 ft/mi (0.005-0.01 percent). Each branch of the river system is influenced by backwater from downstream branches. Total discharge through the system varies from low flows of approximately 120,000 cfs to flood flows of 1,700,000 cfs. A total of 45 cross sections located at unequal intervals ranging from 0.5 to 21 miles were used to describe the system. Three months of simulation time, comparing 20 observed and computed hydrographs using 24-hour time steps, required 15 seconds of CPU time on an IBM 360/195 computer.
+
+Another application by Fread (1974b) on the lower Mississippi illustrates the utility of DWOPER simulating floods resulting from hurricanes. Figure 10.5.3
+% Source PDF 338
+\origpage{326}%
+shows the stage and discharge hydrographs on the lower Mississippi River at Carrollton, Louisiana, during hurricane Camille in 1969. The figure shows a brief period of negative discharge resulting from the hurricane-generated flood wave forcing water to flow up the Mississippi River.
+
+\bookfig{10.5.1}{Schematic of the Mississippi-Ohio-Cumberland-Tennessee river system. The numbers shown are river miles from the mouth. (\emph{Source}: Fread, 1978. Used with permission.)}
+
+\bookfig{10.5.2}{Observed vs.\ simulated stages at Cape Girardeau, Missouri, and at Cairo, Illinois, for 1970 flood. See Fig.~10.5.1 for location of these stations. Cairo is on the Ohio River and Cape Girardeau on the Mississippi River. (\emph{Source}: Fread, 1978. Used with permission.)}
+
+\bookfig{10.5.3}{Stage and discharge hydrographs for the 1969 hurricane Camille at Carrollton on the lower Mississippi River. Carrollton is at mile 102.4 from the mouth of the Mississippi. The root-mean-square error for the simulation using DWOPER was 0.34 ft. (Fread, 1978. Used with permission.)}
+
+\section{Flood Routing in Meandering Rivers}
+
+The dynamic wave model developed in the previous section can be expanded to consider flood routing through meandering rivers in wide flood plains (Fig.~10.6.1). The unsteady flow in a river which meanders through a flood plain is complicated by five effects: (1) differences in hydraulic resistances of the main river channel and the flood plain; (2) variation in the cross-sectional geometries of the channel and the plain; (3) short-circuiting effects, in which the flow leaves the meandering main channel and takes a more direct route on the flood plain; (4)
+% Source PDF 339
+\origpage{327}%
+portions of flood plain acting as dead storage areas in which the flow velocity is negligible; and (5) the effect on energy losses of the interaction of flows between the main channel and the flood plain, depending upon the direction of the lateral exchange of flow. Because of these differences, the attenuation and travel time of flow in the channel can differ significantly from that in the flood plain.
+
+\bookfig{10.6.1}{Meandering river in a flood plain. Unsteady flow in natural meandering rivers in wide flood plains is complicated by large differences in resistance and cross-sectional geometries of the river and the flood plain. As shown, further complications are due to the short circuiting of flow along the more direct route of the flood plain. As a result, the wave attenuation and travel time differ between the flood plain and the channel.}
+
+Fread (1976a, 1980) developed a model for meandering rivers, distinguishing the left flood plain, the right flood plain, and the channel, denoted by the subscripts $l$, $r$, and $c$ respectively. The continuity and momentum equations, neglecting wind shear and lateral flow momentum, are expressed as
+% Source PDF 340
+\origpage{328}%
+\begin{equation}
+\pd{(K_cQ)}{x_c}+\pd{(K_lQ)}{x_l}+\pd{(K_rQ)}{x_r}+\pd{(A_c+A_l+A_r+A_o)}{t}-q=0 \tag{10.6.1}
+\end{equation}
+and
+\begin{align}
+&\pd Qt+\pd{(K_c^2Q^2/A_c)}{x_c}+\pd{(K_l^2Q^2/A_l)}{x_l}+\pd{(K_r^2Q^2/A_r)}{x_r}+{} \notag\\
+&\quad+gA_c\left(\pd h{x_c}+S_{fc}+S_e\right)+gA_l\left(\pd h{x_l}+S_{fl}\right)+gA_r\left(\pd h{x_r}+S_{fr}\right)=0 \tag{10.6.2}
+\end{align}
+% Source PDF 341
+\origpage{329}%
+The total cross-sectional area of flow is the sum of $A_c$, $A_l$, $A_r$, and $A_o$. The constants $K_c$, $K_l$, and $K_r$ divide the total flow $Q$ into channel flow, left flood plain flow, and right flood plain flow, respectively, and are defined as $K_c=Q_c/Q$, $K_l=Q_l/Q$, and $K_r=Q_r/Q$.
+
+The flow is assumed one-dimensional, so the water surface is horizontal across the three sections and the head loss $h_f$ incurred in traveling between two river cross sections is the same no matter which flow path is adopted. Hence, $h_f=S_f\,\Delta x$ in each section of the flow (left, channel, and right), and $S_f=h_f/\Delta x$. By taking the ratio of the flows computed by Manning's equation in this manner, $h_f$ is canceled out; the ratios of the flows in the left and right overbank areas to that in the channel are
+\begin{equation}
+\frac{Q_l}{Q_c}=\frac{n_c}{n_l}\frac{A_l}{A_c}\left(\frac{R_l}{R_c}\right)^{2/3}\left(\frac{\Delta x_c}{\Delta x_l}\right)^{1/2} \tag{10.6.3}
+\end{equation}
+and
+\begin{equation}
+\frac{Q_r}{Q_c}=\frac{n_c}{n_r}\frac{A_r}{A_c}\left(\frac{R_r}{R_c}\right)^{2/3}\left(\frac{\Delta x_c}{\Delta x_r}\right)^{1/2} \tag{10.6.4}
+\end{equation}
+The friction slope is also defined for the left flood plain, ($S_{fl}$), right flood plain, ($S_{fr}$), and channel ($S_{fc}$) using Manning's equation; for example,
+% Source PDF 342
+\origpage{330}%
+\begin{equation}
+S_{fl}=\frac{n_l|K_lQ|K_lQ}{2.21A_l^2R_l^{4/3}} \tag{10.6.5}
+\end{equation}
+
+The weighted four-point implicit scheme can be used to solve this model for the unknowns $h$ and $Q$. The dynamic wave model described above by Eqs.\ (10.6.1) and (10.6.2) is incorporated into the National Weather Service computer program DAMBRK; DAMBRK is a program for analyzing the floods that could result from dam breaks.
+
+\section{Dam-Break Flood Routing}
+
+Forecasting downstream flash floods due to dam failures is an application of flood routing that has received considerable attention. The most widely used dam-breach model is the National Weather Service DAMBRK{\renewcommand{\thefootnote}{*}\footnote[1]{A computer program for DAMBRK can be obtained from the Hydrologic Research Laboratory, Office of Hydrology, NOAA, National Weather Service, Silver Spring, Maryland, 20910.}} model by Fread (1977, 1980, 1981). This model consists of three functional parts: (1) temporal and geometric description of the dam breach; (2) computation of the breach outflow hydrograph; and (3) routing the breach outflow hydrograph downstream.
+
+\emph{Breach formation}, or the growth of the opening in the dam as it fails, is shown in Fig.~10.7.1. The shape of a breach (triangular, rectangular, or trapezoidal) is specified by the slope $z$ and the terminal width $B_w$ of the bottom of the breach. The DAMBRK model assumes the breach bottom width starts at a point and enlarges at a linear rate until the terminal width is attained at the end of the failure time interval $T$. The breach begins when the reservoir water surface elevation $h$ exceeds a specified value $h_{cr}$ allowing for overtopping failure or piping failure.
+
+\bookfig{10.7.1}{Breach formation. Breach formation in a dam failure is described by the failure time $T$, the size, and the shape. The shape is specified by $z$, which defines the side slope of the breach. Typically, $0\le z\le2$. The bottom width $b$ of the breach is a function of time, with the terminal width being $B_w$. A triangular breach has $B=0$ and $z>0$. A rectangular breach has $B_w>0$ and $z=0$. For a trapezoidal breach, $B_w>0$ and $z>0$.}
+% Source PDF 343
+\origpage{331}%
+
+Reservoir outflow consists of both the breach outflow $Q_b$ (broad-crested weir flow) and spillway outflow $Q_s$:
+\begin{equation}
+Q=Q_b+Q_s \tag{10.7.1}
+\end{equation}
+The breach outflow can be computed using a combination of the formulas for a broad-crested rectangular weir, gradually enlarging as the breach widens, and a trapezoidal weir for the breach end slopes (Fread, 1980):
+\begin{equation}
+Q_b=3.1B_wt_bC_vK_s\frac{(h-h_b)^{1.5}}{T}+2.45zC_vK_s(h-h_b)^{2.5} \tag{10.7.2}
+\end{equation}
+where $t_b$ is the time after the breach starts forming, $C_v$ is the correction factor for velocity of approach, $K_s$ is the submergence correction for tail water effects on weir outflow, and $h_b$ is the elevation of the breach bottom. The spillway outflow can be computed using (Fread, 1980):
+\begin{equation}
+Q_s=C_sL_s(h-h_s)^{1.5}+\sqrt{2g}C_gA_g(h-h_g)^{0.5}+C_dL_d(h-h_d)^{0.5}+Q_t \tag{10.7.3}
+\end{equation}
+where $C_s$ is the uncontrolled spillway discharge coefficient, $L_s$ is the uncontrolled spillway length, $h_s$ is the uncontrolled spillway crest elevation, $C_g$ is the gated spillway discharge coefficient, $A_g$ is the area of gate opening, $h_g$ is the center-line elevation of the gated spillway, $C_d$ is the discharge coefficient for flow over the dam crest, $L_d$ is the length of the crest, $h_d$ is the dam crest elevation, and $Q_t$ is a constant outflow or leakage.
+
+The DAMBRK model uses hydrologic storage routing or the dynamic wave model to compute the reservoir outflow. The reservoir outflow hydrograph is then routed downstream using the full dynamic wave model described in Sec.~10.3; alternatively the dynamic wave model described in Sec.~10.6 for flood routing in meandering rivers with flood plains can be used. The DAMBRK model can simulate several reservoirs located sequentially along a valley with a combination of reservoirs breaching. Highway and railroad bridges with embankments can be treated as \emph{internal boundary conditions}.
+
+Internal boundary conditions are used to describe the flow at locations along a waterway where the Saint-Venant equations are not applicable. In other words, there are locations such as spillways, breaches, waterfalls, bridge openings, highway embankments, and so on, where the flow is rapidly rather than gradually varied. Two equations are required to define an internal boundary condition, because two unknowns ($Q$ and $h$) are added at the internal boundary. For example, to model a highway stream crossing (Fig.~10.7.2) with flow through a bridge opening $Q_{\rm br}$, flow over the embankment $Q_{\rm em}$, and flow through a breach, $Q_b$, the two internal boundary conditions are:
+\begin{equation}
+Q_i^{j+1}=Q_{\rm br}+Q_{\rm em}+Q_b \tag{10.7.4}
+\end{equation}
+and
+\begin{equation}
+Q_{i+1}^{j+1}=Q_i^{j+1} \tag{10.7.5}
+\end{equation}
+% Source PDF 344
+\origpage{332}%
+
+\bookfig{10.7.2}{Internal boundary condition for highway embankments. C refers to the continuity equation and M to the momentum equation.}
+
+\noindent The breach flow $Q_b$ is defined by Eq.\ (10.7.2); $Q_{\rm br}$ is defined by a rating curve or by an orifice equation, such as
+\begin{equation}
+Q_{\rm br}=C_b\sqrt{2g}\,A_{i+1}^{j+1}\left(h_i^{j+1}-h_{i+1}^{j+1}\right)^{1/2} \tag{10.7.6}
+\end{equation}
+where $C_b$ is a bridge coefficient; the embankment overflow $Q_{\rm em}$ is defined by a broad-crested weir formula
+\begin{equation}
+Q_{\rm em}=K_{\rm em}L_{\rm em}C_{\rm em}\left(h_i^{j+1}-h_{\rm em}\right)^{3/2} \tag{10.7.7}
+\end{equation}
+where $C_{\rm em}$, $L_{\rm em}$, and $K_{\rm em}$ are the discharge coefficient, length of embankment,
+% Source PDF 345
+\origpage{333}%
+and submergence correction factor, and $h_{\rm em}$ is the elevation of the top of the embankment.
+
+Referring to Fig.~10.7.2, the finite-difference grid illustrates that for a given time line, the continuity and momentum equations are written for each grid where the Saint-Venant equations apply, and the internal boundary conditions are written for the grid from $i$ to $i+1$, where the highway crossing is located.
+
+\subsection{Teton Dam Failure}
+
+The DAMBRK model has been applied (Fread, 1980) to reconstruct the downstream flood wave caused by the 1976 failure of the Teton Dam in Idaho. The Teton Dam was a 300-foot high earthen dam with a 3000-foot long crest. As a result of the breach of this dam, 11 people were killed, 25,000 people were made homeless, and \$400 million in damage occurred in the downstream Teton--Snake River valley. The inundated area in the 60-mile reach downstream of the dam is shown with 12 cross sections marked in Fig.~10.7.3. The downstream valley consisted of a narrow canyon approximately 1000 ft wide for the first 5 miles, and thereafter a wide valley that was inundated to a width of about 9 mi. Manning's $n$ values ranged from 0.028 to 0.047 as obtained from field estimates. Interpolated cross sections developed by DAMBRK were used so that cross sections were spaced 0.5 miles apart near the dam and 1.5 miles apart at the downstream end of the reach. A total of 77 cross sections were used.
+
+The computed reservoir outflow hydrograph is shown in Fig.~10.7.3 with a peak value of 1,652,300 cfs. The peak occurred approximately 1.25 hours after the breach opening formed. It is interesting to note that the peak reservoir outflow was about 20 times greater than the largest recorded flood at the site. The computed peak discharges along the downstream valley are shown in Fig.~10.7.4, which illustrates the rapid attenuation of the peak discharge by storage of water in the flood plain as the flood wave progressed downstream through the valley. The computed flood peak travel times are shown in Fig.~10.7.5, and the computed peak elevations are shown in Fig.~10.7.6. The maximum depth of flooding was approximately 60 ft at the dam. The 55-hour simulation of the Teton flood used an initial time step of 0.06 h. Execution time would be less than 10 seconds on most mainframe computers.
+
+\subsection{FLDWAV Model}
+
+The FLDWAV model{\renewcommand{\thefootnote}{*}\footnote[1]{The computer program FLDWAV can be obtained from the Hydrologic Research Laboratory, Office of Hydrology, National Weather Service, NOAA, Silver Spring, MD, 20910.}} (Fread, 1985) is a synthesis of DWOPER and DAMBRK, and adds significant modeling capabilities not available in either of the other models. FLDWAV is a generalized dynamic wave model for one-dimensional
+% Source PDF 346, 347
+\origpage{334}\origpage{335}%
+unsteady flows in a single or branched waterway. It is based on an implicit (four-point, nonlinear) finite-difference solution of the Saint-Venant equations. The following special features and capacities are included in FLDWAV: variable $\Delta t$ and $\Delta x$ computational intervals; irregular cross-sectional geometry; off-channel storage; roughness coefficients that vary with discharge or water surface elevation, and with distance along the waterway; capability to generate linearly interpolated
+% Source PDF 348
+\origpage{336}%
+cross sections and roughness coefficients between input cross sections; automatic computation of initial steady flow and water elevations at all cross sections along the waterway; external boundaries of discharge or water surface elevation time series (hydrographs), a single-valued or looped depth-discharge relation (tabular or computed); time-dependent lateral inflows (or outflows); internal boundaries enable the treatment of time-dependent dam failures, spillway flows, gate controls, or bridge flows, or bridge-embankment overtopping flow; short-circuiting of flood-plain flow in a valley with a meandering river; levee failure and/or overtopping; a special computational technique to provide numerical stability when treating flows that change from supercritical to subcritical, or conversely, with time and distance along the waterway; and an automatic calibration technique for determining the variable roughness coefficient by using observed hydrographs along the waterway.
+
+\bookfig{10.7.3}{Flooded area downstream of Teton Dam and computed outflow hydrograph at the dam (\emph{Source}: Fread, 1977).}
+
+\bookfig{10.7.4}{Profile of peak discharge from Teton Dam failure (\emph{Source}: Fread, 1977).}
+
+\bookfig{10.7.5}{Travel time of flood peak from Teton Dam failure (\emph{Source}: Fread, 1977).}
+
+\bookfig{10.7.6}{Profile of peak flood elevation from Teton Dam failure (\emph{Source}: Fread, 1977).}
+
+FLDWAV is coded in FORTRAN IV, and the computer program is of modular design, with each subroutine requiring less than 64 kilobytes of storage. The overall program storage requirement is approximately 256 kilobytes. Program array sizes are variable, with the size of each array set internally via the input parameters used to describe each particular unsteady flow application. Input data to the program is free- or fixed-format. Program output consists of tabular and/or graphical displays, according to the user's choice.
+
+\backsection{Appendix 10.A}
+
+The following equations describe the partial derivative terms in the system of equations (10.4.6) (Fread, 1985). For the continuity equation ($C$), the terms dependent on $h^{j+1}$ and $Q^{j+1}$ in Eq.\ (10.3.11) contribute to the derivatives. For $\partial C/\partial h$, the product rule $\partial C/\partial h=\partial C/\partial A\times\partial A/\partial h=B\,\partial C/\partial A$ is used. The derivatives are:
+\begin{align}
+\pd C{h_i}&=\frac{\Delta x_i}{2\,\Delta t_j}(B+B_o)_i^{j+1} \tag{10.A.1}\\
+\pd C{Q_i}&=-\theta \tag{10.A.2}\\
+\pd C{h_{i+1}}&=\frac{\Delta x_i}{2\,\Delta t_j}(B+B_o)_{i+1}^{j+1} \tag{10.A.3}\\
+\pd C{Q_{i+1}}&=\theta \tag{10.A.4}
+\end{align}
+where $B_o$ is the top width of the off-channel dead storage cross-sectional area.
+
+For the momentum equation ($M$), the terms dependent on $h^{j+1}$ and $Q^{j+1}$ in Eq.\ (10.3.12) contribute to the derivatives, which are
+\begin{align}
+\pd M{h_i}={}&\theta\Bigg\{\left(\frac{\beta Q^2B}{A^2}\right)_i^{j+1}+g\overline A_i^{\,j+1}\Bigg[-1+\left(\pd{S_f}h\right)_i^{j+1}\Delta x_i+\left(\pd{S_e}h\right)_i^{j+1}\Delta x_i\Bigg] \notag\\
+% Source PDF 349
+&+\frac{gB_i^{j+1}}{2}\left[h_{i+1}^{j+1}-h_i^{j+1}+(\overline S_f)_i^{j+1}\Delta x_i+(\overline S_e)_i^{j+1}\Delta x_i\right]+\frac12\left(\overline W_f\od Bh\right)_i^{j+1}\Bigg\} \tag{10.A.5}\\
+\pd M{Q_i}={}&\frac{\Delta x_i}{2\,\Delta t_j}+\theta\Bigg\{-2\left(\frac{\beta Q}{A}\right)_i^{j+1}+g\overline A_i^{\,j+1}\Bigg[\left(\pd{S_f}Q\right)_i^{j+1}\Delta x_i+\left(\pd{S_e}Q\right)_i^{j+1}\Delta x_i\Bigg]\Bigg\} \tag{10.A.6}\\
+\pd M{h_{i+1}}={}&\theta\Bigg\{-\left(\frac{\beta Q^2B}{A^2}\right)_{i+1}^{j+1}+g\overline A_i^{\,j+1}\Bigg[1+\left(\pd{S_f}h\right)_{i+1}^{j+1}\Delta x_i+\left(\pd{S_e}h\right)_{i+1}^{j+1}\Delta x_i\Bigg] \notag\\
+&+\frac{gB_{i+1}^{j+1}}{2}\left[h_{i+1}^{j+1}-h_i^{j+1}+(\overline S_f)_i^{j+1}\Delta x_i+(\overline S_e)_i^{j+1}\Delta x_i\right] \notag\\
+&+\frac12\left(\overline W_f\od Bh\right)_{i+1}^{j+1}\Delta x_i\Bigg\} \tag{10.A.7}\\
+\pd M{Q_{i+1}}={}&\frac{\Delta x_i}{2\,\Delta t_j}+\theta\Bigg\{2\left(\frac{\beta Q}{A}\right)_{i+1}^{j+1}+g\overline A_i^{\,j+1}\Bigg[\left(\pd{S_f}Q\right)_{i+1}^{j+1}\Delta x_i+\left(\pd{S_e}Q\right)_{i+1}^{j+1}\Delta x_i\Bigg]\Bigg\} \tag{10.A.8}
+\end{align}
+\origpage{337}%
+The derivatives of $S_f$ are found by differentiating Eq.\ (10.3.18), and are
+\begin{align}
+\pd{(\overline S_f)_i}{h_i}&=2(\overline S_f)_i\left(\frac{1}{\overline n_i}\od{\overline n_i}{h_i}-\frac{5B_i}{6\overline A_i}+\frac{1}{3\overline B_i}\od{B_i}{h_i}\right) \tag{10.A.9}\\
+\pd{(\overline S_f)_i}{h_{i+1}}&=2(\overline S_f)_i\left(\frac{1}{\overline n_i}\od{\overline n_i}{h_{i+1}}-\frac{5B_{i+1}}{6\overline A_i}+\frac{1}{3\overline B_{i+1}}\od{B_{i+1}}{h_{i+1}}\right) \tag{10.A.10}\\
+\pd{(\overline S_f)_i}{Q_i}&=(\overline S_f)_i\left(\frac{1}{\overline n_i}\od{\overline n_i}{Q_i}+\frac{1}{\overline Q_i}\right) \tag{10.A.11}\\
+\pd{(\overline S_f)_i}{Q_{i+1}}&=(\overline S_f)_i\left(\frac{1}{\overline n_i}\od{\overline n_i}{Q_{i+1}}+\frac{1}{\overline Q_{i+1}}\right) \tag{10.A.12}
+\end{align}
+
+The derivatives of $S_e$, found by differentiating (10.3.19), are
+\begin{align}
+\left(\pd{\overline S_e}h\right)_i&=\left(\frac{K_eQ^2B}{g\,\Delta xA^3}\right)_i \tag{10.A.13}\\
+% Source PDF 350
+\left(\pd{\overline S_e}h\right)_{i+1}&=\left(\frac{-K_eQ^2B}{g\,\Delta xA^3}\right)_{i+1} \tag{10.A.14}\\
+\left(\pd{\overline S_e}Q\right)_i&=\left(\frac{-K_eQ}{g\,\Delta xA^2}\right)_i \tag{10.A.15}\\
+\left(\pd{\overline S_e}Q\right)_{i+1}&=\left(\frac{K_eQ}{g\,\Delta xA^2}\right)_{i+1} \tag{10.A.16}
+\end{align}
+\origpage{338}%
+The partial derivatives for the $UB$ and $DB$ functions are evaluated as follows:
+\begin{align}
+\pd{UB}{h_1}&=0 \tag{10.A.17}\\
+\pd{UB}{Q_1}&=1 \tag{10.A.18}
+\end{align}
+if the upstream boundary condition is a discharge hydrograph.
+\begin{align}
+\pd{DB}{h_N}&=1 \tag{10.A.19}\\
+\pd{DB}{Q_N}&=0 \tag{10.A.20}
+\end{align}
+if the downstream boundary condition is a stage hydrograph, but
+\begin{align}
+\pd{DB}{h_N}&=0 \tag{10.A.21}\\
+\pd{DB}{Q_N}&=1 \tag{10.A.22}
+\end{align}
+if the downstream boundary condition is a discharge hydrograph, and
+\begin{align}
+\pd{DB}{h_N}&=-\frac{Q_{k+1}-Q_k}{h_{k+1}-h_k} \tag{10.A.23}\\
+\pd{DB}{Q_N}&=1 \tag{10.A.24}
+\end{align}
+where $k$ is the iteration number, if the downstream boundary condition is a stage-discharge rating curve.
+
+\backsection{References}
+\begin{references}
+\item Conte, S. D., \emph{Elementary Numerical Analysis}, McGraw-Hill, New York, 1965.
+\item Fread, D. L., Discussion of ``Implicit flood routing in natural channels,'' by M. Amein and C. S. Fang, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 97, no.\ HY7, pp.\ 1156--1159, 1971.
+\item Fread, D. L., Effect of time step size in implicit dynamic routing, \emph{Water Resour.\ Bull.}, vol.\ 9, no.\ 2, pp.\ 338--351, 1973a.
+% Source PDF 351
+\origpage{339}%
+\item Fread, D. L., Technique for implicit dynamic routing in rivers with major tributaries, \emph{Water Resour.\ Res.}, vol.\ 9, no.\ 4, pp.\ 918--926, 1973b.
+\item Fread, D. L., A dynamic model of stage-discharge relations affected by changing discharge, Fig.\ 11, p.\ 24, \emph{NOAA Technical Memorandum NWS HYDRO-16}, Office of Hydrology, National Weather Service, Washington, D.C., 1973c.
+\item Fread, D. L., Numerical properties of implicit four-point finite difference equations of unsteady flow, \emph{NOAA technical memorandum NWS HYDRO-18}, National Weather Service, NOAA, U. S. Department of Commerce, Silver Spring, Md., 1974a.
+\item Fread, D. L., Implicit dynamic routing of floods and surges in the lower Mississippi, presented at Am.\ Geophys.\ Union national meeting, April 1974, Washington, D. C., 1974b.
+\item Fread, D. L., Discussion of ``Comparison of four numerical methods for flood routing,'' by R. K. Price, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 101, no.\ HY3, pp.\ 565--567, 1975.
+\item Fread, D. L., Flood routing in meandering rivers with flood plains, \emph{Rivers '76}, Symposium on Inland Waterways for Navigation, Flood Control, and Water Diversions, August 10--12, 1976, Colorado State University, Fort Collins, Colo., vol.\ I, pp.\ 16--35, 1976a.
+\item Fread, D. L., Theoretical development of implicit dynamic routing model, Dynamic Routing Seminar at Lower Mississippi River Forecast Center, Slidell, Louisiana, National Weather Service, NOAA, Silver Spring, Md., December 1976b.
+\item Fread, D. L., The development and testing of a dam-break flood forecasting model, \emph{Proceedings}, Dam-break Flood Modeling Workshop, U. S. Water Resources Council, Washington, D.C., pp.\ 164--197, 1977.
+\item Fread, D. L., NWS operational dynamic wave model, \emph{Proceedings}, 25th Annual Hydraulics Division Specialty Conference, Am.\ Soc.\ Civ.\ Eng., pp.\ 455--464, August 1978.
+\item Fread, D. L., Capabilities of NWS model to forecast flash floods caused by dam failures, \emph{Preprint Volume, Second Conference on Flash Floods}, March 18--20, Am.\ Meteorol.\ Soc., Boston, pp.\ 171--178, 1980.
+\item Fread, D. L., Some limitations of dam-breach flood routing models, Preprint, Am.\ Soc.\ Civ.\ Eng.\ Fall Convention, St. Louis, Mo., October 1981.
+\item Fread, D. L., Channel routing, Chap.\ 14 in \emph{Hydrological Forecasting}, ed.\ by M. G. Anderson and T. P. Burt, Wiley, New York, pp.\ 437--503, 1985.
+\item Isaacson, E., J. J. Stoker, and A. Troesch, Numerical solution of flood prediction and river regulation problems, reps.\ IMM-205, IMM-235, Inst.\ for Math.\ and Mech., New York Univ., New York, 1954, 1956.
+\item Stoker, J. J., Numerical solution of flood prediction and river regulation problems, rep.\ IMM-200, Inst.\ for Math.\ and Mech., New York Univ., New York, 1953.
+\end{references}
+
+\backsection{Bibliography}
+\bibhead{Implicit solution of the Saint-Venant equations}
+\begin{references}
+\item Abbott, M. B., and F. Ionescu, On the numerical computation of nearly horizontal flows, \emph{J. Hydraul.\ Res.}, vol.\ 5, no.\ 2, pp.\ 97--117, 1967.
+\item Amein, M., An implicit method for numerical flood routing, Water Resour.\ Res., vol.\ 4, no.\ 4, pp.\ 719--726, 1968.
+\item Amein, M., and C. S. Fang, Implicit flood routing in natural channels, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.96, no.\ HY12, pp.\ 2481--2500, 1970.
+\item Amein, M., Computation of flow through Masonboro Inlet, N. C., \emph{J. Waterways, Harbors, and Coastal Eng.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 101, no.\ WW1, pp.\ 93--108, 1975.
+\item Amein, M., and H.-L. Chu, Implicit numerical modeling of unsteady flows, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 101, no.\ HY6, pp.\ 717--731, 1975.
+\item Baltzer, R. A., and C. Lai, Computer simulation of unsteady flows in waterways, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 94, no.\ HY4, pp.\ 1083--1117, 1968.
+\item Chaudhry, Y. M., and D. N. Contractor, Application of the implicit method to surges in channels, \emph{Water Resour.\ Res.}, vol.\ 9, no.\ 6, pp.\ 1605--1612, 1973.
+% Source PDF 352
+\origpage{340}%
+\item Chen, Y. H., Mathematical modeling of water and sediment routing in natural channels, \emph{Ph.\ D. dissertation}, University of California, Davis, 1973.
+\item Chen, Y. H., and D. B. Simons, Mathematical modeling of alluvial channels, \emph{Modeling 75 Symposium on Modeling Techniques}, Second Annual Symposium of Waterways, Harbors, and Coastal Eng.\ Div., Am.\ Soc.\ Civ.\ Eng., vol.\ 1, pp., 466--483, September 1975.
+\item Contractor, D. N., and J. M. Wiggert, Numerical studies of unsteady flow in the James River, VPI-WRRC-Bull.\ 51, Water Resources Research Center, Virginia Poly.\ Inst.\ and State Univ., Blacksburg, Va., 1972.
+\item Dronkers, J. J., Tidal computations for rivers, coastal areas, and seas, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 95, no.\ HY1.\ pp.\ 29--77, 1969.
+\item Greco, F., and L. Panattoni, An implicit method to solve Saint Venant equations, \emph{J. Hydrol.}, vol.\ 24, no.\ 1/2, pp.\ 171--185, 1975.
+\item Gunaratnam, D. J., and F. E. Perkins, Numerical solution of unsteady flows in open channels, \emph{hydrodynamics lab rep.\ 127}, Dept.\ of Civ.\ Eng., Mass.\ Inst.\ of Tech., Cambridge, Mass., 1970.
+\item Hoff-Clausen, N. E., K. Havno, and A. Kej, Systems II sewer---a storm sewer model, \emph{Proceedings}, Second International Conference on Urban Storm Drainage, University of Illinois at Urbana-Champaign, ed.\ by B. C. Yen, vol.\ 1, pp.\ 137--145, June 1981.
+\item Isaacson, E., Fluid dynamical calculations, \emph{Numerical Solution of Partial Differential Equations}, Academic Press, New York, pp.\ 35--49, 1966.
+\item Kamphuis, J. W., Mathematical tidal study of St. Lawrence River, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 96, no.\ HY3, pp.\ 643--664, 1970.
+\item Kanda, T., and T. Kitada, An implicit method for unsteady flows with lateral inflows in urban rivers, \emph{Proceedings}, 18th Congress of IAHR, Baden-Baden, Federal Republic of Germany, vol.\ 2, pp.\ 213--220, August 1977.
+\item Ponce, V. M., H. Indlekofer, and D. B. Simons, Convergence of four-point implicit water wave models, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 104, pp.\ 947--958, July 1978c.
+\item Preismann, A., Propagation of translatory waves in channels and rivers, \emph{1st Congress de l'Assoc.\ Francaise de Calcul}, Grenoble, France, pp.\ 433--442, 1961.
+\item Preismann, A., and J. A. Cunge, Tidal bore calculation on an electronic computer, \emph{La Houille Blanche}, vol.\ 5, pp.\ 588--596, 1961.
+\item Price, R. K., A comparison of four numerical methods for flood routing, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 100, no.\ HY7, pp.\ 879--899, 1974.
+\item Price, R. K., FLOUT---a river catchment flood model, report no.\ IT-168, Hydraulics Research Station, Wallingford, England, 1980.
+\item Quinn, F. H., and Wylie, E. B., Transient analysis of the Detroit River by the implicit method, \emph{Water Resour.\ Res.}, vol.\ 8, no.\ 6, pp.\ 1461--1469, 1972.
+\item Sjoberg, A., Sewer network models DAGUL-A and DAGUL-DIFF, \emph{Proceedings}, Second International Conference on Urban Storm Drainage, University of Illinois at Urbana-Champaign, ed.\ by B. C. Yen, vol.\ 1, pp.\ 127--136, June 1981.
+\item SOGREAH, Mathematical model of flow simulation in urban sewerage system, CAREDAS Program, Societe Grenobloise d'Etudes et d'Applications Hydrauliques, Grenoble, France, 1973.
+\item Wood, E. F., B. M. Harley, and F. E. Perkins, Transient flow routing in channel networks, \emph{Water Resour.\ Res.}, vol.\ 11, no.\ 3, pp.\ 423--430, 1975.
+\item Vasiliev, O. F., M. T. Gladyshev, N. A. Pritvits, and V. G. Sudobicher, Numerical methods for the calculation of shock wave propagation in open channels, \emph{Proceedings}, International Association for Hydraulic Research, Eleventh International Congress, Leningrad, U.S.S.R., vol.\ 44, no.\ 3, 1965.
+\end{references}
+\bibhead{Dam-breach flood forecasting}
+\begin{references}
+\item Balloffet, A., One-dimensional analysis of floods and tides in open channels, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 95, no.\ HY4, pp.\ 1429--1451, 1969.
+\item Chen, C.-L., and J. T. Armbruster, Dam-break wave model: formulation and verification, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 106, no.\ HY5, pp.\ 747--767, 1980.
+% Source PDF 353
+\origpage{341}%
+\item Cunge, J. A., On the subject of a flood propagation method, \emph{J. Hydraul.\ Res.}, vol.\ 7, no.\ 2, pp.\ 205--230, 1969.
+\item Keefer, T. M., and R. K. Simons, Qualitative comparison of three dam-break routing models, \emph{Proceedings}, Dam-break Flood Modeling Workshop, U. S. Water Resources Council, Washington, D.C., pp.\ 292--311, 1977.
+\item Ponce, V. M., and A. J. Tsivoglou, Modeling gradual dam breaches, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 107, no.\ HY7, pp.\ 829--838, 1981.
+\item Price, J. T., G. W. Lowe, and J. M. Garrison, Unsteady flow modeling of dam-break waves, \emph{Proceedings}, Dam-break Flood Modeling Workshop, U. S. Water Resources Council, Washington, D.C., pp.\ 90--130, 1977.
+\item Rajar, R., Mathematical simulation of dam-break flow, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 104, no.\ HY7, pp.\ 1011--1026, 1978.
+\item Sakkas, J. G., and T. Strelkoff, Dam-break flood in a prismatic dry channel, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 99, no.\ HY12, pp.\ 2195--2216, 1973.
+\item Wetmore, J. N., and D. L. Fread, The NWS simplified dam-break flood forecasting model, \emph{Proceedings}, Fifth Canadian Hydrotechnical Conference, Fredericton, Canada, May 1981.
+\item Xanthopoulous, T., and C. Koutitas, Numerical simulation of a two-dimensional flood wave propagation due to dam failure, \emph{J. Hydraul.\ Res.}, vol.\ 14, no.\ 4, pp.\ 321--331, 1976.
+\end{references}
+\bibhead{General}
+\begin{references}
+\item Brutsaert, W., De Saint-Venant equations experimentally verified, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 97, no.\ HY9, pp.\ 1387--1401, 1971.
+\item Courant, R., and D. Hilbert, \emph{Methods of Mathematical Physics}, vols.\ I and II, Interscience Publishers, New York, 1953; original copyright with Julius Springer, Berlin, Germany, 1937.
+\item Cunge, J. A., F. M. Holly, Jr., and A. Verwey, \emph{Practical Aspects of Computational River Hydraulics}, Pitman, London, 1980.
+\item Di Silvio, G., Flood wave modification along channels, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 95, no.\ HY9, pp.\ 1589--1614, 1969.
+\item Fread, D. L., and T. E. Harbaugh, Open-channel profiles by Newton's iteration technique, \emph{J. Hydrol.}, vol.\ 13, no.\ 1, pp.\ 70--80 1971.
+\item Harris, G. S., Real time routing of flood hydrographs in storm sewers, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 96, no.\ HY6, pp.\ 1247--1260, 1970.
+\item Hayami, S., On the propagation of flood waves, bulletin no.\ 1, Disaster Prevention Research Institute, Kyoto University, Japan, 1951.
+\item Henderson, F. M., Flood waves in prismatic channels, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 89, no.\ HY4, pp.\ 39--67, 1963.
+\item Isaacson, E., and H. B. Keller, \emph{Analysis of Numerical Methods}, Wiley, New York, 1966.
+\item Keefer, T. N., Comparison of linear systems and finite difference flow-routing techniques, \emph{Water Resour.\ Res.}, vol.\ 12, no.\ 5, pp.\ 997--1006, 1976.
+\item Liggett, J. A., Basic equations of unsteady flow, in \emph{Unsteady Flow in Open Channels}, ed.\ by K. Mahmood and V. Yevjevich, vol.\ I, Water Resources Publications, Ft.\ Collins, Colo., pp.\ 29--62, 1975.
+\item Liggett, J. A., and J. A. Cunge, Numerical methods of solution of the unsteady flow equations, in \emph{Unsteady Flow in Open Channels}, ed.\ by K. Mahmood and V. Yevjevich, vol.\ I, Water Resources Publications, Ft.\ Collins, Colo., pp.\ 89--182, 1975.
+\item Mahmood, K. V., V. Yevjevich, and W. A. Miller, Jr.\ (eds.), \emph{Unsteady Flow in Open Channels}, 3 vols., Water Resources Publications, Ft.\ Collins, Colo., 1975.
+\item Milne, W. E., \emph{Numerical Solution of Differential Equations}, Dover, New York, 1970.
+\item Natural Environment Research Council, Flood studies report, vol.\ III, flood routing studies, London, 1975.
+\item Overton, D. E., and M. E. Meadows, \emph{Stormwater Modeling}, Academic Press, New York, 1976.
+\item Ponce, V. M., and D. B. Simons, Shallow wave propagation in open channel flow, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 103, no.\ HY12, pp.\ 1461--1476, 1977.
+% Source PDF 354
+\origpage{342}%
+\item Prandle, D., and N. L. Crookshank, Numerical model of St. Lawrence River estuary, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 100, no.\ HY4, pp.\ 517--529, 1974.
+\item Price, R. K., Variable parameter diffusion method for flood routing, report no.\ INT 115, Hydraulics Research Station, Wallingford, England, 1973.
+\item Price, R. K., Flood routing methods for British rivers, \emph{Proceedings}, Institution of Civil Engineers, vol.\ 55, pp.\ 913--930, 1973.
+\item Price, R. K., A simulation model for storm sewer, \emph{Proceedings}, Second International Conference on Urban Storm Drainage, University of Illinois at Urbana-Champaign, vol.\ 1, pp.\ 184--192, 1981.
+\item Roache, P. J., \emph{Computational Fluid Dynamics}, Hermosa Publishers, Albuquerque, N. Mex., 1976.
+\item Richtmeyer, R. D., A survey of difference methods for non-steady fluid dynamics, \emph{NCAR technical notes 63-2}, National Center for Atmospheric Research, Boulder, Colo., 1962.
+\item Roesner, L. A., and R. P. Shubinski, Improved dynamic flow routing model for storm drainage systems, \emph{Proceedings}, Second International Conference on Urban Storm Drainage, University of Illinois at Urbana-Champaign, vol.\ 1, pp.\ 164--173, 1981.
+\item Sevuk, A. S., and B. C. Yen, A comparative study on flood routing computation, \emph{Proceedings}, International Symposium on River Mechanics of Int.\ Ass.\ Hydraul.\ Res., Bangkok, Thailand, vol.\ 3, pp.\ 275--290, January 1973.
+\item Smith, G. D., \emph{Numerical Solution of Partial Differential Equations}, Oxford University Press, London, 1965.
+\item Strelkoff, T., The one-dimensional equations of open-channel flow, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 95, no.\ HY3, pp.\ 861--874, 1969.
+\item Thomas, I. E., and P. R. Wormleaton, Finite difference solution of the flood diffusion equation, \emph{J. Hyd.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 12, pp.\ 211--220, 1971.
+\item Yen, B. C., Open-channel flow equations revisited, \emph{J. Eng.\ Mech.\ Div., Am.\ Soc.\ Civ.\ Engr.}, vol.\ 99, no.\ EM5, pp.\ 979--1009, 1973.
+\end{references}
+
+\begin{problems}
+\prob{10.3.1} Determine the time derivative of the discharge for $Q_i^j=7000$ cfs, $Q_i^{j+1}=7166$ cfs, $Q_{i+1}^j=6772$ cfs, and $Q_{i+1}^{j+1}=6940$ cfs. Use a time interval of one hour, $\Delta x=1000$ ft, and $\theta=0.60$.
+\prob{10.3.2} Derive Eqs.\ (10.3.11) and (10.3.12).
+\prob{10.3.3} Derive the expressions for partial derivatives of the continuity equation given in Appendix 10.A [Eqs.\ (10.A.1)--(10.A.4)].
+\prob{10.3.4} Derive the expressions for partial derivatives of the momentum equation given in Appendix 10.A [Eqs.\ (10.A.5)--(10.A.8)].
+\prob{10.4.1} Explain the procedure used to solve the system of equations (10.4.1) using the Newton-Rhapson method.
+\prob{10.4.2} Even though the implicit scheme used for the full dynamic wave model is conditionally stable, explain why the approach is unstable when critical flow conditions are approached.
+\prob{10.4.3} Explain why instability problems can occur when modeling a river that has cross sections with a main channel and a very wide, flat flood plain. \emph{Hint:} What would the relationships of elevation vs.\ hydraulic radius, elevation vs.\ top width, and elevation vs.\ discharge look like?
+\prob{10.4.4} Under what conditions would the Manning's $n$ vs.\ discharge relationship cause instability problems in solving the full dynamic wave model?
+\prob{10.5.1} The purpose of this problem is to use the U.S. National Weather Service DWOPER or FLDWAV model. Consider a 9000-foot-long trapezoidal irrigation
+% Source PDF 355
+\origpage{343}%
+channel with cross section as shown in Figure 10.P.1. The upstream inflow hydrograph is shown in Figure 10.P.2. The channel bottom slope is 0.0005 ft/ft. The bottom elevation of the channel at the downstream end is 95.5 ft. The channel has a Manning's roughness factor of $n=0.025$. In order to model the channel, cross sections (stations) are placed at 1000 ft intervals as shown in Figure 10.P.3. Using a 0.1-h computational time step, simulate the system behavior for the first five hours. Plot the inflow and outflow hydrographs; plot also the distribution of flow along the channel at one-hour intervals. Use an initial condition of 200 cfs along the channel. The downstream boundary condition is the rating curve given below.
+\par\smallskip
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Stage (ft)} & 98.6 & 100.2 & 102.6 & 104.3 & 106.2 & 107.7 & 109.5\\
+\textbf{Discharge (cfs)} & 200 & 550 & 1000 & 1700 & 2200 & 2600 & 3200\\
+\bottomrule
+\end{tabular}\par\smallskip
+\prob{10.5.2} This problem is an extension of Prob.\ 10.5.1 to include a tributary channel, as shown in Figure 10.P.4. The shape of the tributary is identical to that of the main stem (Fig.~10.P.1). The tributary is 3000 feet long and has a bottom slope of 0.0005 ft/ft and a bottom elevation of 98.0 ft at the confluence. A Manning's $n$ of 0.025 is assumed. The inflow hydrograph used in Prob.\ 10.5.1 (Fig.~10.P.2) is the upstream boundary condition for both channels. To model this system, a new station is added to the main stem at distance 4950 ft to account for the tributary channel. The tributary is discretized using six stations, as shown in Fig.~10.P.4. Stations 4 and 5 have no purpose for this problem; Prob.\ 10.5.4 makes use of them. Plot the new outflow hydrograph at station 11 and compare it with the result obtained in Prob.\ 10.5.1. Plot the distribution of flow rate along the channel at one-hour time intervals. Use an initial condition of 200 cfs inflow to each of the two channels and 400 cfs downstream of their junction.
+% Source PDF 356
+\origpage{344}%
+\prob{10.5.3} Solve Prob.\ 10.5.2 using the tributary inflow hydrograph shown in Figure 10.P.5. This problem has been constructed to illustrate the program's capability of handling backwater effects in channel systems.
+\prob{10.5.4} Solve Prob.\ 10.5.2 with a flow-regulating structure placed between stations 5 and 6 on the tributary, just upstream of the confluence. The rating table for the regulating structure is given below.
+\par\smallskip
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Stage (ft)} & 4 & 6 & 8 & 10 & 13 & 16 & 20 & 25\\
+\textbf{Discharge (cfs)} & 100 & 300 & 700 & 1000 & 1300 & 1500 & 1750 & 2000\\
+\bottomrule
+\end{tabular}\par\smallskip
+% Source PDF 357
+\origpage{345}%
+\prob{10.6.1} Derive the finite difference equations for continuity and momentum for flood routing in a meandering river. Consider the left and right flood plain, the main channel, and the dead storage in development of these equations.
+\prob{10.7.1} The purpose of this problem is to illustrate the use of DAMBRK or FLDWAV to perform reservoir routing using the storage routing procedure and dynamic routing in the downstream valley. You are to develop the DAMBRK model input and run it on the computer. The PMF (probable maximum flood) inflow hydrograph to the reservoir is given in Table~10.P.1. Reservoir characteristics are presented in Table~10.P.2, including the elevation-storage relationship and spillway characteristics. Five cross sections labeled $B$ through $F$ in Table~10.P.3 are used to describe the 12.5-mile-long downstream valley. Manning's roughness factors, as a function of water surface elevation for each cross section, are also given in Table~10.P.3. The slope of the downstream valley is about 10.15 ft/mi. The initial water surface elevation in the reservoir is 2323 ft above mean sea level (MSL). Terminate routing computations after 57 hours of simulation. Use KDMP = 3 and JNK = 1 for the printing instructions. Use a minimum computational distance for interpolated cross sections of 0.5 mi for each reach. Let the initial condition be a flow of 800 cfs.
+% Source PDF 358, 359
+\origpage{346}\origpage{347}%
+\prob{10.7.2} Solve Prob.\ 10.7.1 if the initial elevation of the reservoir is 2290 feet above mean sea level. By what percentage is the peak downstream flow reduced by the additional flood storage in the reservoir?
+\prob{10.7.3} The purpose of this problem is to illustrate the use of DAMBRK or FLDWAV to perform a dam-break analysis for a nonflood event. The same reservoir and downstream valley used in Prob.\ 10.7.1 are used for this application. A nonflood event is used with an inflow of 800 cfs to the reservoir. The initial water surface elevation is at the normal pool level (2323 ft). Failure of the dam occurs at this elevation. The breach is rectangular and the time to maximum breach is 1.25 hours after the beginning of the breach. The breach extends down to the elevation of the bottom of the dam, 2245 feet above MSL, and is 200 feet wide at its base. The computation can be terminated after 10 hours of simulation. Plot the outflow hydrograph from the reservoir.
+\prob{10.7.4} Solve Prob.\ 10.7.3 with a time to failure of 2 h and compare the outflow hydrographs for the two failure times.
+\prob{10.7.5} The purpose of this problem is to illustrate the use of DAMBRK or FLDWAV to perform a dam break analysis for a probable maximum flood (PMF) event. The same reservoir and downstream valley used in Prob.\ 10.7.1 is used for this application. Use the same breach characteristics as used in Prob.\ 10.7.3. The PMF inflow into the reservoir (Prob.\ 10.7.1, Table~10.P.1) is to be used for this problem. Assign an elevation of water when breaching starts (HF) of 2341.48 feet above MSL and a time to maximum breach size (TFM) of 1.25 h. Compare the outflow hydrograph with that obtained in Probs.\ 10.7.1 and 10.7.3.
+\prob{10.7.6} This problem illustrates a multiple dam application. Prob.\ 10.7.5 is extended to include a second dam whose downstream face is at mile 12.5 downstream of the first dam. Three additional cross sections (A, G, and H in Table~10.P.3) are used to define the upstream faces of both dams and the channel downstream of the second dam. Table~10.P.4 is a summary of the characteristics of the second dam. The initial water surface elevation for the second reservoir is at 2150 ft. The breach starts when the water surface elevation reaches the top of the second dam, 2180 ft above MSL, and extends down to elevation 2120 ft above MSL. Assign a width of base of breach of 100 ft. Use the same value for the time to maximum breach size as in the first dam. For the first upstream dam use the same breach characteristics as used in Problem 10.7.3.
+\prob{10.7.7} Perform a sensitivity analysis for the parameters describing the breach for the situation posed in Prob.\ 10.7.5. Consider different values of the time to maximum breach size (e.g., 0.5 h, 1.0 h, 1.5 h, 3 h, etc.). Consider different maximum breach widths (e.g., 50 ft, 100 ft, 300 ft, etc.). Plot the flood elevation profile vs.\ distance downstream for each of your simulations. From the envelope of profiles,
+% Source PDF 360
+\origpage{348}%
+determine the breach parameters that result in the maximum flooding downstream of the dam.
+\prob{10.7.8} Develop the DAMBRK or FLDWAV model input for the Teton Dam failure. For the Teton Dam failure the water surface at failure was 5288.5 ft MSL, which was below the spillway outlet; therefore, the spillway flows do not need to be modeled. The inflow to the reservoir was considered constant at 13,000 cfs over the entire time of simulation. The reservoir routing is to be performed using the hydrologic routing procedure with the reservoir characteristics defined by the following elevation-storage relationship:
+\par\smallskip
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Elevation (ft MSL) & 5027 & 5038.5 & 5098.5 & 5228.5 & 5288.5\\
+Storage (ac$\cdot$ft) & 0 & 1247.8 & 25,037.8 & 137,682.8 & 230,472.8\\
+\bottomrule
+\end{tabular}\par\smallskip
+A total of 12 cross sections, each with five top widths, are used to model the downstream geometry (Table~10.P.5). Consider a maxium lateral outflow of $-0.30$ cfs/ft to produce the volume losses experienced by the passage of the dam-break flood wave through the stream reaches between adjacent cross sections (e.g., reach 1 is between cross sections 1 and 2). The Manning's $n$ values, the minimum distance between interpolated cross sections, and the contraction-expansion coefficients for each reach are defined in Table~10.P.6. The following parameters are required for the input: length of reservoir = 17 mi, initial elevation of water surface before failure = 5288.5 ft MSL, side slope of breach $z=0$,
+% Source PDF 361
+\origpage{349}%
+elevation of bottom of breach = 5027 ft MSL, final bottom width of breach = 150 ft, time to maximum breach = 1.25 h, elevation of water when breached = 5288.5 ft MSL, simulation time = 55 h. Because you are simulating a piping failure, let the top of the failure be equal to the initial water surface elevation. The flow for initial conditions can be set at 13,000 cfs. Compare your results with those in Figs.\ 10.7.3--10.7.6.
+\prob{10.7.9} Perform a sensitivity analysis of the various input parameters for the Teton Dam application (Prob.\ 10.7.8). For example, vary the final bottom width and side slope of the breach. Also, vary the maximum time to failure. For each simulation that you make, plot maximum flood elevation vs.\ distance downstream on the same graph and compare with the results in Fig.~10.7.4.
+\end{problems}
+
+\bookfig{10.P.1}{Channel cross section.}
+\bookfig{10.P.2}{Inflow hydrograph.}
+\bookfig{10.P.3}{Main irrigation channel.}
+\bookfig{10.P.4}{Two-channel irrigation system.}
+\bookfig{10.P.5}{Inflow hydrograph for tributary.}
+
+\begin{table}[htbp]
+\tabcap{10.P.1}{Probable maximum flood for Prob.\ 10.7.1}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+\textbf{Time (h)} & 0 & 1 & 3 & 5 & 7 & 9 & 11 & 13\\
+\textbf{Inflow (cfs)} & 0.0 & 12.8 & 239.2 & 2000.0 & 8028.8 & 20339.5 & 40906.1 & 80570.3\\
+\midrule
+\textbf{Time} & 15 & 17 & 19 & 21 & 23 & 25 & 27 & 29\\
+\textbf{Inflow} & 156116.8 & 248330.1 & 295681.1 & 279367.0 & 224737.0 & 158232.4 & 107019.0 & 71600.3\\
+\midrule
+\textbf{Time} & 31 & 33 & 35 & 37 & 39 & 41 & 43 & 45\\
+\textbf{Inflow} & 46295.6 & 29862.1 & 19363.0 & 12561.7 & 8143.1 & 5275.7 & 3460.3 & 2205.5\\
+\midrule
+\textbf{Time} & 47 & 49 & 51 & 53 & 55 & 57\\
+\textbf{Inflow} & 1218.0 & 495.8 & 163.4 & 63.0 & 15.7 & 0.\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[htbp]
+\begin{minipage}{.72\textwidth}
+\tabcap{10.P.2}{Characteristics of reservoir}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{\extracolsep{0pt}\,}l@{}}
+\toprule
+\multicolumn{3}{c}{\textbf{Elevation-storage relationship}}\\
+\midrule
+\textbf{Elevation} & \multicolumn{2}{l@{}}{\textbf{Storage}}\\
+\textbf{(ft--MSL)} & \multicolumn{2}{l@{}}{\textbf{(acre--feet)}}\\
+\midrule
+2342 & 160710\\
+2330 & 85120\\
+2320 & 58460\\
+2305 & 30075\\
+2290 & 13400\\
+2275 & 4125\\
+2260 & 335\\
+2245 & 0\\
+\midrule
+Reservoir\\
+\quad Top-of-dam elevation (MSL): & 2347 & ft\\
+\quad Length of reservoir: & 5 & mi\\
+\quad Elevation (MSL) of bottom of dam: & 2245 & ft\\
+\quad Normal pool level (MSL): & 2323 & ft\\
+Spillway\\
+\quad Elevation of uncontrolled spillway crest: & 2333 & ft\\
+\quad Discharge of coefficient for uncontrolled spillway: & 2.5\\
+\quad Length of uncontrolled spillway: & 3900 & ft\\
+Turbine\\
+\quad Discharge: & 800 & cfs\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\begin{minipage}{.9\textwidth}
+\tabcap{10.P.3}{Cross sections of downstream valley}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlrrrrr@{}}
+\toprule
+\textbf{Cross} & \multicolumn{1}{l}{\textbf{Channel}}\\
+\textbf{section} & \multicolumn{1}{l}{\textbf{location}}\\
+\textbf{number} & \multicolumn{1}{l}{\textbf{(mi)}}\\
+\midrule
+A & 4.95 & Elevation (ft) & 2250 & 2260 & 2300 & 2330 & 2350\\
+& & Top width (ft) & 0 & 1024 & 2737 & 4508 & 11812\\
+B & 5.0 & Elevation (ft) & 2250 & 2260 & 2300 & 2330 & 2350\\
+& & Top width (ft) & 0 & 1024 & 2737 & 4508 & 11812\\
+C & 6.97 & Elevation (ft) & 2230 & 2240 & 2250 & 2270 & 2300\\
+& & Top width (ft) & 0 & 473 & 2539 & 4311 & 6654\\
+D & 10.61 & Elevation (ft) & 2190 & 2200 & 2210 & 2240 & 2270\\
+& & Top width (ft) & 0 & 1078 & 2441 & 3118 & 3842\\
+E & 13.94 & Elevation (ft) & 2150 & 2160 & 2170 & 2180 & 2210\\
+& & Top width (ft) & 0 & 216 & 1654 & 2402 & 4093\\
+F & 17.45 & Elevation (ft) & 2120 & 2130 & 2140 & 2160 & 2180\\
+& & Top width (ft) & 0 & 945 & 1772 & 3091 & 3858\\
+G & 17.5 & Elevation (ft) & 2120 & 2130 & 2140 & 2160 & 2180\\
+& & Top width (ft) & 0 & 945 & 1772 & 3091 & 3858\\
+H & 18.5 & Elevation (ft) & 2110 & 2120 & 2130 & 2150 & 2170\\
+& & Top width (ft) & 0 & 945 & 1772 & 3091 & 3858\\
+\multicolumn{3}{@{}l}{Manning's $n$ values} & 0.030 & 0.030 & 0.035 & 0.035 & 0.035\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\begin{minipage}{.72\textwidth}
+\tabcap{10.P.4}{Characteristics of second dam}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{\extracolsep{0pt}\,}l@{}}
+\toprule
+Top-of-dam elevation (MSL): & 2180 & ft\\
+Elevation (MSL) of bottom of dam: & 2120 & ft\\
+Elevation of uncontrolled spillway crest: & 2165 & ft\\
+Discharge of coefficient for uncontrolled spillway: & 2.5\\
+Discharge coefficient for uncontrolled weir flow: & 4830.8\\
+Length of uncontrolled spillway: & 2000 & ft\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\begin{minipage}{.9\textwidth}
+\tabcap{10.P.5}{Teton Dam cross section information}
+\footnotesize
+\newcommand{\xsec}[2]{\multicolumn{6}{@{}l@{}}{\emph{Cross section #1}\quad River mile #2}\\}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\xsec{1}{0 (downstream from dam)}
+Water surface elevation (ft MSL) & 5027 & 5037 & 5051 & 5107 & 5125\\
+Top width & 0 & 590 & 820 & 1130 & 1200\\
+Top width, off-channel storage & 0 & 0 & 0 & 0 & 0\\
+\midrule
+\xsec{2}{5.0 mi}
+Water surface elevation (ft MSL) & 4965 & 4980 & 5015 & 5020 & 5030\\
+Top width & 0 & 850 & 1100 & 1200 & 1300\\
+Top width, off-channel storage & 0 & 0 & 3500 & 4300 & 5300\\
+\midrule
+\xsec{3}{8.5 mi}
+Water surface elevation (ft MSL) & 4920 & 4930 & 4942 & 4953 & 4958\\
+Top width & 0 & 800 & 4000 & 11000 & 15000\\
+Top width, off-channel storage & 0 & 0 & 0 & 7000 & 10000\\
+\midrule
+\xsec{4}{16.0 mi}
+Water surface elevation (ft MSL) & 4817 & 4827 & 4845 & 4847 & 4852\\
+Top width & 0 & 884 & 4000 & 11000 & 22000\\
+Top width, off-channel storage & 0 & 0 & 30000 & 27000 & 25000\\
+\midrule
+\xsec{5}{22.5 mi}
+Water surface elevation (ft MSL) & 4805 & 4812 & 4814 & 4825 & 4830\\
+Top width & 0 & 1000 & 1200 & 11000 & 16000\\
+Top width, off-channel storage & 0 & 0 & 0 & 6000 & 8000\\
+\midrule
+\xsec{6}{27.5 mi}
+Water surface elevation (ft MSL) & 4788 & 4792 & 4802 & 4808 & 4810\\
+Top width & 0 & 286 & 7000 & 10000 & 11000\\
+Top width, off-channel storage & 0 & 0 & 0 & 3500 & 5000\\
+\midrule
+\xsec{7}{32.5 mi}
+Water surface elevation (ft MSL) & 4762 & 4774 & 4777 & 4780 & 4785\\
+Top width & 0 & 352 & 5000 & 10000 & 18000\\
+Top width, off-channel storage & 0 & 0 & 9000 & 10000 & 24000\\
+\midrule
+\xsec{8}{37.5 mi}
+Water surface elevation (ft MSL) & 4752 & 4763 & 4768 & 4773 & 4778\\
+Top width & 0 & 450 & 3500 & 6000 & 9000\\
+Top width, off-channel storage & 0 & 0 & 4000 & 8500 & 12000\\
+\midrule
+\xsec{9}{41.0 mi}
+Water surface elevation (ft MSL) & 4736 & 4756 & 4761 & 4763 & 4768\\
+Top width & 0 & 540 & 2000 & 4000 & 6000\\
+Top width, off-channel storage & 0 & 0 & 3700 & 3700 & 5500\\
+\midrule
+\xsec{10}{43.0 mi}
+Water surface elevation (ft MSL) & 4729 & 4737 & 4749 & 4757 & 4759\\
+Top width & 0 & 250 & 587 & 1750 & 2000\\
+Top width, off-channel storage & 0 & 0 & 0 & 1500 & 2000\\
+\midrule
+\xsec{11}{51.5 mi}
+Water surface elevation (ft MSL) & 4654 & 4659 & 4668 & 4678 & 4683\\
+Top width & 0 & 70 & 352 & 400 & 420\\
+Top width, off-channel storage & 0 & 0 & 0 & 0 & 0\\
+\midrule
+\xsec{12}{59.5 mi}
+Water surface elevation (ft MSL) & 4601 & 4604 & 4606 & 4615 & 4620\\
+Top width & 0 & 245 & 450 & 500 & 520\\
+Top width, off-channel storage & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\tabcap{10.P.6}{Cross sections of downstream valley}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+Reach & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11\\
+Manning's $n$* & 0.08 & 0.05 & 0.031 & 0.034 & 0.038 & 0.037 & 0.034 & 0.034 & 0.034 & 0.036 & 0.036\\
+Minimum $\Delta x$ (mi) & 0.5 & 0.5 & 0.5 & 0.75 & 1.0 & 1.0 & 1.0 & 1.0 & 1.0 & 1.1 & 1.4\\
+Expansion- & 0 & $-0.9$ & 0 & 0 & 0.1 & $-0.5$ & 0 & 0 & 0 & 0 & 0\\
+contraction\\
+coefficients**\\
+\bottomrule
+\end{tabular*}
+\tabsource{*The same Manning's $n$ is used for all depths (water surface elevations).\\ **Expansion coefficients have a negative value and contraction coefficients have a positive value.}
+\end{table}

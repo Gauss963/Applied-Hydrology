@@ -1,0 +1,8 @@
+\begin{tikzpicture}[>=Latex,px=.0215,every node/.style={font=\footnotesize}]
+\foreach \i/\d in {1/9000,2/8000,3/7000,4/6000,5/5000,6/4950,7/4000,8/3000,9/2000,10/1000,11/0} {\pgfmathsetmacro\Y{766.4+31.7*\i} \draw[Guide] (199,\Y)--(238,\Y); \node at (92,\Y) {\i}; \node[left] at (194,\Y) {\d};}
+\draw[BodyBlue,semithick] (205,798)--(205,1115) (238,798)--(238,1115); \draw[direction,->] (222,849)--(222,908); \draw[BodyBlue,semithick] (238,925)--(364,925) (238,957)--(364,957);
+\foreach \x in {253,269,301,333,364} \draw[Guide] (\x,925)--(\x,965); \draw[direction,->] (349,942)--(289,942);
+\node at (88,779) {Station}; \node at (179,779) {Distance (ft)}; \node[right,align=left] at (248,811) {Main channel\\Upstream boundary}; \node[right,align=left] at (248,1106) {Main channel\\Downstream boundary}; \node at (307,888) {Tributary channel};
+\begin{scope}[every node/.append style={font=\scriptsize}] \foreach \x/\t in {242/6,254/5,269/4,301/3,335/2,366/1} \node at (\x,909) {\t}; \foreach \x/\t in {241/0,253/10,272/20,304/1000,338/2000,371/3000} \node at (\x,980) {\t}; \end{scope}
+\draw[->] (243,915) .. controls (238,922) and (246,927) .. (241,938); \node[right] at (386,909) {Station}; \node[right] at (391,980) {Distance (ft)}; \node[right,align=left] at (480,920) {Upstream\\boundary}; \draw[->] (478,922)--(368,942);
+\end{tikzpicture}

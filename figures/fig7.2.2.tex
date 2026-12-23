@@ -1,0 +1,39 @@
+\begin{tikzpicture}[px=.0188,every node/.style={font=\footnotesize}]
+% ---- (a) continuous
+\draw[->] (57,208)--(57,108); \draw[->] (57,208)--(390,208);
+\path[pattern=north east lines,pattern color=ForceRed] (133,208)--(133,131)--(140,136)--(140,208)--cycle; \draw[ForceRed,semithick] (133,208)--(133,131) (140,208)--(140,136);
+\draw[profile] (57,208) .. controls (75,180) and (90,125) .. (117,125) .. controls (135,125) and (140,150) .. (165,150) .. controls (195,150) and (222,165) .. (224,208);
+\node[right] at (148,130) {$I(\tau)\,d\tau$}; \draw[Guide] (57,216)--(57,235) (133,216)--(133,235) (140,216)--(140,235);
+\draw[<->] (57,225)-- node[fill=white,inner sep=1pt]{$\tau$} (133,225); \draw[<-] (140,225)--(160,225) node[right,inner sep=1.5pt] {$d\tau$}; \node at (378,226) {$\tau$};
+\draw[construction] (57,235)--(57,500) (133,235)--(133,310) (211,412)--(211,540);
+\draw[->] (133,384)--(133,310); \draw[->] (133,384)--(383,384); \node[left] at (131,330) {$u(t-\tau)$};
+\draw[profile] (133,384) .. controls (155,370) and (165,324) .. (188,324) .. controls (225,324) and (215,378) .. (320,384);
+\draw[<->] (211,343)--(211,384); \fill (211,362) circle(1.4pt); \node[right] at (237,328) {$u(t-\tau)$}; \draw (237,330)--(211,362);
+\draw[Guide] (133,392)--(133,412) (211,392)--(211,412); \draw[<->] (133,404)-- node[fill=white,inner sep=1pt]{$t-\tau$} (211,404); \node at (360,404) {$t-\tau$};
+\draw[->] (57,655)--(57,500); \draw[->] (57,655)--(390,655); \node[left] at (55,522) {$Q(t)$};
+\draw[profile] (57,655) .. controls (110,640) and (120,515) .. (180,515) .. controls (240,515) and (240,640) .. (370,655);
+\draw[<->] (211,537)--(211,655); \fill (211,597) circle(1.4pt); \draw (211,597)--(269,566); \node[right] at (266,564) {$\displaystyle Q(t)=\int_0^t I(\tau)u(t-\tau)d\tau$};
+\draw[Guide] (57,663)--(57,683) (211,663)--(211,683); \draw[<->] (57,673)-- node[fill=white,inner sep=1pt]{$t$} (211,673); \node at (377,674) {$t$};
+\node at (224,703) {(\emph{a})\enspace Continuous time functions};
+% ---- (b) discrete
+\begin{scope}[xshift=.4cm]
+\draw[->] (469,208)--(469,108); \draw[->] (469,208)--(803,208); \node[left] at (466,132) {$\dfrac{P_m}{\Delta t}$};
+\draw[ForceRed,pattern=north east lines,pattern color=ForceRed] (552,208) rectangle (580,139);
+\draw[BodyBlue,semithick] (469,185)--(497,185) (497,208)--(497,151)--(524,151) (524,208)--(524,126)--(552,126)--(552,208) (580,173)--(608,173)--(608,208) (608,193)--(635,193)--(635,208);
+\node[right] at (628,110) {$\displaystyle P_m=\int_{(m-1)\Delta t}^{m\,\Delta t}I(\tau)\,d\tau$}; \draw (630,118)--(566,150); \fill (566,150) circle(1.4pt);
+\foreach \x in {469,580,608} \draw[Guide] (\x,216)--(\x,235); \draw[<->] (469,225)-- node[fill=white,inner sep=1pt]{$m\,\Delta t$} (580,225); \node at (594,225) {$\Delta t$}; \draw[<-] (608,225)--(630,225); \node at (752,226) {Time index $m$};
+\draw[construction] (469,235)--(469,500);
+\draw[->] (552,383)--(552,305); \draw[->] (552,383)--(803,383); \node[left] at (548,326) {$U_{n-m+1}$};
+\draw[profile] (552,383) .. controls (580,365) and (588,321) .. (614,321) .. controls (650,321) and (640,375) .. (746,382);
+\foreach \x/\y in {552/383,580/364,608/324,635/341,663/360,691/371,718/378,746/382} {\draw[thin] (\x,383)--(\x,\y); \fill[BodyBlue] (\x,\y) circle(1.7pt);}
+\draw[Guide] (552,392)--(552,412) (608,392)--(608,412); \draw[<->] (552,402)--(608,402); \node at (728,404) {Time index $n-m+1$}; \draw (580,402)--(600,436); \node at (646,446) {$(n-m+1)\,\Delta t$};
+\draw[->] (469,655)--(469,500); \draw[->] (469,655)--(803,655); \node[left] at (466,522) {$Q_n$};
+\path[pattern=north east lines,pattern color=ForceRed] (552,655)--(580,644)--(608,623)--(635,636)--(663,645)--(691,652)--(718,655)--cycle; \draw[ForceRed,dashed,semithick] (552,655)--(580,644)--(608,623)--(635,636)--(663,645)--(691,652)--(718,655);
+\foreach \x/\y in {580/644,608/623,635/636,663/645,691/652} \fill[ForceRed] (\x,\y) circle(1.5pt);
+\draw[profile] (469,655) .. controls (530,640) and (540,515) .. (592,515) .. controls (650,515) and (650,645) .. (774,655);
+\foreach \x/\y in {469/655,497/637,524/598,552/548,580/517,608/521,635/554,663/590,691/617,718/636,746/648,774/655} {\draw[thin] (\x,655)--(\x,\y); \fill[BodyBlue] (\x,\y) circle(1.7pt);}
+\node[right] at (650,508) {$\displaystyle Q_n=\sum_{m=1}^{n\le M}P_mU_{n-m+1}$}; \draw[->] (650,512)--(614,520);
+\draw[Guide] (469,663)--(469,683) (608,663)--(608,683); \draw[<->] (469,673)-- node[fill=white,inner sep=1pt]{$n\,\Delta t$} (608,673); \node at (752,673) {Time index $n$};
+\node at (627,703) {(\emph{b})\enspace Discrete time functions};
+\end{scope}
+\end{tikzpicture}

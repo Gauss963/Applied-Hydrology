@@ -1,0 +1,7 @@
+\begin{tikzpicture}[>=Latex,px=.0225,every node/.style={font=\footnotesize}]
+\draw[semithick] (882,985) rectangle (1140,1153); \node at (1000,1014) {Sample space $\Omega$};
+\def\EA{plot[smooth cycle,tension=.7] coordinates {(908,1086) (928,1058) (968,1050) (1004,1060) (1009,1080) (988,1102) (930,1109)}}
+\def\EB{plot[smooth cycle,tension=.7] coordinates {(1117,1070) (1104,1044) (1060,1033) (1010,1040) (983,1066) (988,1102) (1040,1106) (1098,1098)}}
+\begin{scope} \clip \EA; \path[pattern=horizontal lines,pattern color=ForceRed] \EB; \end{scope} \draw[BodyBlue,semithick] \EA \EB;
+\node at (947,1078) {$A$}; \node at (1061,1067) {$B$}; \node[right] at (1016,1123) {$A\cap B$}; \draw[->] (1016,1124) .. controls (1000,1122) and (993,1115) .. (991,1103);
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+\draw[SoilTan!80!black,line width=1.1pt,postaction={draw,line width=.4pt,decorate,decoration={border,segment length=1.1mm,amplitude=1.4mm,angle=-60}}] (886,1055)--(1455,1090);
+\fill[BodyBlue!8] (886,1006)--(1062,1018) .. controls (1100,1020) and (1110,965) .. (1165,964) .. controls (1220,966) and (1225,1025) .. (1265,1031)--(1458,1043)--(1455,1090)--(886,1055)--cycle;
+\draw[profile] (886,1006)--(1062,1018) .. controls (1100,1020) and (1110,965) .. (1165,964) .. controls (1220,966) and (1225,1025) .. (1265,1031)--(1458,1043);
+\draw (1098,1006)--(1077,1005)--(1077,1016) (1243,1017)--(1264,1018)--(1264,1030);
+\draw[load arrow] (1077,1010)--(1052,1009); \draw[load arrow] (1264,1024)--(1290,1026); \draw[direction] (1200,996)--(1254,999); \draw[direction] (943,1034)--(996,1038); \draw[direction] (1342,1059)--(1396,1063);
+\node[align=center] at (1257,907) {Main body of flood wave\\kinematic in nature}; \draw[->] (1203,928)--(1181,1000);
+\node[align=center] at (976,971) {Dynamic wave\\moving upstream and\\rapidly attenuating}; \draw[->] (1051,970) .. controls (1066,972) .. (1074,993);
+\node[align=center] at (1389,996) {Dynamic wave\\moving downstream and\\rapidly attenuating}; \draw[->] (1303,998) .. controls (1284,998) .. (1271,1014);
+\end{tikzpicture}

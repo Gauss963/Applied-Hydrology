@@ -1,0 +1,8 @@
+\begin{tikzpicture}[px]
+\fill[BodyBlue!12] (115,1029) rectangle (217,1116);
+\draw[profile] (115,1010)--(115,1116)--(217,1116) (217,1010)--(217,1093);
+\draw[BodyBlue] (115,1029)--(217,1029); \pic at (166,1029) {water level};
+\draw[->] (98,977) .. controls (115,983) and (124,993) .. (129,1012); \node[left] at (98,975) {$I(t)$};
+\draw[->] (208,1098) .. controls (226,1103) and (236,1116) .. (241,1135); \node[right] at (246,1137) {$Q(t)$};
+\node at (166,1074) {$S(t)$}; \node[right] at (250,1068) {$\displaystyle\frac{dS}{dt}=I(t)-Q(t)$};
+\end{tikzpicture}

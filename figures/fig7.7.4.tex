@@ -1,0 +1,15 @@
+% (a) traced from the scan.
+\begin{tikzpicture}
+\begin{axis}[book axis,name=a,width=6.6cm,height=6.4cm,scale only axis,xmin=0,xmax=5,ymin=0,ymax=1,grid=major,xtick={0,...,5},ytick={0,.2,.4,.6,.8,1},yticklabels={0,0.2,0.4,0.6,0.8,1.0},xlabel={$t/T_p$},ylabel={$q/q_p$}]
+\addplot[BodyBlue,smooth] coordinates {(0,0)(.15,.04)(.3,.19)(.45,.42)(.6,.67)(.75,.88)(.9,.985)(1,1)(1.1,.985)(1.25,.88)(1.4,.745)(1.57,.6)(1.8,.43)(2,.32)(2.3,.21)(2.6,.135)(3,.075)(3.5,.036)(4,.018)(4.5,.01)(5,.005)};
+\end{axis}
+\node at (3.3,-1.5) {(\emph{a})};
+\begin{scope}[xshift=8cm,yshift=1.35cm,x=.0205cm,y=.0205cm,>=Latex,every node/.style={font=\footnotesize}]
+\draw[ForceRed,semithick] (0,0) rectangle (44,250); \draw[profile] (0,0)--(86,84)--(265,0)--cycle; \draw[construction] (86,142)--(86,-65);
+\draw[dim] (86,0)--(86,84); \node[fill=white,inner sep=1pt] at (102,42) {$q_p$}; \node (e) at (124,200) {Excess rainfall}; \draw[->] (e.south west)--(45,175); \node (d) at (212,82) {Direct runoff}; \draw[->] (d.south west)--(146,57);
+\draw[Guide] (22,122)--(22,146); \draw[->] (-20,134)--(0,134); \node[fill=white,inner sep=.5pt] at (11,134) {$\frac{t_r}2$}; \draw[dim] (22,134)-- node[fill=white,inner sep=1pt,text=black]{$t_p$} (86,134);
+\draw[Guide] (0,-5)--(0,-92) (44,-5)--(44,-28) (265,-5)--(265,-92); \draw[dim] (0,-17)-- node[fill=white,inner sep=.5pt,text=black]{$t_r$} (44,-17);
+\draw[dim] (0,-48)-- node[fill=white,inner sep=1pt,text=black]{$T_p$} (86,-48); \draw[dim] (86,-48)-- node[fill=white,inner sep=1pt,text=black]{$1.67T_p$} (265,-48); \draw[dim] (0,-80)-- node[fill=white,inner sep=1pt,text=black]{$t_b$} (265,-80);
+\end{scope}
+\node at (10.7,-1.5) {(\emph{b})};
+\end{tikzpicture}

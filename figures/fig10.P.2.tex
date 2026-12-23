@@ -1,0 +1,6 @@
+\begin{tikzpicture}
+\begin{axis}[book axis,width=8cm,height=4.6cm,scale only axis,axis lines=left,xmin=0,xmax=5.35,ymin=0,ymax=2400,clip=false,xtick={0,.5,...,5},ytick={200,800,1200,1600,2000},yticklabel style={/pgf/number format/1000 sep=},xticklabel style={/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=1},xlabel={Time (h)},ylabel={Discharge (cfs)}]
+\addplot[BodyBlue,very thick] coordinates {(0,200)(1,2200)(3,2200)(4,200)(5.1,200)}; \draw[construction] (axis cs:0,1200)--(axis cs:3.5,1200) (axis cs:.5,0)--(axis cs:.5,1200) (axis cs:1,0)--(axis cs:1,2200) (axis cs:3,0)--(axis cs:3,2200) (axis cs:3.5,0)--(axis cs:3.5,1200);
+\node[above,font=\footnotesize] at (axis cs:2,2200) {2200 cfs}; \node[above,font=\footnotesize] at (axis cs:4.55,200) {200 cfs};
+\end{axis}
+\end{tikzpicture}

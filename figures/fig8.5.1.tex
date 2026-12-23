@@ -1,0 +1,7 @@
+\begin{tikzpicture}[px=.0215,every node/.style={font=\footnotesize}]
+\foreach \x/\y/\t in {67/800/1,139/860/2,211/921/3,283/980/4,396/1094/n} {\fill[BodyBlue!12] (\x,\y) rectangle (\x+71,\y-38); \draw[BodyBlue] (\x,\y-38)--(\x+71,\y-38); \draw[profile] (\x,\y-47)--(\x,\y)--(\x+71,\y) (\x+71,\y-7)--(\x+71,\y-47); \pic at (\x+35,\y-38) {water level}; \draw[->] (\x+73,\y-5) .. controls (\x+84,\y-4) and (\x+91,\y+3) .. (\x+91,\y+14); \node[right] at (\x+90,\y+3) {$q_{\t}$};}
+\draw[->] (402,1032) .. controls (413,1033) and (417,1038) .. (417,1050); \node[right] at (416,1037) {$q_{n-1}$}; \fill (366,1005) circle(1.8pt) (379,1018) circle(1.8pt) (391,1031) circle(1.8pt) (592,995) circle(1.8pt) (605,1009) circle(1.8pt) (617,1023) circle(1.8pt);
+\foreach \x/\y/\t in {274/800/1,357/860/2,439/921/3,522/980/4,645/1095/n} {\draw (\x,\y-77)--(\x,\y)--(\x+68,\y); \node[left] at (\x,\y-70) {$q_{\t}$};}
+\draw[profile] (274,755) .. controls (276,775) and (295,790) .. (335,793); \foreach \x/\y/\h in {357/860/66,439/921/55,522/980/45,645/1095/50} \draw[profile] (\x,\y) .. controls (\x+7,\y-10) and (\x+6,\y-\h) .. (\x+14+.12*\h-4,\y-\h) .. controls (\x+27,\y-\h) and (\x+26,\y-22) .. (\x+58,\y-8);
+\node at (492,783) {Hydrographs};
+\end{tikzpicture}

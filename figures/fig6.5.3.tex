@@ -1,2 +1,40 @@
-% Reproduced from the scan.
-\includegraphics[width=.92\textwidth]{figures/fig6.5.3.png}
+% Redrawn; positions read from the scan.
+\begin{tikzpicture}[px=.0092,>=Latex,every node/.style={font=\scriptsize,inner sep=1pt},far/.style={dashed,-{Latex[length=1.6mm]}},tx/.style={-{Latex[length=1.6mm]}},
+ yagi/.pic={\draw[line width=.45pt] (0,0)--(0,-68)--(-28,-68) (-24,-75)--(-24,-61) (-18,-75)--(-18,-61) (-12,-75)--(-12,-61);}]
+\draw[BodyBlue,line width=.7pt] plot[smooth] coordinates {(738,158) (640,170) (580,200) (548,270) (530,380) (523,490) (550,590) (585,690) (640,755) (715,820) (745,875) (830,960) (878,1025) (920,1130) (1000,1255) (1028,1285)};\draw[BodyBlue,line width=.7pt] plot[smooth] coordinates {(738,158) (830,167) (940,203) (1050,250) (1105,300) (1155,380) (1205,440) (1230,520) (1212,590) (1170,665) (1160,740) (1125,830) (1115,930) (1080,1030) (1045,1130) (1036,1220) (1028,1285)};
+\draw[BodyBlue,line width=.7pt] plot[smooth] coordinates {(617,282) (648,380) (690,470) (729,545) (752,610) (780,672) (850,745) (917,822) (940,880) (958,990) (990,1090) (1015,1190) (1028,1285)};
+\draw[BodyBlue,line width=.7pt] plot[smooth] coordinates {(1042,438) (910,460) (755,484) (714,515)};
+\draw[BodyBlue,line width=.7pt] plot[smooth] coordinates {(1119,452) (1090,500) (1050,570) (1028,645) (990,700) (950,750) (917,822)};
+\draw (681,347) circle[radius=22];\draw (911,398) circle[radius=22];\draw (1041,502) circle[radius=22];\draw (729,545) circle[radius=22];\draw (763,718) circle[radius=22];\draw (935,867) circle[radius=22];\draw (1030,1264) circle[radius=22];
+\draw[far] (1235,284)--(706,345);\draw[far] (1235,284)--(936,389);\draw[far] (1235,284)--(1061,487);\draw[far] (1235,284)--(785,706);\draw[far] (388,264)--(708,535);\draw[far] (1207,1085)--(955,882);\draw[far] (1207,1085)--(1056,1261);\draw[tx] (666,363)--(237,640);\draw[tx] (708,553)--(242,668);\draw[tx] (741,716)--(244,687);\draw[tx] (891,413)--(846,438);\draw[tx] (1022,514)--(990,538);\draw[tx] (913,865)--(861,855);\draw[tx] (1010,1253)--(929,1210);\draw[tx] (698,95)--(738,156);\draw[tx] (724,281)--(692,322);
+\draw[tx] (194,665) .. controls (172,685) and (160,705) .. (155,735); \draw[tx] (63,935) .. controls (45,960) and (38,985) .. (37,1016);
+\node at (693,80) {Watershed}; \node[right] at (729,275) {Remote gaging sites};
+% level gage
+\draw[line width=.8pt] (250,185) circle[radius=168]; \node at (250,89) {Level gage}; \node[align=center] at (250,416) {Stilling well\\with float sensor};
+\draw[FieldTeal] plot[smooth] coordinates {(390,125) (370,142) (330,160) (308,178) (318,205) (345,238) (350,255) (330,263)};
+\foreach \x/\y in {384/130,392/140,398/150,388/152,396/160} \draw[FieldTeal] (\x,\y)--+(6,-5);
+\draw[fill=white] (264,196)--(318,234)--(318,266)--(306,266)--(306,238)--(264,210)--cycle; \draw (306,238)--(318,234);
+\draw[fill=white] (241,178) rectangle (263,331); \draw[fill=Guide!30] (235,157) rectangle (293,178) (274,178) rectangle (286,196);
+\draw[fill=white] (228,200) rectangle (240,222) (263,230) rectangle (275,254) (246,297) rectangle (253,307); \fill (269,242) circle[radius=2.5]; \draw (225,289)--(241,289) (225,316)--(241,316);
+\pic at (231,200) {yagi};
+\foreach \y in {270,280} {\foreach \x in {164,180,196,212,274,290,306} \draw[FieldTeal] (\x,\y) .. controls (\x+4,\y+1) and (\x+7,\y-3) .. (\x+8,\y-7) .. controls (\x+9,\y-3) and (\x+12,\y+1) .. (\x+16,\y);}
+% rain gage
+\draw[line width=.8pt] (1374,189) circle[radius=168]; \node at (1375,283) {Rain gage};
+\draw[SoilTan!70!black] plot[smooth] coordinates {(1264,240) (1290,234) (1310,235) (1335,224) (1363,219)} plot[smooth] coordinates {(1385,216) (1410,226) (1430,228) (1455,236) (1486,250)};
+\draw (1337,220)--(1342,211)--(1398,211); \draw[fill=white] (1363,97) rectangle (1384,234); \draw[fill=Guide!30] (1363,127) rectangle (1384,222) (1363,159)--(1384,159) (1363,190)--(1384,190);
+\draw (1365,97)--(1373,105)--(1382,97); \fill (1367,127)--(1373,119)--(1380,127)--cycle; \draw[fill=white] (1354,132) rectangle (1363,150); \pic at (1358,136) {yagi};
+% pressure transducer
+\draw[line width=.8pt] (1376,1087) circle[radius=168]; \node[align=center] at (1378,1167) {Pressure transducer\\level gage};
+\draw[SoilTan!70!black] plot[smooth] coordinates {(1323,1090) (1340,1080) (1360,1077) (1380,1081)} plot[smooth] coordinates {(1404,1084) (1425,1090) (1450,1100) (1475,1115)};
+\draw[fill=white] (1381,1003) rectangle (1403,1111); \draw[fill=Guide!30] (1381,1003) rectangle (1403,1081); \fill (1380,1004)--(1380,997) .. controls (1384,986) and (1400,986) .. (1404,997)--(1404,1004)--cycle; \draw (1387,1091) rectangle (1397,1111);
+\draw[fill=white] (1373,1018) rectangle (1381,1046); \pic at (1377,1020) {yagi}; \draw[line width=1pt] (1381,1081) .. controls (1355,1090) and (1340,1102) .. (1313,1103); \draw[fill=white] (1288,1096) rectangle (1313,1109);
+% repeater
+\draw[SoilTan!70!black,fill=SoilTan!35] plot[smooth] coordinates {(100,893) (140,880) (185,876) (228,877) (268,875) (300,866) (340,876) (385,900) (420,933)} -- (400,936)--(110,936) .. controls (125,920) and (112,905) .. (100,893);
+\draw (215,630) rectangle (222,877); \foreach \x/\y in {208/642,220/662,208/684,220/698} \draw[fill=white,rounded corners=1pt] (\x,\y) rectangle (\x+8,\y+20);
+\draw[fill=white] (212,760) rectangle (231,820); \draw[fill=Guide!30] (231,753) rectangle (263,877); \foreach \y in {780,801,821,840,859} \draw (231,\y)--(263,\y);
+\fill[Guide] (228,740) rectangle (264,753); \draw[fill=Guide!30] (263,762)--(276,748)--(292,766)--(280,778)--(263,780)--cycle; \draw[fill=white] (231,877) rectangle (263,929) (238,894) rectangle (256,924);
+\node at (252,973) {Repeater};
+% base station
+\draw (62,1163) rectangle (423,1365); \node at (242,1262) {Base station}; \draw (62,1197)--(24,1197) (62,1246)--(24,1246) (24,1094)--(24,1265);
+\foreach \x/\y in {32/1090,11/1103,32/1130,11/1145} \draw[fill=white,rounded corners=1pt] (\x,\y) rectangle (\x+9,\y+30); \foreach \y in {1105,1118,1145,1160} \draw (20,\y)--(32,\y);
+\end{tikzpicture}

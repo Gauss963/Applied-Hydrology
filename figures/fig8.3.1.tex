@@ -1,0 +1,15 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+% base line y, left-line start, right end
+\foreach \b/\n/\ys/\ye/\yt in {297/1/254/151/87,551/2/484/450/342,808/3/756/690/600} {
+\draw[->] (980,\b)--(980,\yt); \draw[->] (980,\b)--(1256,\b) node[right] {Time}; \foreach \x in {1024,1085,1146,1207} \draw[construction] (\x,\yt)--(\x,\b); \node[rotate=90] at (964,\yt+42) {Elevation};
+\draw[profile] (1024,\ys)--(1207,\ys); \draw[ForceRed,line width=1.1pt] (1024,\ys)--(1207,\ye); \draw[Guide] (1210,\ys)--(1228,\ys) (1210,\ye)--(1228,\ye);
+\node[fill=white,inner sep=1pt] at (1133,\yt+62) {Slope $=\dfrac{\Delta H_\n}{\Delta t}$};}
+\draw[->] (1098,158) .. controls (1090,180) and (1091,195) .. (1099,208); \draw[->] (1098,414) .. controls (1090,435) and (1094,452) .. (1101,465); \draw[->] (1100,672) .. controls (1092,695) and (1097,710) .. (1103,722);
+\draw[dim] (1219,254)-- node[fill=white,inner sep=1pt,text=black]{$\Delta H_1$} (1219,151); \draw[dim] (1219,484)-- node[right,text=black]{$\Delta H_2$} (1219,450); \draw[dim] (1219,756)-- node[fill=white,inner sep=1pt,text=black]{$\Delta H_3$} (1219,690);
+\draw (975,254)--(985,254); \node[left] at (972,254) {$H_j$}; \fill (1024,254) circle(1.9pt); \node[draw,circle,inner sep=.6pt] at (1002,254) {1};
+\draw[Guide] (1024,300)--(1024,316) (1207,300)--(1207,316); \draw[dim] (1024,308)-- node[fill=white,inner sep=1pt,text=black]{$\Delta t$} (1207,308); \node[below] at (1022,315) {$t_j$}; \node[below] at (1212,315) {$t_{j+1}$};
+\draw (975,509)--(985,509); \node[left] at (972,509) {$H_j$}; \fill (1024,509) circle(1.9pt) (1085,472) circle(1.9pt); \draw[construction] (980,472)--(1085,472); \node[left] at (976,470) {$H_j+\dfrac{\Delta H_1}3$}; \node[draw,circle,inner sep=.6pt] at (1068,459) {2};
+\node[below] at (1024,562) {$t_j$}; \node[below] at (1088,556) {$t_j+\dfrac{\Delta t}3$}; \node[below] at (1212,562) {$t_{j+1}$};
+\draw (975,765)--(985,765); \node[left] at (972,765) {$H_j$}; \fill (1024,765) circle(1.9pt) (1085,723) circle(1.9pt) (1146,712) circle(1.9pt); \draw[construction] (980,712)--(1146,712); \node[left] at (976,710) {$H_j+\dfrac{2\Delta H_2}3$}; \node[draw,circle,inner sep=.6pt,fill=white] at (1160,725) {3};
+\node[below] at (1024,820) {$t_j$}; \node[below] at (1146,813) {$t_j+\dfrac{2\Delta t}3$}; \node[below] at (1214,820) {$t_{j+1}$};
+\end{tikzpicture}

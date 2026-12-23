@@ -1,0 +1,7 @@
+\begin{tikzpicture}[>=Latex,px=.0235,every node/.style={font=\footnotesize}]
+\path[pattern=north west lines,pattern color=ForceRed] (283,298)--(283,268) .. controls (312,284) and (345,293) .. (388,298)--cycle; \draw (283,298)--(283,268);
+\draw[->] (90,298)--(90,90); \draw[->] (90,298)--(460,298); \node[rotate=90] at (72,202) {$f(x)$}; \node at (275,340) {$x$};
+\draw[profile] (90,298) .. controls (143,293) and (138,171) .. (178,171) .. controls (201,171) and (212,207) .. (237,234) .. controls (254,252) and (268,260) .. (283,268) .. controls (312,284) and (345,293) .. (388,297);
+\draw[construction] (205,240)--(205,298); \draw[dim,<->] (205,288)--node[fill=white,inner sep=1pt]{$K_T\sigma$}(283,288); \node[below] at (205,300) {$\mu$}; \node[below] at (283,300) {$x_T$};
+\node[right] at (277,222) {$\displaystyle P(X\ge x_T)=\frac1T=\int_{x_T}^{\infty}f(x)\,dx$}; \draw[->] (297,242)--(296,286);
+\end{tikzpicture}

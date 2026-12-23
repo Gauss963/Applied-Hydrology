@@ -1,0 +1,405 @@
+% Source PDF 456
+\chapter{Design Storms}
+\origpage{444}%
+
+A design storm is a precipitation pattern defined for use in the design of a hydrologic system. Usually the design storm serves as the system input, and the resulting rates of flow through the system are calculated using rainfall-runoff and flow routing procedures. A design storm can be defined by a value for precipitation depth at a point, by a design hyetograph specifying the time distribution of precipitation during a storm, or by an isohyetal map specifying the spatial pattern of the precipitation.
+
+Design storms can be based upon historical precipitation data at a site or can be constructed using the general characteristics of precipitation in the surrounding region. Their application ranges from the use of point precipitation values in the rational method for determining peak flow rates in storm sewers and highway culverts, to the use of storm hyetographs as inputs for rainfall-runoff analysis of urban detention basins or for spillway design in large reservoir projects. This chapter covers the development of point precipitation data, intensity-duration-frequency relationships, design hyetographs, and estimated limiting storms based on probable maximum precipitation.
+
+\section{Design Precipitation Depth}
+
+\subsection{Point Precipitation}
+
+\emph{Point precipitation} is precipitation occurring at a single point in space as opposed to \emph{areal precipitation} which is precipitation over a region. For point precipitation frequency analysis, the annual maximum precipitation for a given duration is
+% Source PDF 457
+\origpage{445}%
+selected by applying the method outlined in Sec.~3.4. to all storms in a year, for each year of historical record. This process is repeated for each of a series of durations. For each duration, frequency analysis is performed on the data, as described in Sec.~12.2, to derive the design precipitation depths for various return periods; then the design depths are converted to intensities by dividing by the precipitation duration.
+
+By analyzing data in this way, Hershfield (1961) developed isohyetal maps of design rainfall depth for the entire United States; these were published in U.~S. Weather Bureau technical paper no.~40, commonly called TP~40. The maps presented in TP~40 are for durations from 30 minutes to 24 hours and return periods from 1 to 100 years. Hershfield also furnished interpolation diagrams for making precipitation estimates for durations and return periods not shown on the maps. Fig.~14.1.1 shows the TP~40 map for 100-year 24-hour rainfall. The U.~S. Weather Bureau (1964) later published maps for durations of 2 to 10 days.
+
+\bookfig[tp]{14.1.1}{The 100-year 24-hour rainfall (in) in the United States as presented in U.~S. Weather Bureau technical paper 40. (\emph{Source}: Hershfield, 1961.)}
+
+In many design situations, such as storm sewer design, durations of 30 minutes or less must be considered. In a publication commonly known as HYDRO~35 (Frederick, Meyers, and Auciello, 1977), the U.~S. National Weather Service presented isohyetal maps for events having durations from 5 to 60 minutes, partially superseding TP~40. The maps of precipitation depths for 5-, 15-, and 60-minute durations and return periods of 2 and 100 years for the 37 eastern states
+% Source PDF 458
+\origpage{446}%
+% Source PDF 459
+\origpage{447}%
+% Source PDF 460
+\origpage{448}%
+% Source PDF 461
+\origpage{449}%
+% Source PDF 462
+\origpage{450}%
+% Source PDF 463
+\origpage{451}%
+% Source PDF 464
+\origpage{452}%
+are shown in Fig.~14.1.2. Depths for 10- and 30-minute durations for a given return period are obtained by interpolation from the 5-, 15-, and 60-minute data for the same return period:
+\begin{gather}
+P_{10\text{ min}}=0.41P_{5\text{ min}}+0.59P_{15\text{ min}} \tag{14.1.1a}\\
+P_{30\text{ min}}=0.51P_{15\text{ min}}+0.49P_{60\text{ min}} \tag{14.1.1b}
+\end{gather}
+For return periods other than 2 or 100 years, the following interpolation equation is used, with the appropriate coefficients $a$ and $b$ from Table~14.1.1.
+\begin{equation}
+P_{T\text{ yr}}=aP_{2\text{ yr}}+bP_{100\text{ yr}} \tag{14.1.2}
+\end{equation}
+
+\bookfigpart[tp]{14.1.2}{a}{2-year 5-minute precipitation (inches). (\emph{Source}: Frederick, Meyers, and Auciello, 1977.)}
+
+\bookfigpart[tp]{14.1.2}{b}{100-year 5-minute precipitation (inches). (\emph{Source}: Frederick, Meyers, and Auciello, 1977.)}
+
+\bookfigpart[tp]{14.1.2}{c}{2-year 15-minute precipitation (inches). (\emph{Source}: Frederick, Meyers, and Auciello, 1977.)}
+
+\bookfigpart[tp]{14.1.2}{d}{100-year 15-minute precipitation (inches). (\emph{Source}: Frederick, Meyers, and Auciello, 1977.)}
+
+\bookfigpart[tp]{14.1.2}{e}{2-year 60-minute precipitation (inches). (\emph{Source}: Frederick, Meyers, and Auciello, 1977.)}
+
+\bookfigpart[tp]{14.1.2}{f}{100-year 60-minute precipitation (inches). (\emph{Source}: Frederick, Meyers, and Auciello, 1977.)}
+
+Miller, Frederick, and Tracey (1973) present isohyetal maps for 6- and 24-hour durations for the 11 mountainous states in the western United States; these supersede the corresponding maps in TP~40.
+
+\begin{example}{14.1.1}
+Determine the design rainfall depth for a 25-year 30-minute storm in Oklahoma City.
+
+\solution Oklahoma City is located near the center of the state of Oklahoma and the values of 15- and 60-minute precipitation for 2- and 100-year return periods are read from Fig.~14.1.2 as $P_{2,15}=1.02$ in, $P_{100,15}=1.86$ in, $P_{2,60}=1.85$ in, and $P_{100,60}=3.80$ in, respectively. Using (14.1.1\emph{b}), the values for 30-minute precipitation depth are calculated
+\[
+P_{30\text{ min}}=0.51P_{15\text{ min}}+0.49P_{60\text{ min}}
+\]
+For $T=2$ years, $P_{2,30}=0.51\times1.02+0.49\times1.85=1.43$ in.
+
+For $T=100$ years, $P_{100,30}=0.51\times1.86+0.49\times3.80=2.81$ in.
+
+Then (14.1.2) is used with coefficients $a=0.293$ and $b=0.669$ from Table~14.1.1 to give the 25-year 30-minute precipitation depth:
+\begin{align*}
+P_{25,30}&=aP_{2,30}+bP_{100,30}\\
+&=0.293\times1.43+0.669\times2.81\\
+&=2.30\text{ in}
+\end{align*}
+\end{example}
+
+\begin{table}[tp]
+\begin{minipage}{.5\textwidth}
+\tabcap{14.1.1}{Coefficients for interpolating design precipitation depths using Eq.~(14.1.2)}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcc@{}}
+\toprule
+\textbf{Return period $\boldsymbol{T}$ years} & $\boldsymbol{a}$ & $\boldsymbol{b}$\\
+\midrule
+5 & 0.674 & 0.278\\
+10 & 0.496 & 0.449\\
+25 & 0.293 & 0.669\\
+50 & 0.146 & 0.835\\
+\bottomrule
+\end{tabular*}
+\tabsource{\emph{Source:} Frederick, Myers, and Auciello, 1977.}
+\end{minipage}
+\end{table}
+
+% Source PDF 465
+\origpage{453}%
+\subsection{Areal Precipitation Depth}
+
+Frequency analysis of precipitation over an area has not been as well developed as has analysis of point precipitation. In the absence of information on the true probability distribution of areal precipitation, point precipitation estimates are usually extended to develop an average precipitation depth over an area. The areal estimate may be either storm-centered or location-fixed. For the location-fixed case, one accounts for the fact that precipitation stations are sometimes near the storm center, sometimes on the outer edges, and sometimes in between the two. An averaging process results in location-fixed depth-area curves relating areal precipitation to point measurements. Fig.~14.1.3 provides curves for calculating areal depths as a percentage of point precipitation values (World Meteorological Organization, 1983).
+
+Depth-area relationships for various durations, such as those shown in Fig.~14.1.3, are derived by a depth-area-duration analysis, in which isohyetal maps are prepared for each duration from the tabulation of maximum $n$-hour rainfalls recorded in a densely gaged area. The area contained within each isohyet on these maps is determined and a graph of average precipitation depth vs.\ area is plotted for each duration.
+
+\bookfig[tp]{14.1.3}{Depth-area curves for reducing point rainfall to obtain areal average values. (\emph{Source}: World Meteorological Organization, 1983; originally published in Technical Paper 29, U.~S. Weather Bureau, 1958.)}
+
+% Source PDF 466
+\origpage{454}%
+\section{Intensity-Duration-Frequency Relationships}
+
+\bookfig[tp]{14.2.1}{Intensity-duration-frequency curves of maximum rainfall in Chicago, U.~S.~A.}
+
+One of the first steps in many hydrologic design projects, such as in urban drainage design, is the determination of the rainfall event or events to be used. The most common approach is to use a design storm or event that involves a relationship between rainfall \emph{intensity} (or depth), \emph{duration}, and the \emph{frequency} or return period appropriate for the facility and site location. In many cases, the hydrologist has standard intensity-duration-frequency (IDF) curves available for the site and does not have to perform this analysis. However, it is worthwhile to understand the procedure used to develop the relationships. Usually, the information is presented as a graph, with duration plotted on the horizontal axis, intensity on the vertical axis, and a series of curves, one for each design return period, as illustrated for Chicago in Fig.~14.2.1.
+
+The intensity is the time rate of precipitation, that is, depth per unit time (mm/h or in/h). It can be either the instantaneous intensity or the average intensity over the duration of the rainfall. The average intensity is commonly used and can be expressed as
+\begin{equation}
+i=\frac{P}{T_d} \tag{14.2.1}
+\end{equation}
+% Source PDF 467
+\origpage{455}%
+where $P$ is the rainfall depth (mm or in) and $T_d$ is the duration, usually in hours. The frequency is usually expressed in terms of return period, $T$, which is the average length of time between precipitation events that equal or exceed the design magnitude.
+
+\begin{example}{14.2.1}
+Determine the design precipitation intensity and depth for a 20-minute duration storm with a 5-year return period in Chicago.
+
+\solution From the IDF curves for Chicago (Fig.~14.2.1), the design intensity for a 5-year, 20-minute storm is $i=3.50$ in/h. The corresponding precipitation depth is given by Eq.~(14.2.1) with $T_d=20$ min${}=0.333$ h.
+\begin{align*}
+P&=iT_d\\
+&=3.50\times0.333\\
+&=1.17\text{ in}
+\end{align*}
+\end{example}
+
+\begin{example}{14.2.2}
+Use the U.~S. National Weather Service maps (Fig.~14.1.2) and Eqs.~(14.1.1) and (14.1.2) to plot IDF curves for Oklahoma City, Oklahoma, for return periods of 2, 5, 10, 25, 50, and 100 years. Consider rainfall durations ranging from 5 minutes to 1 hour.
+
+\solution The six maps presented in Fig.~14.1.2 show precipitation for 5-, 15-, and 60-minute durations and 2- and 100-year return periods. The six values for Oklahoma City from these maps are: $P_{2,5}=0.48$ in, $P_{100,5}=0.87$ in, $P_{2,15}=1.02$ in, $P_{100,15}=1.86$ in, $P_{2,60}=1.85$ in, $P_{100,60}=3.80$ in. For $T=2$ and 100 yr, the precipitation for 10- and 30-minute durations is obtained by interpolation from the 5-, 15-, and 60-minute values using (14.1.1) as illustrated in Example 14.1.1. For each duration, the values for return period $T=5$, 10, 25, and 50 yr are obtained using the values at $T=2$ and 100 yr by interpolation using (14.1.2) and Table~14.1.1, as also illustrated in Example 14.1.1. The results are shown in Table~14.2.1 in terms of precipitation depth, and they are converted to intensity by dividing by duration. For example, $P_{25,30}=2.30$ in, so the corresponding intensity is $i=P/T_d=2.30$ in$/0.50$ h${}=4.60$ in/h. The resulting precipitation intensities for each duration and return period are plotted in Fig.~14.2.2.
+\end{example}
+
+\begin{table}[tp]
+\begin{minipage}{.78\textwidth}
+\tabcap{14.2.1}{Design precipitation depths (in) at Oklahoma City for various durations and return periods (Example 14.2.1)}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rccccc@{}}
+\toprule
+\textbf{Return period $\boldsymbol{T}$} & \multicolumn{5}{c}{\textbf{Duration $\boldsymbol{T_d}$ (min)}}\\
+\cmidrule{2-6}
+\textbf{(yr)} & \textbf{5} & \textbf{10} & \textbf{15} & \textbf{30} & \textbf{60}\\
+\midrule
+2 & \emph{0.48} & 0.80 & \emph{1.02} & 1.43 & \emph{1.85}\\
+5 & 0.57 & 0.94 & 1.20 & 1.74 & 2.30\\
+10 & 0.63 & 1.05 & 1.34 & 1.97 & 2.62\\
+25 & 0.72 & 1.21 & 1.54 & 2.30 & 3.08\\
+50 & 0.80 & 1.33 & 1.70 & 2.56 & 3.44\\
+100 & \emph{0.87} & 1.45 & \emph{1.86} & 2.81 & \emph{3.80}\\
+\bottomrule
+\end{tabular*}
+\tabsource{The values in italics are read from Fig.~14.1.2; the remainder are obtained by interpolation using Eqs.~(14.1.1) and (14.1.2).}
+\end{minipage}
+\end{table}
+
+% Source PDF 468
+\origpage{456}%
+\subsection{IDF Curves by Frequency Analysis}
+
+When local rainfall data are available, IDF curves can be developed using frequency analysis. A commonly used distribution for rainfall frequency analysis is the Extreme Value Type I or Gumbel distribution as discussed in Sec.~12.2. For each duration selected, the annual maximum rainfall depths are extracted from historical rainfall records, then frequency analysis is applied to the annual data. In some situations, particularly when only a few years of data are available (less than 20 to 25 years), an annual exceedence series for each duration may be determined by ranking the depths and choosing the $N$ largest values from a record of $N$ years. Such a series is shown in Table~14.2.2 for a rain gage at Coshocton, Ohio. In the table, the lines connect precipitation data for various durations of the same storm event. The design precipitation depths determined from the annual exceedence series can then be adjusted to match those derived from an annual maximum series by multiplying the depths by 0.88 for the 2-year return period values, 0.96 for the 5-year return period values, and 0.99 for the 10-year return period values (Hershfield, 1961). No adjustment of the estimates is required for longer return periods.
+
+\bookfig[tp]{14.2.2}{Intensity-duration-frequency curves for Oklahoma City (Example 14.2.1).}
+
+% Source PDF 469
+\origpage{457}%
+\begin{table}[tp]
+\begin{minipage}{12.8cm}
+\tabcap{14.2.2}{Annual exceedence series of rainfall data for Coshocton, Ohio}
+\input{figures/tab14.2.2.tex}
+\tabsource{\emph{Source:} Wenzel, 1982, Copyright by the American Geophysical Union.}
+\end{minipage}
+\end{table}
+% Source PDF 470
+\origpage{458}%
+\begin{example}{14.2.3}
+Using the data presented in Table~14.2.2, determine the 2-year and 25-year precipitation depth estimates for a 15-minute duration storm in Coshocton, Ohio. Assume the Extreme Value Type I (Gumbel) distribution is applicable.
+
+\solution The design rainfall depth for a given return period $T$ is determined by Eq.~(12.3.3):
+\[
+x_{T,T_d}=\overline{x}_{T_d}+K_Ts_{T_d}
+\]
+where $\overline{x}_{T_d}$ and $s_{T_d}$ are the mean and standard deviation of the rainfall depths for a specified duration $T_d$, and $K_T$ is the frequency factor given by Eq.~(12.3.8):
+\[
+K_T=-\frac{\sqrt6}{\pi}\left[0.5772+\ln\left(\ln\frac{T}{T-1}\right)\right]
+\]
+Consider a 15-minute duration for example; the mean and standard deviation of the 15-minute precipitation data in Table~14.2.2 are $\overline{x}_{15}=0.799$ in and $s_{15}=0.154$ in, respectively. Using (12.3.8), $K_2=-(\sqrt6/\pi)(0.5772+\ln\{\ln[T/(T-1)]\})=-(\sqrt6/\pi)\{0.5772+\ln[\ln[2/1]\}=-0.164$; the corresponding value for $T=25$ yr is $K_{25}=2.044$. Then, using (12.3.3) for a two-year return period,
+\begin{align*}
+x_{2,15}&=\overline{x}_{15}+K_2s_{15}\\
+&=0.799-0.164\times0.154\\
+&=0.774\text{ in}
+\end{align*}
+Because the data in Table~14.2.2 are an annual exceedence series, this value is multiplied by 0.88 to obtain the design precipitation depth $0.774\times0.88=0.68$ in for a two-year return period. For a 25-year return period
+\begin{align*}
+x_{25,15}&=\overline{x}_{15}+K_{25}s_{15}\\
+&=0.799+2.044\times0.154\\
+&=1.11\text{ in}
+\end{align*}
+This value is not adjusted because its return period is greater than 10 years.
+\end{example}
+
+\subsection{Equations for IDF Curves}
+
+Intensity-duration-frequency curves have also been expressed as equations to avoid having to read the design rainfall intensity from a graph. For example, Wenzel (1982) provided coefficients from a number of cities in the United States for an equation of the form
+\begin{equation}
+i=\frac{c}{T_d^e+f} \tag{14.2.2}
+\end{equation}
+where $i$ is the design rainfall intensity, $T_d$ is the duration, and $c$, $e$, and $f$ are coefficients varying with location and return period. Table~14.2.3 shows values of these coefficients for a 10-year return period in 10 U.~S. cities.
+
+It is also possible to extend (14.2.2) to include the return period $T$ using the equation
+% Source PDF 471
+\origpage{459}%
+\begin{equation}
+i=\frac{cT^m}{T_d+f} \tag{14.2.3}
+\end{equation}
+or
+\begin{equation}
+i=\frac{cT^m}{T_d^e+f} \tag{14.2.4}
+\end{equation}
+
+\begin{table}[tp]
+\begin{minipage}{.55\textwidth}
+\tabcap{14.2.3}{Constants for rainfall equation (14.2.2) for 10-year return period storm intensities at various locations}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrcr@{}}
+\toprule
+\textbf{Location} & \multicolumn1c{$\boldsymbol{c}$} & $\boldsymbol{e}$ & \multicolumn1c{$\boldsymbol{f}$}\\
+\midrule
+Atlanta & 97.5 & 0.83 & 6.88\\
+Chicago & 94.9 & 0.88 & 9.04\\
+Cleveland & 73.7 & 0.86 & 8.25\\
+Denver & 96.6 & 0.97 & 13.90\\
+Houston & 97.4 & 0.77 & 4.80\\
+Los Angeles & 20.3 & 0.63 & 2.06\\
+Miami & 124.2 & 0.81 & 6.19\\
+New York & 78.1 & 0.82 & 6.57\\
+Santa Fe & 62.5 & 0.89 & 9.10\\
+St. Louis & 104.7 & 0.89 & 9.44\\
+\bottomrule
+\end{tabular*}
+\tabsource{Constants correspond to $i$ in inches per hour and $T_d$ in minutes. \emph{Source:} Wenzel, 1982, Copyright by the American Geophysical Union.}
+\end{minipage}
+\end{table}
+
+\begin{example}{14.2.4}
+Determine and compare the 10-yr, 20-minute design rainfall intensities in Los Angeles and Denver.
+
+\solution The design rainfall intensity is computed using $T_d=20$ min, and the values of the coefficients for Los Angeles ($c=20.3$, $e=0.63$, and $f=2.06$) from Table~14.2.3, for which Eq.~(14.2.2) gives
+\begin{align*}
+i&=\frac{c}{T_d^e+f}\\
+&=\frac{20.3}{20^{0.63}+2.06}\\
+&=2.34\text{ in/h}
+\end{align*}
+Similarly, for Denver $i=c/(T_d^e+f)=96.6/(20^{0.97}+13.90)=3.00$ in/h. The design intensity in Denver is greater by $3.00-2.34=0.66$ in/h, or 28 percent.
+\end{example}
+
+\section{Design Hyetographs from Storm Event Analysis}
+
+By analysis of observed storm events, the time sequence of precipitation in typical storms can be determined. Huff (1967) developed time distribution relations for
+% Source PDF 472
+\origpage{460}%
+heavy storms on areas ranging up to 400 mi$^2$ in Illinois. Time distribution patterns were developed for four probability groups, from the most severe (first quartile) to the least severe (fourth quartile). Fig.~14.3.1(\emph{a}) shows the probability distribution of first-quartile storms. These curves are smooth, reflecting average rainfall distribution with time; they do not exhibit the burst characteristics of observed storms. Fig.~14.3.1(\emph{b}) shows selected histograms of first-quartile storms for 10-, 50-, and 90-percent cumulative probabilities of occurrence, each illustrating the percentage of total storm rainfall for 10 percent increments of the storm duration. The 50 percent histogram represents a cumulative rainfall pattern that should be exceeded in about half of the storms. The 90 percent histogram can be interpreted as a storm distribution that is equaled or exceeded in 10 percent or less of the storms. The first quartile 50-percent distribution has been used in the ILLUDAS storm drainage simulation model by Terstriep and Stall (1974).
+
+\bookfig[tp]{14.3.1}{(\emph{a}) Time disribution of first-quartile storms. The probability shown is the chance that the observed storm pattern will lie to the left of the curve. (\emph{b}) Selected histograms for first-quartile storms. (\emph{Source}: Huff, 1967, Copyright by the American Geophysical Union.)}
+
+The U.~S. Department of Agriculture, Soil Conservation Service (1986)
+% Source PDF 473
+\origpage{461}%
+developed synthetic storm hyetographs for use in the United States for storms of 6 and 24 hours duration. These hyetographs were derived from information presented by Hershfield (1961) and Miller, Frederick, and Tracey (1973) and additional storm data. Table~14.3.1 and Fig.~14.3.2 present the cumulative hyetographs. There are four 24-hour duration storms, called Types I, IA, II, and III, respectively; Figure~14.3.3 shows the geographic location within the United States where they should be applied. Types I and IA are for the Pacific maritime climate with wet winters and dry summers. Type III is for the Gulf of Mexico and the Atlantic coastal areas, where tropical storms result in large 24-hour rainfall amounts. Type II is for the remainder of the nation.
+
+Pilgrim and Cordery (1975) developed a hyetograph analysis method that is based on ranking the time intervals in a storm by the depth of precipitation occurring in each, and repeating this exercise for many storms in the region. By summing the ranks for each interval, a typical hyetograph shape can be obtained. This approach is a standard method in Australian hydrologic design (The Institution of Engineers Australia, 1987).
+
+\begin{table}[tp]
+\begin{minipage}{\textwidth}
+\tabcap{14.3.1}{SCS rainfall distributions}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrcrrr@{}}
+\toprule
+\multicolumn{6}{c}{\textbf{24-hour storm}} && \multicolumn{3}{c}{\textbf{6-hour storm}}\\
+\cmidrule{1-6}\cmidrule{8-10}
+&& \multicolumn{4}{c}{$\boldsymbol{P_t/P_{24}}$}\\
+\cmidrule{3-6}
+\textbf{Hour $\boldsymbol t$} & $\boldsymbol{t/24}$ & \textbf{Type I} & \textbf{Type IA} & \textbf{Type II} & \textbf{Type III} && \textbf{Hour $\boldsymbol t$} & $\boldsymbol{t/6}$ & $\boldsymbol{P_t/P_6}$\\
+\midrule
+0 & 0 & 0 & 0 & 0 & 0 &  & 0 & 0 & 0\\
+2.0 & 0.083 & 0.035 & 0.050 & 0.022 & 0.020 &  & 0.60 & 0.10 & 0.04\\
+4.0 & 0.167 & 0.076 & 0.116 & 0.048 & 0.043 &  & 1.20 & 0.20 & 0.10\\
+6.0 & 0.250 & 0.125 & 0.206 & 0.080 & 0.072 &  & 1.50 & 0.25 & 0.14\\
+7.0 & 0.292 & 0.156 & 0.268 & 0.098 & 0.089 &  & 1.80 & 0.30 & 0.19\\
+8.0 & 0.333 & 0.194 & 0.425 & 0.120 & 0.115 &  & 2.10 & 0.35 & 0.31\\
+8.5 & 0.354 & 0.219 & 0.480 & 0.133 & 0.130 &  & 2.28 & 0.38 & 0.44\\
+9.0 & 0.375 & 0.254 & 0.520 & 0.147 & 0.148 &  & 2.40 & 0.40 & 0.53\\
+9.5 & 0.396 & 0.303 & 0.550 & 0.163 & 0.167 &  & 2.52 & 0.42 & 0.60\\
+9.75 & 0.406 & 0.362 & 0.564 & 0.172 & 0.178 &  & 2.64 & 0.44 & 0.63\\
+10.0 & 0.417 & 0.515 & 0.577 & 0.181 & 0.189 &  & 2.76 & 0.46 & 0.66\\
+10.5 & 0.438 & 0.583 & 0.601 & 0.204 & 0.216 &  & 3.00 & 0.50 & 0.70\\
+11.0 & 0.459 & 0.624 & 0.624 & 0.235 & 0.250 &  & 3.30 & 0.55 & 0.75\\
+11.5 & 0.479 & 0.654 & 0.645 & 0.283 & 0.298 &  & 3.60 & 0.60 & 0.79\\
+11.75 & 0.489 & 0.669 & 0.655 & 0.357 & 0.339 &  & 3.90 & 0.65 & 0.83\\
+12.0 & 0.500 & 0.682 & 0.664 & 0.663 & 0.500 &  & 4.20 & 0.70 & 0.86\\
+12.5 & 0.521 & 0.706 & 0.683 & 0.735 & 0.702 &  & 4.50 & 0.75 & 0.89\\
+13.0 & 0.542 & 0.727 & 0.701 & 0.772 & 0.751 &  & 4.80 & 0.80 & 0.91\\
+13.5 & 0.563 & 0.748 & 0.719 & 0.799 & 0.785 &  & 5.40 & 0.90 & 0.96\\
+14.0 & 0.583 & 0.767 & 0.736 & 0.820 & 0.811 &  & 6.00 & 1.0 & 1.00\\
+16.0 & 0.667 & 0.830 & 0.800 & 0.880 & 0.886 &  &  &  & \\
+20.0 & 0.833 & 0.926 & 0.906 & 0.952 & 0.957 &  &  &  & \\
+24.0 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 &  &  &  & \\
+\bottomrule
+\end{tabular*}
+\tabsource{\emph{Source:} U.~S. Dept.\ of Agriculture, Soil Conservation Service, 1973, 1986.}
+\end{minipage}
+\end{table}
+
+% Source PDF 474
+\origpage{462}%
+\subsection{Triangular Hyetograph Method}
+
+A triangle is a simple shape for a design hyetograph because once the design precipitation depth $P$ and a duration $T_d$ are known, the base length and height of the triangle are determined. Consider a triangular hyetograph as shown in Fig.~14.3.4. The base length is $T_d$ and the height $h$, so the total depth of precipitation in the hyetograph is given by $P=\frac12T_dh$, from which
+\begin{equation}
+h=\frac{2P}{T_d} \tag{14.3.1}
+\end{equation}
+\emph{A storm advancement coefficient $r$} is defined as the ratio of the time before the peak $t_a$ to the total duration:
+\begin{equation}
+r=\frac{t_a}{T_d} \tag{14.3.2}
+\end{equation}
+Then the recession time $t_b$ is given by
+\begin{equation}
+\begin{aligned}
+t_b&=T_d-t_a\\
+&=(1-r)T_d
+\end{aligned} \tag{14.3.3}
+\end{equation}
+A value for $r$ of 0.5 corresponds to the peak intensity occurring in the middle of the storm, while a value less than 0.5 will have the peak earlier and a value
+% Source PDF 475
+\origpage{463}%
+% Source PDF 476
+\origpage{464}%
+greater than 0.5 will have the peak later than the midpoint. A suitable value of $r$ is determined by computing the ratio of the peak intensity time to the storm duration for a series of storms of various durations. The mean of these ratios, weighted according to the duration of each event, is used for $r$. Values of $r$ reported in the literature are presented in Table~14.3.2, which shows that in many locations storms tend to be of the advanced type, with $r$ less than 0.5.
+
+\bookfig[tp]{14.3.2}{Soil Conservation Service 24-hour rainfall hyetographs. (\emph{Source}: U.~S. Dept.\ of Agriculture, Soil Conservation Service, 1986.)}
+
+\bookfig[tp]{14.3.3}{Location within the United States for application of the SCS 24-hour rainfall hyetographs. (\emph{Source}: U.~S. Dept.\ of Agriculture, Soil Conservation Service, 1986).}
+
+\bookfig[tp]{14.3.4}{Triangular design hyetographs. (\emph{a}) A general triangular design hyetograph. (\emph{b}) Triangular design hyetograph for a 5-year 15-minute storm in Urbana, Illinois (Example 14.3.1).}
+
+Yen and Chow (1980) analyzed 9869 storms at four locations: Urbana, Illinois; Boston, Massachusetts; Elizabeth City, New Jersey; and San Luis Obispo, California. Their analysis indicated that the triangular hyetographs for most heavy storms are nearly identical in shape, with only secondary effects from storm duration, measurement inaccuracies, and geographic location.
+
+\begin{example}{14.3.1}
+Determine the triangular hyetograph for the design of an urban storm sewer in Urbana, Illinois. The design return period is 5 years, and the design
+% Source PDF 477
+\origpage{465}%
+rainstorm duration has been set at 15 minutes. The storm advancement coefficient is $r=0.38$.
+
+\solution From Fig.~14.1.2, for precipitation at Urbana (in central Illinois), $P_{2,15}=0.88$ in, and $P_{100,15}=1.70$ in. The depth for a 5-year return period is given by Eq.~(14.1.2) with $a=0.674$ and $b=0.278$ from Table~14.1.1:
+\begin{align*}
+P_{5,15}&=0.674P_{2,15}+0.278P_{100,15}\\
+&=0.674\times0.88+0.278\times1.70\\
+&=1.07\text{ in}
+\end{align*}
+The peak intensity $h$ is calculated using (14.3.1) with $T_d=15$ min${}=0.25$ h:
+\[
+h=\frac{2P}{T_d}=\frac{2\times1.07}{0.25}=8.56\text{ in/h}
+\]
+The time $t_a$ to the peak intensity is calculated by (14.3.2):
+\[
+t_a=rT_d=0.38\times0.25=0.095\text{ h}=5.7\text{ min}
+\]
+The recession time $t_b$ is
+\[
+t_b=T_d-t_a=0.25-0.095=0.155\text{ h}=9.3\text{ min}
+\]
+The resulting design hyetograph is plotted in Fig.~14.3.4(\emph{b}). Values of precipitation intensity at regular intervals can be calculated and converted to precipitation depth for rainfall-runoff analysis for the storm sewer.
+\end{example}
+
+\begin{table}[tp]
+\begin{minipage}{.66\textwidth}
+\tabcap{14.3.2}{Values of the storm advancement coefficient $\boldsymbol{r}$ for various locations}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcl@{}}
+\toprule
+\textbf{Location} & $\boldsymbol{r}$ & \textbf{Reference}\\
+\midrule
+Baltimore & 0.399 & McPherson (1958)\\
+Chicago & 0.375 & Keifer and Chu (1957)\\
+Chicago & 0.294 & McPherson (1958)\\
+Cincinnati & 0.325 & Preul and Papadakis (1973)\\
+Cleveland & 0.375 & Havens and Emerson (1968)\\
+Gauhati, India & 0.416 & Bandyopadhyay (1972)\\
+Ontario & 0.480 & Marsalek (1978)\\
+Philadelphia & 0.414 & McPherson (1958)\\
+\bottomrule
+\end{tabular*}
+\tabsource{\emph{Source:} Wenzel, 1982, Copyright by the American Geophysical Union.}
+\end{minipage}
+\end{table}
+
+\section{Design Precipitation Hyetographs from IDF Relationships}
+
+In the hydrologic design methods developed many years ago, such as the rational method, only the peak discharge was used. There was no consideration of the time distribution of discharge (the discharge hydrograph) or the time distribution of precipitation (the precipitation hyetograph). However, more recently developed design methods, using unsteady flow analysis, require reliable prediction of the design hyetograph to obtain design hydrographs.\ednote{The scanned copy used for this edition lacks pages 466--492 of the book. The remainder of Sec.~14.4, Secs.~14.5 and 14.6, and the references and problems of Chapter~14 therefore could not be transcribed.}
