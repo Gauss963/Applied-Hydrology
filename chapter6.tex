@@ -1,0 +1,400 @@
+% Source PDF 187
+\chapter{Hydrologic Measurement}
+\origpage{175}%
+
+Hydrologic measurements are made to obtain data on hydrologic processes. These data are used to better understand these processes and as a direct input into hydrologic simulation models for design, analysis, and decision making. A rapid expansion of hydrologic data collection worldwide was fostered by the International Hydrologic Decade (1965--1974), and it has become a routine practice to store hydrologic data on computer files and to make the data available in a machine-readable form, such as on magnetic tapes or disks. These two developments, the expansion and computerization of hydrologic data, have made available to hydrologists a vast array of information, which permits studies of greater detail and precision than was formerly possible. Recent advances in electronics allow data to be measured and analyzed as the events occur, for purposes such as flood forecasting and flood warning. The purpose of this chapter is to review the sequence of steps involved in hydrologic measurement, from the observation of the process to the receipt of the data by the user.
+
+Hydrologic processes vary in space and time, and are random, or probabilistic, in character. Precipitation is the driving force of the land phase of the hydrologic cycle, and the random nature of precipitation means that prediction of the resulting hydrologic processes (e.g., surface flow, evaporation, and streamflow) at some future time is always subject to a degree of uncertainty that is large in comparison to prediction of the future behavior of soils or building structures, for example. These uncertainties create a requirement for hydrologic measurement to provide observed data at or near the location of interest so that conclusions can be drawn directly from on-site observations.
+
+% Source PDF 188
+\origpage{176}%
+\section{Hydrologic Measurement Sequence}
+
+Although hydrologic processes vary continuously in time and space, they are usually measured as \emph{point samples,} measurements made through time at a fixed location in space. For example, rainfall varies continuously in space over a watershed, but a rain gage measures the rainfall at a specific point in the watershed. The resulting data form a \emph{time series,} which may be subjected to statistical analysis.
+
+In recent years, some progress has been made in measuring \emph{distributed samples} over a line or area in space at a specific point in time. For example, estimates of winter snow cover are made by flying an aircraft over the snow field and measuring the radiation reflected from the snow. The resulting data form a \emph{space series.} Distributed samples are most often measured at some distance from the phenomenon being observed; this is termed \emph{remote sensing.} Whether the data are measured as a time series or as a space series, a similar sequence of steps is followed.
+
+The sequence of steps commonly followed for hydrologic measurement is shown in Fig.~6.1.1, beginning with the physical device which senses or reacts to the physical phenomenon and ending with the delivery of data to a user. These steps are now described.
+
+\bookfig{6.1.1}{The hydrologic measurement sequence.}
+
+1. \emph{Sensing.} A \emph{sensor} is an instrument that translates the level or intensity of the phenomenon into an observable signal. For example, a mercury thermometer senses temperature through the expansion or contraction of the volume of mercury within a thin tube; a \emph{storage rain gage} collects the incoming rainfall in a can or tube. Sensors may be \emph{direct} or \emph{indirect.}
+
+A direct sensor measures the phenomenon itself, as with the storage rain gage; an indirect sensor measures a variable related to the phenomenon, as with the mercury thermometer. Many hydrologic variables are measured indirectly, including streamflow, temperature, humidity, and radiation. Sensors for the major hydrologic variables are discussed in the subsequent sections of this chapter.
+
+2. \emph{Recording.} A recorder is a device or procedure for preserving the signal produced by the sensor. \emph{Manual recording} simply involves an observer taking readings off the sensor and tabulating them for future reference. Most of the available rainfall data are produced by observers who read the level in a storage rain gage each day at a fixed time (e.g., 9 \textsc{a.m.}). \emph{Automatic recording} requires a device which accepts the signal from the sensor and stores it on a paper chart or punched tape, or an electronic memory including magnetic disks or tapes. Paper records require a mechanical system of pulleys or levers to translate the motion of the sensor to the motion of a pen on a chart or a punching mechanism for a paper tape. Fig.~6.1.2 shows hydrologic paper chart and tape recorders in common use. Historically, charts were the first recorders widely used in hydrology; they are still used when there is a need to have a direct visual image of the record, but charts have a great disadvantage in that translation of the chart record into a computerized form is a tedious procedure, involving manually tracking the line on the chart and recording the points where it changes direction. By contrast, paper tape recorders can be directly read by a computer. Sixteen-track paper
+% Source PDF 189
+\origpage{177}%
+tapes are currently the most widespread form of automatic hydrologic recorders, but electronic storages are beginning to be adopted; their use can be expected to spread because of their convenience and because they need no mechanical system to translate the signal from sensor to recorder.
+
+\bookfigpart{6.1.2}{a}{Digital recorder for hydrologic data. The 16-track paper tape moves vertically behind the metal plate shown in the center of the picture. At predetermined intervals (usually every 15 minutes) the plate pushes the tape back against a set of needles, one for each track on the tape. The needles, in turn, are pushed back against the two rimmed wheels---if the needle hits one of the raised rims, it punches through the tape, if not, the tape is left blank. In this way, a pattern of holes emerges across the 16 tracks, 8 of which are used for recording the level of the phenomenon, and 8 for recording the time at which the punch was made. The rimmed disks, one for time and one for measurement level, rotate as time passes and the level of the phenomenon changes. (\emph{Source:} T. J. Buchanan, U.S. Geological Survey. First published as Fig.\ 3 in ``Techniques of water-resources investigations of the United States Geological Survey,'' Book 3, Chapter A6, U.S. Geological Survey, 1968.)}
+
+3. \emph{Transmission.} Transmission is the transfer of a record from a remote recording site to a central location. Transmission may be done routinely, such as by manually changing the chart or tape on a recorder at regular intervals (from one week to several months in duration) and carrying the records to the central location. A rapidly developing area of hydrology is \emph{real-time transmission} of data through microwave networks, satellites, or telephone lines. The recorder site is ``polled'' by the central location when data are needed; the recorder has the data already electronically stored and sends them back to the central location immediately. Microwave transmitters operate with relatively short-wavelength electromagnetic waves ($10^{-1}$ to $10^{-3}$~m) traveling directly over the land surface with the aid of repeater stations; satellite data transmission uses radio waves (1 to
+% Source PDF 190
+\origpage{178}%
+$10^4$~m in wavelength) reflected off a satellite whose position is fixed relative to the earth's surface. Microwave and satellite transmission of data are valuable for producing flood forecasts and for providing continuous access to remote recording sites which are difficult to reach by land travel.
+
+\bookfigpart{6.1.2}{b}{Paper chart recorder attached to a float for recording water level variation. Rises or falls in the float level move the pen horizontally, parallel to the front of the recorder case. The paper is driven toward the back of the case continuously at a slow rate, thereby allowing the pen to trace out a record of water level against time on the chart. (\emph{Source:} T. J. Buchanan, U.S. Geological Survey.)}
+
+4. \emph{Translation.} Translation is the conversion of a record from a field instrument form into a computerized record for permanent electronic storage. For example, translators are available which read 16-track hydrologic paper tape records and produce an electronic signal in a form readable by computers. Cassette readers and chart followers are other devices of this type.
+
+5. \emph{Editing.} Editing is the procedure of checking the records translated into the computer to correct any obvious errors which have occurred during any of
+% Source PDF 191
+\origpage{179}%
+the previous steps. Common errors include mistakes in the automatic timing of recorded measurements and information lost in transmission and translation, which is filled in by directly analyzing the record made at the recorder site.
+
+6. \emph{Storage.} Edited data are stored in a computerized data archive such as WATSTORE, operated by the U.S. Geological Survey, or TNRIS (Texas Natural Resource Information System). Such archives contain many millions of hydrologic data systematically compiled into files indexed by location and sequenced by the time of measurement.
+
+7. \emph{Retrieval.} Data are retrieved for users either in a machine-readable form, such as magnetic tape or diskette, or as a paper printout.
+
+\section{Measurement of Atmospheric Water}
+\subsection{Atmospheric Moisture}
+
+The measurement of moisture high in the atmosphere is made by means of a \emph{radiosonde,} which is a balloon filled with helium that is attached to a measuring
+% Source PDF 192
+\origpage{180}%
+device recording temperature, humidity, and air pressure. The balloon is released, and as it rises in the atmosphere, it sends the data back to a field tracking station. At the tracking station, the balloon is tracked by radar as it rises, and the wind speed at various elevations is thereby observed.
+
+The measurement of atmospheric moisture and climate parameters near the ground is accomplished at a \emph{climate station.} A climate station commonly contains, within a screened box, thermometers for measuring the maximum and minimum air temperatures each day, and a wet- and dry-bulb thermometer or \emph{hygrometer,} to measure humidity; nearby are located precipitation gages, and sometimes an \emph{evaporation pan} and an \emph{anemometer.} For detailed measurements of climate variables, special weather stations are installed at the testing site, and the data can be accumulated and sent by microwave to a central recording station as described previously. The measurement of radiation is accomplished with a device known as a \emph{radiometer,} which relies on the principle that a black body will have a temperature proportional to the amount of radiation it receives. By measuring this temperature, the intensity of the incident radiation can be deduced.
+
+\subsection{Rainfall}
+
+Rainfall is recorded by two types of gages: \emph{nonrecording gages} and \emph{recording gages.} A recording gage is a device that automatically records the depth of rainfall in intervals down to one minute in duration. Nonrecording gages are read manually at longer time intervals. Nonrecording gages generally consist of open receptacles with vertical sides, in which the depth of precipitation is measured by a graduated measuring cylinder or dipstick. The two types of nonrecording gages are \emph{standard gages} and \emph{storage gages.} Standard gages are ordinarily used for daily rainfall readings and consist of a collector above a funnel leading into a receiver. Rain gages for locations where only weekly or monthly readings are used are similar in design to the daily type but have a larger capacity receiver. Storage gages are used to measure rainfall over an entire season, usually in remote, sparsely inhabited areas. These rain gages consist of a collector above a funnel that leads into a storage area large enough for the season rainfall volume. Standard gages are the most widespread rainfall data measurement devices used in hydrology. Many thousands of these gages are read by voluntary observers, and their data are recorded by weather services.
+
+There are three types of recording rain gages in general use: the \emph{weighing type,} the \emph{float type,} and the \emph{tipping bucket type.} A weighing type rain gage continuously records the weight of the receiving can plus the accumulated rainfall by means of a spring mechanism or a system of balance weights (Fig.~6.2.1). These gages are designed to prevent excessive evaporation losses by the addition of oil or other evaporation-suppressing material to form a film over the surface. Weighing rain gages are useful in recording snow, hail, and mixtures of snow and rain.
+
+\bookfig{6.2.1}{Recording rain gage with the top removed. The gage records the weight of precipitation received through the circular opening, which is 4 inches in diameter. (\emph{Source:} L. A. Reed, U.S. Geological Survey. First published as Fig.\ 2 in USGS Water Supply Paper 1798-M, 1976.)}
+
+A float type rain gage has a chamber containing a float that rises vertically as the water level in the chamber rises. Vertical movement of the float is translated
+% Source PDF 193
+\origpage{181}%
+into movement of a pen on a chart. A device for siphoning the water out of the gage is used so that the total amount of rainfall falling can be collected.
+
+A tipping bucket type rain gage operates by means of a pair of buckets (Fig.~6.2.2). The rainfall first fills one bucket, which overbalances, directing the flow of water into the second bucket. The flip-flop motion of the tipping buckets is transmitted to the recording device and provides a measure of the rainfall intensity.
+
+\bookfig{6.2.2}{Tipping bucket rain gage. (\emph{Source:} Ministry of Works and Development, New Zealand.)}
+
+Whether a rain gage operates by the vertical rise of a float, the accumulation of weight, or the tipping of a bucket, the movement can be recorded. A drum or strip chart is rotated by a spring or electrically driven clock past a pen whose motion is linked to that of the float, weighing device, or tipping bucket system. The motion of the mechanism can also be converted into an electrical signal and
+% Source PDF 194
+\origpage{182}%
+transmitted to a distant receiver. Rain gages commonly have a windbreak device constructed around them in order to minimize the amount of distortion in the measurement of rainfall caused by the wind flow pattern around the gage.
+
+Radar can be used to observe the location and movement of areas of precipitation. Certain types of radar equipment can provide estimates of rainfall rates over areas within the range of the radar (World Meteorological Organization, 1981). Radar is sometimes used to get a visual image of the pattern of rainfall-producing thunderstorms and is particularly useful for tracking the movement of tornadoes. The introduction of color digital radar has made it possible to measure rainfall in distant thunderstorms with more precision than was formerly possible. The phenomenon upon which weather radar depends is the reflection of microwaves emitted by the radar transmitter by the droplets of water in the storm. The degree of reflection is related to the density of the droplets and therefore to the rainfall intensity.
+
+\subsection{Snowfall}
+
+Snowfall is recorded as part of precipitation in rain gages. In regions where there is a continuous snow cover, the measurement of the depth and density of this snow cover is important in predicting the runoff which will result when the snow cover melts. This is accomplished by means of surveyed \emph{snow courses,} which are sections of the snow cover whose depth is determined by means of gages that have been installed prior to the snowfall. The density of snow in the snowpack may be determined by boring a hole through the pack or into the pack and measuring the amount of liquid water obtained from the sample. Automated devices for measuring the weight of the snow above a certain point in the ground have been developed---these include \emph{snow pillows,} which measure the pressure of snow on a plastic pillow filled with a nonfreezing fluid.
+
+\subsection{Interception}
+
+The amount of precipitation captured by vegetation and trees is determined by comparing the precipitation in gages beneath the vegetation with that recorded nearby under the open sky. The precipitation detained by interception is dissipated as stem flow down the trunks of the trees and evaporation from the leaf surface. Stem flow may be measured by catch devices around tree trunks.
+
+\subsection{Evaporation}
+
+The most common method of measuring evaporation is by means of an evaporation pan. There are various types of evaporation pans; however, the most widely used are the U.S. Class A pan, the U.S.S.R. GGI-3000 pan, and the 20-m$^2$ tank (World Meteorological Organization, 1981). The Class A pan measures 25.4~cm (10~in) deep and 120.67~cm (4~ft) in diameter and is constructed of Monel metal or unpainted galvanized iron. The pan is placed on timber supports so that air
+% Source PDF 195
+\origpage{183}%
+circulates beneath it. The U.S.S.R. GGI-3000 pan is a 61.8-cm diameter tank with a conical base fabricated of galvanized sheet iron. The surface area is 0.3 m$^2$; the tank is 60~cm deep at the wall and 68.5~cm deep at the center. The tank is sunk in the ground with the rim projecting approximately 7.5~cm above ground level.
+
+In addition to the pan, several other instruments are used at evaporation stations: (1) an anemometer located 1 to 2 meters above the pan, for determining wind movement; (2) a nonrecording precipitation gage; (3) a thermometer to measure water temperature in the pan; and (4) a thermometer for air temperature, or a \emph{psychrometer} where temperature and humidity of the air are desired.
+
+By measuring the water level in the pan each day, the amount of evaporation which has occurred can be deduced after accounting for the precipitation during that day. The depth of the water in the pan is measured to the nearest hundredth of an inch by means of a hook gage or by adding the amount of water necessary to raise its level to a fixed point. The evaporation recorded in a pan is greater than that which would be recorded from the same area of water surface in a very large lake. Adjustment factors or pan coefficients have been determined to convert the data recorded in evaporation pans so that they correspond to the evaporation from large open water surfaces. Table~6.2.1 lists pan evaporation coefficients for various locations.
+
+\begin{table}[htbp]\centering
+\begin{minipage}{.56\textwidth}
+\tabcap{6.2.1}{Summary of pan coefficients (after Linsley, Kohler, and Paulhus, 1982)}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+& \textbf{Class A}\\
+\textbf{Location:} & \textbf{Pan Coefficient}\\
+\midrule
+Felt Lake, California & 0.77\\
+Ft.\ Collins, Colorado & 0.70\\
+Lake Colorado City, Texas & 0.72\\
+Lake Elsinora, California & 0.77\\
+Lake Hefner, Oklahoma & 0.69\\
+Lake Okeechobee, Florida & 0.81\\
+Red Bluff Res., Texas & 0.68\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{table}
+
+\subsection{Evapotranspiration}
+
+Evaporation from the land surface plus transpiration through the plant leaves, or evapotranspiration, may be measured by means of \emph{lysimeters.} A lysimeter is a tank of soil in which vegetation is planted that resembles the surrounding ground cover. The amount of evapotranspiration from the lysimeter is measured by means of a water balance of all moisture inputs and outputs. The precipitation on the lysimeter, the drainage through its bottom, and the changes in the soil moisture within the lysimeter are all measured. The amount of evapotranspiration is the amount necessary to complete the water balance.
+
+% Source PDF 196
+\origpage{184}%
+\section{Measurement of Surface Water}
+\subsection{Water Surface Elevation}
+
+Water surface elevation measurements include both peak levels (flood crest elevations) and the stage as a function of time. These measurements can be made manually or automatically. \emph{Crest stage gages} are used to obtain a record of flood crests at sites where recording gages are not installed. A crest stage gage consists of a wooden \emph{staff gage} or scale, situated inside a pipe that has small holes for the entry of water. A small amount of cork is placed in the pipe, floats as the water rises, and adheres to the staff or scale at the highest water level.
+
+Manual observations of water level are made using staff gages, which are graduated boards set in the water surface, or by means of sounding devices that signal the level at which they reach the water surface, such as a weight on a wire suspended from a bridge over the surface of a river.
+
+Automatic records of water levels are made at about 10,000 locations in the United States; the \emph{bubble gage} is the sensor most widely used [Fig.~6.3.1(\emph{a})]. A bubble gage senses the water level by bubbling a continuous stream of gas (usually carbon dioxide) into the water. The pressure required to continuously push the gas stream out beneath the water surface is a measure of the depth of the water over the nozzle of the bubble stream. This pressure is measured by a manometer in the recorder house [Fig.~6.3.1(\emph{b})]. Continuous records of water levels are maintained for the calculation of stream flow rates. The level of water in a stream at any time is referred to as the \emph{gage height.}
+
+\bookfigpart{6.3.1}{a}{Water level measurement using a bubble gage recorder. The water level is measured as the back pressure on the bubbling stream of gas by using a mercury manometer. (\emph{Source:} Rantz, et al., vol.\ 1, Fig.\ 31, p.\ 52, 1982.)}
+
+\bookfigpart{6.3.1}{b}{The mercury manometer used to measure the gas pressure in a water level recorder. As the water level and gas pressure change, an electric motor drives a pair of sensor wires up or down to follow the motion of the mercury surface. (\emph{Source:} G. N. Mesnier, US Geological Survey, USGS Water Supp.\ Pap.\ 1669-Z, Fig.\ 7, 1963.)}
+
+% Source PDF 197
+\origpage{185}%
+\subsection{Flow Velocity}
+
+The velocity of flow in a stream can be measured with a \emph{current meter.} Current meters are propeller devices placed in the flow, the speed with which the propeller rotates being proportional to the flow velocity (Fig.~6.3.2). The current meter can be hand-held in the flow in a small stream, suspended from a bridge or cable-way across a larger stream, or lowered from the bow of a boat (Fig.~6.3.3). The flow velocity varies with depth in a stream as shown in Fig.~6.3.4. Figure 6.3.5 shows \emph{isovels} (lines of equal velocity) for sections of the Kaskaskia River in Illinois. The velocity rises from 0 at the bed to a maximum near the surface, with an average value occurring at about 0.6 of the depth. It is a standard practice of the U.S. Geological Survey to measure velocity at 0.2 and 0.8 of the depth when the depth is more than 2~ft and to average the two velocities to determine the average velocity for the vertical section. For shallow rivers and near the banks on deeper rivers where the depths are less than 2~ft, velocity measurements are made at 0.6 depth. On some occasions, it is desired to know the travel time of flow from one location to another some distance away, perhaps several days flow
+% Source PDF 198 (Figs. 6.3.2 and 6.3.3)
+\origpage{186}%
+% Source PDF 199
+\origpage{187}%
+time. For these purposes a float is used which is carried along with the water at approximately its average velocity.
+
+\bookfig{6.3.2}{Current meters for measuring water velocity. The smaller one mounted on the base in the foreground is attached to a vertical rod and used when wading across a shallow stream. The larger one in the background is suspended on a wire and used for gaging a deeper river from a bridge or boat. Both meters work on the principle that the speed of rotation of the cups is proportional to the flow velocity. The operator attaches electrical wires to the two screws on the vertical shaft holding the cups. Each time the cups complete a rotation, a contact is closed inside the shaft and the operator hears a click in headphones to which the wires are attached. By counting the number of clicks in a fixed time interval (say 40 seconds), the velocity is determined. (\emph{Source:} T. J. Buchanan, U. S. Geological Survey. First published as Fig.\ 4 in ``Techniques of water-resources investigations of the United States Geological Survey,'' Book 3, Chapter A8, 1969.)}
+
+\bookfig{6.3.3}{Current meter suspended from bow of a boat. (\emph{Source:} Ministry of Works and Development, New Zealand).}
+
+\bookfig{6.3.4}{Typical vertical variation of the flow velocity in a stream. (\emph{Source:} Rantz, et al., vol.\ 1, Fig.\ 88, p.\ 133, 1982.)}
+
+Velocity measurements can also be made based upon electromagnetic sensing. The Velocity Modified Flow Measurement (VMFM) meter is a velocity-sensing instrument based upon such principles (Marsh-McBirney, 1979). The portable meter shown in Fig.~6.3.6 has a solid state electronics system housed in a small box, an electromagnetic sensor, and connecting cable. The sensor is placed on the same rod used for propeller-type current meters and the rod is hand held for making velocity measurements. When the sensor is immersed in flowing water, a magnetic field within the sensor is altered by the water flow, creating a voltage variation which is measured by electrodes imbedded in the sensor. The amplitude of the voltage variation is proportional to the water velocity. The voltage variation is transmitted through the cable to the electronic processor system, which automatically averages point velocity measurements made at different locations in a stream cross section. The sensor also monitors water depth using a bubble gage, and the processor integrates velocity and depth measurements to produce discharge data. This meter can also be used to measure flows in sewer pipes and in other types of open channels.
+
+\bookfig{6.3.5}{Velocity profiles for sections of the Kaskaskia River, Illinois. These profiles are based upon point velocity data which were converted to nondimensional velocities by dividing the point velocities by the average velocity of the section. The nondimensional velocities were used to draw the isovels (lines of equal velocity). The discharge for the isovels shown was 4000~cfs. (\emph{Source:} Bhowmik, 1979. Used with permission.)}
+
+\bookfig{6.3.6}{VMFM (Velocity Modified Flow Measurement) meter. (Courtesy of Marsh-McBirney, Inc., 1987. Used with permission.)}
+
+\subsection{Stream Flow Rate}
+
+Stream flow is not directly recorded, even though this variable is perhaps the most important in hydrologic studies. Instead, water level is recorded and stream flow is deduced by means of a \emph{rating curve} (Riggs, 1985). The rating curve is developed using a set of measurements of discharge and gage height in the stream, these measurements being made over a period of months or years so as to obtain an accurate relationship between the stream flow rate, or discharge, and the gage height at the gaging site.
+
+\runin{DISCHARGE COMPUTATION.} The discharge of a stream is calculated from measurements of velocity and depth. A marked line is stretched across the stream.
+% Source PDF 200
+\origpage{188}%
+At regular intervals along the line, the depth of the water is measured with a graduated rod or by lowering a weighted line from the surface to the stream bed, and the velocity is measured using a current meter. The discharge at a cross section of area $A$ is found by
+\[Q = \mathop{\iint}\limits_A\vect V\cdot\vect{dA} \tag{6.3.1}\]
+% Source PDF 201
+\origpage{189}%
+in which the integral is approximated by summing the incremental discharges calculated from each measurement $i$, $i = 1, 2, \ldots, n$, of velocity $V_i$ and depth $d_i$ (Fig.~6.3.7). The measurements represent average values over width $\Delta w_i$ of the stream, so the discharge is computed as
+\[Q = \sum_{i=1}^nV_id_i\Delta w_i \tag{6.3.2}\]
+
+\bookfig{6.3.7}{Computation of discharge from stream gaging data.}
+
+\begin{example}{6.3.1}
+At known distances from an initial point on the stream bank, the measured depth and velocity of a stream are shown in Table~6.3.1. Calculate the corresponding discharge at this location.
+
+% Source PDF 202
+\origpage{190}%
+\solution Each measurement represents the conditions up to halfway between this measurement and the adjacent measurements on either side. For example, the first three measurements were made 0, 12, and 32 feet from the initial point, and so $\Delta w_2 = [(32-12)/2]+[(12-0)/2] = 16.0$~ft. The corresponding area increment is $d_2\Delta w_2 = 3.1\times16.0 = 49.6$~ft$^2$, and the resulting discharge increment is $V_2d_2\Delta w_2 = 0.37\times49.6 = 18.4$~ft$^3$/s. The other incremental areas and discharges are similarly computed as shown in Table~6.3.1 and summed to yield discharge $Q = 3061$~ft$^3$/s, and total cross-sectional area $A = 1693$~ft$^2$. The average velocity at this cross section is $V = Q/A = 3061/1693 = 1.81$~ft/s.
+\end{example}
+
+\begin{table}[htbp]\centering
+\begin{minipage}{.86\textwidth}
+\tabcap{6.3.1}{Computation of discharge from stream gaging.}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+\multicolumn{1}{@{}l}{\textbf{Measure-}} & \multicolumn{1}{l}{\textbf{Distance}} & \multicolumn{1}{l}{\textbf{Width}} & \multicolumn{1}{l}{\textbf{Depth}} & \multicolumn{1}{l}{\textbf{Mean}} & \multicolumn{1}{l}{\textbf{Area}} & \multicolumn{1}{l@{}}{\textbf{Discharge}}\\
+\multicolumn{1}{@{}l}{\textbf{ment}} & \multicolumn{1}{l}{\textbf{from}} & & & \multicolumn{1}{l}{\textbf{velocity}}\\
+\multicolumn{1}{@{}l}{\textbf{number}} & \multicolumn{1}{l}{\textbf{initial}}\\
+& \multicolumn{1}{l}{\textbf{point}} & \multicolumn{1}{l}{$\Delta w$} & \multicolumn{1}{l}{$d$} & \multicolumn{1}{l}{$V$} & \multicolumn{1}{l}{$d\Delta w$} & \multicolumn{1}{l@{}}{$Vd\Delta w$}\\
+\multicolumn{1}{@{}l}{$i$} & \multicolumn{1}{l}{\textbf{(ft)}} & \multicolumn{1}{l}{\textbf{(ft)}} & \multicolumn{1}{l}{\textbf{(ft)}} & \multicolumn{1}{l}{\textbf{(ft/s)}} & \multicolumn{1}{l}{\textbf{(ft$^2$)}} & \multicolumn{1}{l@{}}{\textbf{(cfs)}}\\
+\midrule
+1 & 0 & 6.0 & 0.0 & 0.00 & 4.7 & 0.0\\
+2 & 12 & 16.0 & 3.1 & 0.37 & 49.6 & 18.4\\
+3 & 32 & 20.0 & 4.4 & 0.87 & 88.0 & 76.6\\
+4 & 52 & 20.0 & 4.6 & 1.09 & 92.0 & 100.3\\
+5 & 72 & 20.0 & 5.7 & 1.34 & 114.0 & 152.8\\
+6 & 92 & 20.0 & 4.5 & 0.71 & 90.0 & 63.9\\
+7 & 112 & 20.0 & 4.4 & 0.87 & 88.0 & 76.6\\
+8 & 132 & 20.0 & 5.4 & 1.42 & 108.0 & 153.4\\
+9 & 152 & 17.5 & 6.1 & 2.03 & 106.8 & 216.7\\
+10 & 167 & 15.0 & 5.8 & 2.22 & 87.0 & 193.1\\
+11 & 182 & 15.0 & 5.7 & 2.51 & 85.5 & 214.6\\
+12 & 197 & 15.0 & 5.1 & 3.06 & 76.5 & 234.1\\
+13 & 212 & 15.0 & 6.0 & 3.12 & 90.0 & 280.8\\
+14 & 227 & 15.0 & 6.5 & 2.96 & 97.5 & 288.6\\
+15 & 242 & 15.0 & 7.2 & 2.62 & 108.0 & 283.0\\
+16 & 257 & 15.0 & 7.2 & 2.04 & 108.0 & 220.3\\
+17 & 272 & 15.0 & 8.2 & 1.56 & 123.0 & 191.9\\
+18 & 287 & 15.0 & 5.5 & 2.04 & 82.5 & 168.3\\
+19 & 302 & 15.0 & 3.6 & 1.57 & 54.0 & 84.8\\
+20 & 317 & 11.5 & 3.2 & 1.18 & 36.8 & 43.4\\
+21 & 325 & 4.0 & 0.0 & 0.00 & 3.2 & 0.0\\
+\midrule
+\multicolumn{1}{@{}l}{Total} & & 325.0 & & & 1693.0 & 3061.4\\
+\bottomrule
+\end{tabular*}
+\tabsource{Data were provided by the U. S. Geological Survey from a gaging made on the Colorado River at Austin, October 5, 1983.}
+\end{minipage}
+\end{table}
+
+There are indirect methods of measuring stream flow not requiring the use of current meters or water level records. These include the \emph{dye gaging method} in which a known quantity of dye is injected into the flow at an upstream site and measured some distance downstream when it has become completely mixed in the water. By comparing the concentrations at the downstream site with the mass of
+% Source PDF 203
+\origpage{191}%
+the dye injected at the upstream site, the flow rate can be deduced. This method is particularly suitable for stony mountain streams, where the dye is mixed quickly and measurements by other methods are difficult.
+
+\runin{RATING CURVE.} The rating curve is constructed by plotting successive measurements of the discharge and gage height on a graph such as that shown in Fig.~6.3.8. The rating curve is then used to convert records of water level into flow rates. The rating curve must be checked periodically to ensure that the relationship between the discharge and gage height has remained constant; scouring of the stream bed or deposition of sediment in the stream can cause the rating curve to change so that the same recorded gage height produces a different discharge.
+
+\bookfig{6.3.8}{Rating curve and table for the Colorado River at Austin, Texas, as applicable from October 1974 to July 1982. (\emph{Source:} U. S. Geological Survey, Austin, Texas.)}
+
+The relationship between water level and the flow rate at a given site can be maintained consistently by constructing a special flow control device in the stream, such as a sharp crested weir or a flume.
+
+% Source PDF 204
+\origpage{192}%
+\section{Measurement of Subsurface Water}
+\subsection{Soil Moisture}
+
+The amount of moisture in the soil can be found by taking a sample of soil and oven drying it. By comparing the weight of the sample before and after the drying and measuring the volume of the sample, the moisture content of the soil can be determined. Some recording devices which record soil moisture directly in the field have been developed, particularly for irrigation studies. These include \emph{gypsum blocks} and \emph{neutron probes.} Neutron probes rely on the reflection of neutrons emitted from a probe device inserted in a hole in the ground by the moisture in the surrounding soil, the degree of reflection of the neutrons being proportional to the moisture content (Shaw, 1983).
+
+\subsection{Infiltration}
+
+Measurements of infiltration are made using a \emph{ring infiltrometer,} which is a metal ring approximately two feet in diameter that is driven into the soil; water is placed inside the ring and the level of the water is recorded at regular time intervals as it recedes. This permits the construction of the cumulative infiltration curve, and from this the infiltration rate as a function of time may be calculated. Sometimes a second ring is added outside the first, filled with water and maintained at a constant level so that the infiltration from the inner ring goes vertically down into the soil. In some cases, measurements of infiltration can be made by using tracers introduced at the surface of the soil and extracted from probes placed below the surface.
+
+\subsection{Ground Water}
+
+The level of water in the saturated flow or ground water zone is determined by means of observation wells. An observation well has a float device so that the vertical movement of water in the well is transmitted by means of a pulley system to the recorder house at the surface. Devices that drop a probe down the well on a wire to sense the water level can be used to obtain instantaneous measurements. The velocity of ground water flow can also be determined by tracers, including common salt. A quantity of the tracer is introduced at an upstream well, and the time for the pulse of tracer to reach a well somewhat downstream of the first is recorded. This is the \emph{actual velocity} and not the apparent or Darcy velocity. Such measurements also assist in determining the amount of dispersion of contaminants introduced into ground water.
+
+\section{Hydrologic Measurement Systems}
+\subsection{Urban Hydrology Monitoring Systems}
+
+Urban stormwater investigations require well-designed data collection systems and instrumentation, both for water quantity and water quality. Besides conventional
+% Source PDF 205
+\origpage{193}%
+stream gaging and precipitation measurement, elaborate instruments employing microprocessor technology are used to collect and record information at remote locations such as in underground storm drains.
+
+An instrumentation package called an \emph{urban hydrology monitoring system,} as used by the U. S. Geological Survey for urban stormwater investigations, is shown in Fig.~6.5.1 (Jennings, 1982). This system is designed to collect storm rainfall and runoff quantity and quality data. It was specifically designed for flow gaging in underground storm sewers using a flow constriction as the discharge control. The system is composed of five components: the system control unit, rain gages, atmospheric sampling, stage sensing, and water quality sampling.
+
+\bookfig{6.5.1}{Typical installation of a U. S. Geological Survey urban hydrology monitoring system (\emph{Source:} Jennings, 1982. Used with permission.)}
+
+The system control unit is a microprocessor that records data at a central site, controls an automatic water-sampling device, records rain gage readings via telephone lines, and continuously monitors the stage in the storm sewers. The
+% Source PDF 206
+\origpage{194}%
+control unit operates in a standby mode between storms, so that data are collected only if there is rainfall. The rain gage has an 8-in diameter orifice and a tipping bucket mechanism coupled to a mercury switch. The buckets are calibrated to tip after each 0.01~in of rainfall.
+
+The atmospheric sampler is used to collect samples of atmospheric constituents affecting water quality, as for acid rain studies. Two rectangular collectors are used, one for sampling rainfall and the other for dry deposition of dust and other constituents between rainfalls. Water quality samples are also taken from storm sewers using automatic pump samplers. The samples are stored in a freezer which maintains the water temperature at approximately 5\dC.
+
+\subsection{Real-time Data Collection Systems for River-Lake Systems}
+
+Real-time data collection and transmission can be used for flood forecasting on large river-lake systems covering thousands of square miles, as shown in Fig.~6.5.2 for the lower Colorado River in central Texas. The data collection system used there is called a Hydrometeorological Data Acquisition System (Hydromet, EG\&G Washington Analytical Services Center, Inc., 1981) and is used to provide information for a flood forecasting model (Section 15.5). This information is of two types: (a) the water surface elevations at various locations throughout the river-lake system, and (b) rainfall from a rain gage network for the ungaged drainage areas around the lakes. The Hydromet system consists of (a) remote terminal unit (RTU) hydrometeorological data acquisition stations installed at U.S. Geological Survey river gage sites, (b) microwave terminal unit (MTU) microwave-to-UHF radio interface units located at microwave repeater sites, which convert radio signals to microwave signals, and (c) a central control station located at the operations control center in Austin, Texas, which receives its information from the microwave repeating stations. The system is designed to automatically acquire river level and meteorological data from each RTU; telemeter this data on request to the central station via the UHF/microwave radio system; determine the flow rate at each site by using rating tables stored in the central system memory; format and output the data for each site; and maintain a historical file of data for each site which may be accessed by the local operator, a computer, or a remote dial-up telephone line terminal. The system also functions as a self-reporting flood alarm network.
+
+% Source PDF 207
+\origpage{195}%
+\bookfig{6.5.2}{Real-time data transmission network on the lower Colorado River, Texas. Water level and rainfall data are automatically transmitted to the control center in Austin every 3 hours to guide releases from the dams. During floods data are updated every 15 minutes.}
+
+\subsection{Flood Early Warning System for Urban Areas}
+
+Because of the potential for severe flash flooding and consequent loss of life in many urban areas throughout the world, \emph{flood early warning systems} have been constructed and implemented. Flood early warning systems (Fig.~6.5.3) are real-time event reporting systems that consist of remote gaging sites with radio repeater sites to transmit information to a base station. The overall system is used to collect, transport, and analyze data, and make a flood forecast in order to maximize the warning time to occupants in the flood plain. Such systems have
+% Source PDF 208
+\origpage{196}%
+been installed in Austin and Houston, Texas, and elsewhere (Sierra/Misco, Inc., 1986).
+
+\bookfig{6.5.3}{Example of a flood early warning system for urban areas.}
+
+The remote stations (Fig.~6.5.4) each have a tipping bucket rain gage, which generates a digital input to a transmitter whenever 1~mm of rainfall drains through the funnel assembly. A transmission to the base station is made for each tip of the bucket. The rain gage is completely self-contained, consisting of a cylindrical stand pipe housing for the rain gage, antenna mount, battery, and electronics.
+
+\bookfig{6.5.4}{Remote station combining precipitation and stream gages. (Courtesy of Sierra/Misco, Inc., 1986. Used with permission.)}
+
+Some remote stations have both rainfall and streamflow gages. The remote stations can include a stilling well or a pressure transducer water level sensor similar to the one illustrated in Fig.~6.5.5. The pressure transducer measures changes of the water level above the pressure sensor's orifice. The electronic differential pressure transducer automatically compensates for temperature and barometric pressure changes with a one percent accuracy over the measured range.
+% Source PDF 209
+\origpage{197}%
+Automatic repeater stations, located between the remote stations and the base station, receive data from the remote stations, check the data for validity, and transmit the data to the base station.
+
+\bookfig{6.5.5}{Self-reporting rain and water level gage on the Navidad River, Texas. (Courtesy of Sierra/Misco, Inc., 1986. Used with permission.)}
+
+Incoming radio signals are transformed from radio analog form to digital format and are forwarded to the base station computer through a communications
+% Source PDF 210
+\origpage{198}%
+port. After data quality checks are made, the data are formatted and filed on either hard or floppy disk media. Once the data filing is complete, the information can be displayed or saved for analysis.
+
+The base station has data management software which can handle up to 700 sensors with enough on-line storage to store three years of rainfall data. It can cover 12 separate river systems with up to 25 forecast points possible in each; each forecast point can receive inflow from up to 10 different sources. Different future rainfall scenarios can be input for each individual forecast point, and optional features can be added to control pumps, gates, wall maps, remote alarms, and voice synthesized warnings (Sierra/Misco, Inc., 1986).
+
+\section{Measurement of Physiographic Characteristics}
+
+In hydrologic studies in which gaged data are sometimes not available, for example in rainfall-runoff analysis, runoff characteristics are estimated from physiographic characteristics. Watershed physiographic information can be obtained from maps describing land use, soils maps, geologic maps, topographic maps, and aerial photography. A typical inventory of physiographic characteristics is the following list of 22 factors compiled for the USGS-EPA National Urban Studies Program (Jennings, 1982):
+\begin{enumerate}
+\item Total drainage area in square miles (excluding noncontributing areas).
+\item Impervious area as a percentage of drainage area.
+\item Effective impervious area as a percentage of drainage area. Only impervious surfaces connected directly to a sewer pipe or other stormwater conveyance are included.
+\item Average basin slope, in feet per mile, determined from an average of terrain slopes at 50 or more equispaced points using the best available topographic map.
+\item Main conveyance slope, in feet per mile, measured at points 10 and 85 percent of the distance from the gaging station to the drainage divide along the main conveyance channel.
+\item Permeability of the A horizon of the soil profile, in inches per hour.
+\item Soil moisture capacity average over the A, B, and C soil horizons, in inches of water per inch of soil.
+\item Soil water pH in the A horizon.
+\item Hydrologic soil group (A, B, C, or D) according to the U.S. Soil Conservation Service methodology.
+\item Population density in persons per square mile.
+\item Street density, in lane miles per square mile (approximately 12-ft lanes).
+\item Land use of the basins as a percentage of drainage area including: (a) rural and pasture, (b) agricultural, (c) low-density residential ($\frac12$ to 2 acres per dwelling), (d) medium-density residential (3 to 8 dwellings per acre),
+% Source PDF 211
+\origpage{199}%
+(e) high-density residential (9 or more dwellings per acre), (f) commercial, (g) industrial, (h) under construction (bare surface), (i) vacant land, (j) wetland, and (k) parkland.
+\item Detention storage, in acre-feet of storage.
+\item Percent of watershed upstream from detention storage.
+\item Percent of area drained by a storm sewer system.
+\item Percent of streets with ditch and gutter drainage.
+\item Percent of streets with ditch and swale drainage.
+\item Mean annual precipitation, in inches (long term).
+\item Ten-year frequency, one-hour duration, rainfall intensity, in inches per hour (long term).
+\item Mean annual loads of water quality constituents in runoff, in pounds per acre.
+\item Mean annual loads of constituents in precipitation, in pounds per acre.
+\item Mean annual loads of constituents in dry deposition, in pounds per acre.
+\end{enumerate}
+\noindent These data are employed in modeling the water quantity and quality characteristics of urban watersheds so that the conclusions drawn from field studies can be extended to other locations.
+
+\backsection{References}
+\begin{references}
+\item Bhowmik, N., Hydraulics of flow in the Kaskaskia River, Illinois, \emph{Report of Investigation 91,} Illinois State Water Survey, Urbana, Ill., 1979.
+\item EG\&G Washington Analytical Services Center, Inc., \emph{Lower Colorado River Authority Software User's Manual,} Albuquerque, N. Mex., December 1981.
+\item Jennings, M. E., Data collection and instrumentation, in \emph{Urban Stormwater Hydrology,} ed.\ by D. F. Kibler, Water Resources Monograph 7, American Geophysical Union, pp.\ 189--217, Washington, D.C., 1982.
+\item Linsley, R. K., M. A. Kohler, and J. L. H. Paulhus, \emph{Hydrology for Engineers,} McGraw-Hill, New York, 1982.
+\item Marsh-McBirney, Inc., The UMFM flowmeter, Product brochure, Gaithersburg, Md., 1979.
+\item Rantz, S. E., et al., Measurement and computation of streamflow, vol.\ 1, Measurement of stage and discharge, \emph{Water Supply Paper 2175,} U. S. Geological Survey, 1982.
+\item Riggs, H. C., \emph{Streamflow Characteristics,} Elsevier, Amsterdam, Holland, 1985.
+\item Shaw, E. M., \emph{Hydrology in Practice,} Van Nostrand Reinhold (UK), Wokingham, England, 1983.
+\item Sierra/Misco, Inc., Flood early warning system for city of Austin, Texas; Berkeley, Calif., 1986.
+\item U. S. Geological Survey, \emph{National Handbook of Recommended Methods for Water-data Acquisition,} Office of Water Data Coordination, U. S. Geological Survey, Reston, Va., 1977.
+\item World Meteorological Organization, \emph{Guide to Hydrological Practices,} vol.\ 1: \emph{Data Acquisition and Processing,} Report no.\ 168, Geneva, Switzerland, 4th ed., 1981.
+\end{references}
+
+\begin{problems}
+\prob{6.3.1} A discharge measurement made on the Colorado River at Austin, Texas, on June 11, 1981, yielded the following results. Calculate the discharge in ft$^3$/s.
+% Source PDF 212
+\origpage{200}%
+\par\smallskip{\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l*{9}{r}@{}}
+\toprule
+\textbf{Distance from bank (ft)} & 0 & 30 & 60 & 80 & 100 & 120 & 140 & 160\\
+\textbf{Depth (ft)} & 0 & 18.5 & 21.5 & 22.5 & 23.0 & 22.5 & 22.5 & 22.0\\
+\textbf{Velocity (ft/s)} & 0 & 0.55 & 1.70 & 3.00 & 3.06 & 2.91 & 3.20 & 3.36\\
+\midrule
+\textbf{Distance} & 180 & 200 & 220 & 240 & 260 & 280 & 300 & 320 & 340\\
+\textbf{Depth} & 22.0 & 23.0 & 22.0 & 22.5 & 23.0 & 22.8 & 21.5 & 19.2 & 18.0\\
+\textbf{Velocity} & 3.44 & 2.70 & 2.61 & 2.15 & 1.94 & 1.67 & 1.44 & 1.54 & 0.81\\
+\midrule
+\textbf{Distance} & 360 & 380 & 410 & 450 & 470 & 520 & 570 & 615\\
+\textbf{Depth} & 14.7 & 12.0 & 11.4 & 9.0 & 5.0 & 2.6 & 1.3 & 0\\
+\textbf{Velocity} & 1.10 & 1.52 & 1.02 & 0.60 & 0.40 & 0.33 & 0.29 & 0\\
+\bottomrule
+\end{tabular}}\par\smallskip
+\prob{6.3.2} Plot a graph of velocity vs.\ distance from the bank for the data given in Prob.~6.3.1. Plot a graph of velocity vs.\ depth of flow.
+\prob{6.3.3} The observed gage height during a discharge measurement of the Colorado River at Austin is 11.25~ft. If the measured discharge was 9730~ft$^3$/s, calculate the percent difference between the discharge given by the rating curve (Fig.~6.3.8) and that obtained in this discharge measurement.
+\prob{6.3.4} The bed slope of the Colorado River at Austin is 0.03 percent. Determine, for the data given in Example~6.3.1, what value of Manning's $n$ would yield the observed discharge for the data shown.
+\prob{6.3.5} A discharge measurement on the Colorado River at Austin, Texas, on June 16, 1981, yielded the following results. Calculate the discharge in ft$^3$/s.
+\par\smallskip{\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l*{8}{r}@{}}
+\toprule
+\textbf{Distance from bank (ft)} & 0 & 35 & 55 & 75 & 95 & 115 & 135 & 155\\
+\textbf{Depth (ft)} & 0 & 18.0 & 19.0 & 21.0 & 20.5 & 18.5 & 18.2 & 19.5\\
+\textbf{Velocity (ft/s)} & 0 & 0.60 & 2.00 & 3.22 & 3.64 & 3.74 & 4.42 & 3.49\\
+\midrule
+\textbf{Distance} & 175 & 195 & 215 & 235 & 255 & 275 & 295\\
+\textbf{Depth} & 20.0 & 21.5 & 21.5 & 21.5 & 22.0 & 21.5 & 20.5\\
+\textbf{Velocity} & 5.02 & 4.75 & 4.92 & 4.44 & 3.94 & 2.93 & 2.80\\
+\midrule
+\textbf{Distance} & 325 & 355 & 385 & 425 & 465 & 525 & 575\\
+\textbf{Depth} & 17.0 & 13.5 & 10.6 & 9.0 & 6.1 & 2.0 & 0\\
+\textbf{Velocity} & 2.80 & 1.52 & 1.72 & 0.95 & 0.50 & 0.39 & 0\\
+\bottomrule
+\end{tabular}}\par\smallskip
+\prob{6.3.6} If the bed slope is 0.0003, determine the value of Manning's $n$ that would yield the same discharge as the value you found in Problem~6.3.5.
+\prob{6.3.7} The observed gage height for the discharge measurement in Prob.~6.3.5 was 19.70 ft above datum. The rating curve at this site is shown in Fig.~6.3.8. Calculate the percent difference between the discharge found from the rating curve for this gage height and the value found in Prob.~6.3.5.
+\end{problems}

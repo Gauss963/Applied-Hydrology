@@ -235,9 +235,9 @@ In the previous section, the rate of abstractions from rainfall was determined b
 The basic principles used for determining ponding time under constant rainfall intensity in Sec.~4.4 are also employed here: in the absence of ponding, cumulative infiltration is calculated from cumulative rainfall; the potential infiltration rate at a given time is calculated from the cumulative infiltration at that time; and ponding has occurred when the potential infiltration rate is less than or equal to the rainfall intensity.
 
 % Source PDF 153
-\begin{landscape}
+\afterpage{\begin{landscape}
 \origpage{141}%
-\begin{table}[p]
+\begin{table}[H]
 \tabcap{5.4.1}{Equations for calculating infiltration at and following ponding}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
 \toprule
@@ -254,7 +254,7 @@ The basic principles used for determining ponding time under constant rainfall i
 \bottomrule
 \end{tabular*}
 \end{table}
-\end{landscape}
+\end{landscape}}
 
 % Source PDF 154
 \origpage{142}%
@@ -819,50 +819,6 @@ For a rectangular channel $A = B_wy$ and $R = B_wy/(B_w+2y)$ where $B_w$ is the 
 Values for the \emph{channel shape function} $[(2/3R)(dR/dy)+(1/A)(dA/dy)]$ for other cross sections are given in Table~5.6.1.
 
 % Source PDF 174
-\begin{landscape}
-\origpage{162}%
-\begin{table}[p]
-\tabcap{5.6.1}{Geometric functions for channel elements}
-\small
-\tikzset{sec/.style={x=.0245cm,y=-.0245cm,baseline=(current bounding box.center),every node/.style={font=\footnotesize,inner sep=1pt}}}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
-\toprule
-\textbf{Section:} & Rectangle & Trapezoid & Triangle & Circle\\[1ex]
-& \begin{tikzpicture}[sec]
-\fill[BodyBlue!12] (250,178) rectangle (332,228); \draw[profile] (250,160)--(250,228)--(332,228)--(332,160); \draw[BodyBlue] (250,178)--(332,178); \pic at (318,178) {water level};
-\draw[thin] (250,232)--(250,250) (332,232)--(332,250) (336,178)--(352,178) (336,228)--(352,228);
-\draw[<->] (251,164)--(331,164) node[midway,fill=white] {$B$}; \draw[<->] (251,241)--(331,241) node[midway,fill=white] {$B_w$}; \draw[<->] (346,179)--(346,227) node[midway,fill=white] {$y$};
-\end{tikzpicture}
-& \begin{tikzpicture}[sec]
-\fill[BodyBlue!12] (529,192)--(551,237)--(615,237)--(632,192)--cycle; \draw[profile] (523,179)--(551,237)--(615,237)--(638,179); \draw[BodyBlue] (529,192)--(632,192); \pic at (561,192) {water level};
-\draw (536,206)--(536,223)--(544.5,223) node[midway,below] {$z$}; \node at (529,214) {1}; \draw (627,206)--(627,223)--(620,223) node[midway,below] {$z$}; \node at (634,214) {1};
-\draw[thin] (551,241)--(551,262) (615,241)--(615,262) (642,192)--(658,192) (642,237)--(658,237) (531,172)--(531,186) (633,172)--(633,186);
-\draw[<->] (532,176)--(632,176) node[midway,fill=white] {$B$}; \draw[<->] (552,253)--(614,253) node[midway,fill=white] {$B_w$}; \draw[<->] (651,193)--(651,236) node[midway,fill=white] {$y$};
-\end{tikzpicture}
-& \begin{tikzpicture}[sec]
-\fill[BodyBlue!12] (829,192)--(880,261)--(933,192)--cycle; \draw[profile] (810,168)--(880,261)--(951,168); \draw[BodyBlue] (829,192)--(933,192); \pic at (853,192) {water level};
-\draw (843,212)--(843,245)--(867,245) node[midway,below] {$z$}; \node at (836,228) {1}; \draw (917,212)--(917,245)--(893,245) node[midway,below] {$z$}; \node at (924,228) {1};
-\draw[thin] (829,170)--(829,186) (933,170)--(933,186) (937,192)--(952,192) (890,261)--(952,261); \draw[<->] (830,179)--(932,179) node[midway,fill=white] {$B$}; \draw[<->] (944,193)--(944,260) node[midway,fill=white] {$y$};
-\end{tikzpicture}
-& \begin{tikzpicture}[sec]
-\begin{scope}\clip (1101,214) circle[radius=48]; \fill[BodyBlue!12] (1050,194) rectangle (1152,264);\end{scope}
-\draw[profile] (1101,214) circle[radius=48]; \draw[BodyBlue] (1057.4,194)--(1144.6,194); \pic at (1100,194) {water level};
-\draw[dashed] (1057.4,194)--(1101,214)--(1144.6,194); \draw[<->] ($(1101,214)+(155:0.6)$) arc[start angle=155,end angle=385,radius=.6]; \node[fill=BodyBlue!12] at (1101,238) {$\theta$};
-\draw[thin] (1057.4,150)--(1057.4,190) (1144.6,150)--(1144.6,190) (1034,166)--(1095,166) (1034,262)--(1095,262) (1148,194)--(1167,194) (1107,262)--(1167,262);
-\draw[<->] (1058,156)--(1144,156) node[midway,fill=white] {$B$}; \draw[<->] (1040,167)--(1040,261) node[midway,fill=white] {$d_o$}; \draw[<->] (1159,195)--(1159,261) node[midway,fill=white] {$y$};
-\end{tikzpicture}\\[1ex]
-\midrule
-Area $A$ & $B_wy$ & $(B_w+zy)y$ & $zy^2$ & $\dfrac18(\theta-\sin\theta)d_o^2$\\[2.2ex]
-\begin{tabular}{@{}l@{}}Wetted\\perimeter $P$\end{tabular} & $B_w+2y$ & $B_w+2y\sqrt{1+z^2}$ & $2y\sqrt{1+z^2}$ & $\dfrac12\theta d_o$\\[2.6ex]
-\begin{tabular}{@{}l@{}}Hydraulic\\radius $R$\end{tabular} & $\dfrac{B_wy}{B_w+2y}$ & $\dfrac{(B_w+zy)y}{B_w+2y\sqrt{1+z^2}}$ & $\dfrac{zy}{2\sqrt{1+z^2}}$ & $\dfrac14\left(1-\dfrac{\sin\theta}{\theta}\right)d_o$\\[3.4ex]
-\begin{tabular}{@{}l@{}}Top\\width $B$\end{tabular} & $B_w$ & $B_w+2zy$ & $2zy$ & $\left[\sin\left(\dfrac\theta2\right)\right]d_o$ or $2\sqrt{y(d_o-y)}$\\[3.4ex]
-$\dfrac{2\,dR}{3R\,dy}+\dfrac{1\,dA}{A\,dy}$ & $\dfrac{5B_w+6y}{3y(B_w+2y)}$ & $\dfrac{(B_w+2zy)(5B_w+6y\sqrt{1+z^2})+4zy^2\sqrt{1+z^2}}{3y(B_w+zy)(B_w+2y\sqrt{1+z^2})}$ & $\dfrac{8}{3y}$ & $\dfrac{4(2\sin\theta+3\theta-5\theta\cos\theta)}{3d_o\theta(\theta-\sin\theta)\sin(\theta/2)}$\\[2.6ex]
-&&&& where $\theta = 2\cos^{-1}\left(1-\dfrac{2y}{d_o}\right)$\\[1ex]
-\bottomrule
-\end{tabular*}
-\tabsource{\emph{Source:} Chow, V. T., \emph{Open-Channel Hydraulics}, McGraw-Hill, New York, 1959, Table 2.1, p.\ 21 (with additions).}
-\end{table}
-\end{landscape}
 
 % Source PDF 175
 \origpage{163}%
@@ -918,6 +874,7 @@ The examples in this section have assumed steady flow on the watershed. In reali
 
 \bookfig{5.6.4}{Dimensionless hydrograph of overland flow. The steady flow $q_e$ is attained at time of equilibrium $t_e$. (After Izzard, 1946.)}
 
+
 \section{Travel Time}
 
 The travel time of flow from one point on a watershed to another can be deduced from the flow distance and velocity. If two points on a stream are a distance $L$ apart and the velocity along the path connecting them is $v(l)$, where $l$ is distance along the path, then the travel time $t$ is given by
@@ -956,6 +913,51 @@ Concentrated**\\
 **These values vary with the channel size and other conditions. Where possible, more accurate determinations should be made for particular conditions by the Manning channel formula for velocity.\par
 (\emph{Source}: Drainage Manual, Texas Highway Department, Table VII, p.\ II-28, 1970.)}
 \end{table}
+
+\afterpage{\begin{landscape}
+\origpage{162}%
+\begin{table}[H]
+\tabcap{5.6.1}{Geometric functions for channel elements}
+\small
+\tikzset{sec/.style={x=.0245cm,y=-.0245cm,baseline=(current bounding box.center),every node/.style={font=\footnotesize,inner sep=1pt}}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+\textbf{Section:} & Rectangle & Trapezoid & Triangle & Circle\\[1ex]
+& \begin{tikzpicture}[sec]
+\fill[BodyBlue!12] (250,178) rectangle (332,228); \draw[profile] (250,160)--(250,228)--(332,228)--(332,160); \draw[BodyBlue] (250,178)--(332,178); \pic at (318,178) {water level};
+\draw[thin] (250,232)--(250,250) (332,232)--(332,250) (336,178)--(352,178) (336,228)--(352,228);
+\draw[<->] (251,164)--(331,164) node[midway,fill=white] {$B$}; \draw[<->] (251,241)--(331,241) node[midway,fill=white] {$B_w$}; \draw[<->] (346,179)--(346,227) node[midway,fill=white] {$y$};
+\end{tikzpicture}
+& \begin{tikzpicture}[sec]
+\fill[BodyBlue!12] (529,192)--(551,237)--(615,237)--(632,192)--cycle; \draw[profile] (523,179)--(551,237)--(615,237)--(638,179); \draw[BodyBlue] (529,192)--(632,192); \pic at (561,192) {water level};
+\draw (536,206)--(536,223)--(544.5,223) node[midway,below] {$z$}; \node at (529,214) {1}; \draw (627,206)--(627,223)--(620,223) node[midway,below] {$z$}; \node at (634,214) {1};
+\draw[thin] (551,241)--(551,262) (615,241)--(615,262) (642,192)--(658,192) (642,237)--(658,237) (531,172)--(531,186) (633,172)--(633,186);
+\draw[<->] (532,176)--(632,176) node[midway,fill=white] {$B$}; \draw[<->] (552,253)--(614,253) node[midway,fill=white] {$B_w$}; \draw[<->] (651,193)--(651,236) node[midway,fill=white] {$y$};
+\end{tikzpicture}
+& \begin{tikzpicture}[sec]
+\fill[BodyBlue!12] (829,192)--(880,261)--(933,192)--cycle; \draw[profile] (810,168)--(880,261)--(951,168); \draw[BodyBlue] (829,192)--(933,192); \pic at (853,192) {water level};
+\draw (843,212)--(843,245)--(867,245) node[midway,below] {$z$}; \node at (836,228) {1}; \draw (917,212)--(917,245)--(893,245) node[midway,below] {$z$}; \node at (924,228) {1};
+\draw[thin] (829,170)--(829,186) (933,170)--(933,186) (937,192)--(952,192) (890,261)--(952,261); \draw[<->] (830,179)--(932,179) node[midway,fill=white] {$B$}; \draw[<->] (944,193)--(944,260) node[midway,fill=white] {$y$};
+\end{tikzpicture}
+& \begin{tikzpicture}[sec]
+\begin{scope}\clip (1101,214) circle[radius=48]; \fill[BodyBlue!12] (1050,194) rectangle (1152,264);\end{scope}
+\draw[profile] (1101,214) circle[radius=48]; \draw[BodyBlue] (1057.4,194)--(1144.6,194); \pic at (1100,194) {water level};
+\draw[dashed] (1057.4,194)--(1101,214)--(1144.6,194); \draw[<->] ($(1101,214)+(155:0.6)$) arc[start angle=155,end angle=385,radius=.6]; \node[fill=BodyBlue!12] at (1101,238) {$\theta$};
+\draw[thin] (1057.4,150)--(1057.4,190) (1144.6,150)--(1144.6,190) (1034,166)--(1095,166) (1034,262)--(1095,262) (1148,194)--(1167,194) (1107,262)--(1167,262);
+\draw[<->] (1058,156)--(1144,156) node[midway,fill=white] {$B$}; \draw[<->] (1040,167)--(1040,261) node[midway,fill=white] {$d_o$}; \draw[<->] (1159,195)--(1159,261) node[midway,fill=white] {$y$};
+\end{tikzpicture}\\[1ex]
+\midrule
+Area $A$ & $B_wy$ & $(B_w+zy)y$ & $zy^2$ & $\dfrac18(\theta-\sin\theta)d_o^2$\\[2.2ex]
+\begin{tabular}{@{}l@{}}Wetted\\perimeter $P$\end{tabular} & $B_w+2y$ & $B_w+2y\sqrt{1+z^2}$ & $2y\sqrt{1+z^2}$ & $\dfrac12\theta d_o$\\[2.6ex]
+\begin{tabular}{@{}l@{}}Hydraulic\\radius $R$\end{tabular} & $\dfrac{B_wy}{B_w+2y}$ & $\dfrac{(B_w+zy)y}{B_w+2y\sqrt{1+z^2}}$ & $\dfrac{zy}{2\sqrt{1+z^2}}$ & $\dfrac14\left(1-\dfrac{\sin\theta}{\theta}\right)d_o$\\[3.4ex]
+\begin{tabular}{@{}l@{}}Top\\width $B$\end{tabular} & $B_w$ & $B_w+2zy$ & $2zy$ & $\left[\sin\left(\dfrac\theta2\right)\right]d_o$ or $2\sqrt{y(d_o-y)}$\\[3.4ex]
+$\dfrac{2\,dR}{3R\,dy}+\dfrac{1\,dA}{A\,dy}$ & $\dfrac{5B_w+6y}{3y(B_w+2y)}$ & $\dfrac{(B_w+2zy)(5B_w+6y\sqrt{1+z^2})+4zy^2\sqrt{1+z^2}}{3y(B_w+zy)(B_w+2y\sqrt{1+z^2})}$ & $\dfrac{8}{3y}$ & $\dfrac{4(2\sin\theta+3\theta-5\theta\cos\theta)}{3d_o\theta(\theta-\sin\theta)\sin(\theta/2)}$\\[2.6ex]
+&&&& where $\theta = 2\cos^{-1}\left(1-\dfrac{2y}{d_o}\right)$\\[1ex]
+\bottomrule
+\end{tabular*}
+\tabsource{\emph{Source:} Chow, V. T., \emph{Open-Channel Hydraulics}, McGraw-Hill, New York, 1959, Table 2.1, p.\ 21 (with additions).}
+\end{table}
+\end{landscape}}
 
 Because of the travel time to the watershed outlet, only part of the watershed may be contributing to surface water flow at any time $t$ after precipitation begins. The growth of the contributing area may be visualized as in Fig.~5.7.1. If rainfall of constant intensity begins and continues indefinitely, then the area bounded by the dashed line labeled $t_1$ will contribute to streamflow at the watershed outlet after time $t_1$; likewise, the area bounded by the line labeled $t_2$ will contribute to
 % Source PDF 178

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[px=.0225,every node/.style={font=\footnotesize}]
+\fill[BodyBlue!12] (74,370)--(158,370)--(150,382)--(128,382)--(128,397) .. controls (110,410) and (90,416) .. (74,416)--cycle; \draw[SoilTan!80!black,semithick] (74,416) .. controls (95,416) and (108,406) .. (128,400);
+\draw[BodyBlue,line width=1pt] (74,370)--(160,370); \pic at (84,370) {water level};
+\draw[SoilTan!80!black,line width=1.5pt] (152,382) .. controls (180,345) and (240,290) .. (361,280) (506,280) .. controls (535,276) and (550,272) .. (573,271);
+\draw[semithick,fill=white] (128,384)--(165,381)--(165,388)--(129,391)--cycle (128,402)--(165,396)--(165,437)--(128,437)--cycle; \foreach \p in {(112,377),(118,384),(123,391)} \draw[BodyBlue] \p circle[radius=2];
+\draw[semithick,fill=white] (433,89)--(521,126)--(518,134)--(433,97)--(345,137)--(340,129)--cycle;
+\draw[profile,pattern=north east lines,pattern color=Guide] (361,128) rectangle (372,291) (495,128) rectangle (506,291);
+\draw[semithick,fill=black!8] (361,291)--(405,291)--(405,313)--(383,313)--(383,328)--(361,328)--cycle (413,291)--(506,291)--(506,353)--(484,353)--(484,313)--(413,313)--cycle (361,337) rectangle (383,353); \draw (383,343)--(484,337);
+\draw[FieldTeal,line width=1pt] (129,395) .. controls (165,390) and (195,390) .. (212,368) .. controls (235,330) and (270,333) .. (330,332)--(385,332) .. controls (408,328) and (409,310) .. (409,290)--(409,258) .. controls (410,240) and (432,250) .. (434,225)--(436,205);
+\draw (372,229)--(426,229); \draw[fill=white] (375,209) rectangle (382,228) (388,200) rectangle (420,216) (390,217) rectangle (416,227) (426,192) rectangle (443,285); \draw (421,187) rectangle (425,199);
+\draw[FieldTeal,semithick] (443,215) .. controls (445,195) and (437,195) .. (437,210) (443,218)--(452,218) .. controls (460,205) and (465,208) .. (470,209); \draw[fill=white] (445,217) circle[radius=4] (453,217) circle[radius=4] (464,200) circle[radius=4] (472,200) circle[radius=4]; \draw[fill=BodyBlue!12] (471,291)--(471,220) .. controls (472,207) and (489,207) .. (491,220)--(491,291)--cycle;
+\node[left] at (350,104) {Recorder}; \draw[->] (352,104) .. controls (385,108) and (402,150) .. (405,198); \node[left] at (313,147) {Battery}; \draw[->] (313,148) .. controls (350,152) and (373,180) .. (378,207);
+\node[right,align=center] at (526,156) {Manometer\\assembly}; \draw[->] (526,147) .. controls (480,148) and (445,160) .. (437,190); \node[right] at (524,215) {Gas cylinder}; \draw[->] (523,216)--(493,227); \node[left] at (133,346) {Pier}; \draw[->] (134,347) .. controls (143,350) and (147,360) .. (148,380); \node[right] at (256,367) {Plastic tube}; \draw[->] (255,367)--(215,367); \node at (87,457) {Orifice}; \draw[->] (87,445) .. controls (90,415) and (105,400) .. (126,396);
+\end{tikzpicture}

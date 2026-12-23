@@ -1,0 +1,8 @@
+\begin{tikzpicture}[px=.0225,every node/.style={font=\footnotesize}]
+\def\bed{(885,933) .. controls (915,945) and (930,985) .. (958,995) .. controls (975,1000) and (990,1005) .. (1000,1012) .. controls (1015,1035) and (1025,1040) .. (1045,1046) .. controls (1070,1050) and (1080,1062) .. (1098,1072) .. controls (1120,1084) and (1150,1082) .. (1168,1073) .. controls (1200,1062) and (1215,1045) .. (1240,1033) .. controls (1280,1020) and (1295,1000) .. (1308,975) .. controls (1322,945) and (1335,932) .. (1349,930)}
+\begin{scope}\clip \bed--(1349,900)--(885,900)--cycle; \fill[BodyBlue!12] (885,955) rectangle (1349,1090); \path[pattern=north west lines,pattern color=ForceRed] (1056,955) rectangle (1098,1090);\end{scope}
+\draw[profile,line width=1.4pt] \bed; \draw[BodyBlue,semithick] (914,955)--(1318,955); \pic at (1174,955) {water level};
+\foreach \x/\y/\a/\b in {958/994/980/980,998/1010/965/997,1037/1043/971/1022,1077/1059/975/1038,1117/1080/980/1053,1157/1078/980/1053,1193/1064/977/1043,1229/1039/971/1022,1264/1023/968/1011,1300/990/971/971} {\draw (\x,955)--(\x,\y); \fill (\x,\a) circle[radius=2.8] (\x,\b) circle[radius=2.8];}
+\draw[thin] (1056,922)--(1056,1052) (1098,922)--(1098,1072); \draw[->] (1030,937)--(1055,937); \draw[->] (1122,937)--(1099,937); \node at (1077,937) {$\Delta w_i$}; \node at (940,943) {$i=1$}; \node at (1300,943) {$n$};
+\node at (999,1073) {Depth $d_i$}; \draw[->] (1033,1071)--(1075,1021); \node[right,align=center] at (1236,1094) {$V_i$ = mean of velocities at\\0.2 and 0.8 depth}; \draw[->] (1238,1083)--(1195,979); \draw[->] (1238,1083)--(1195,1045);
+\end{tikzpicture}

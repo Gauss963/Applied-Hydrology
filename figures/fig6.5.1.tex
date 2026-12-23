@@ -1,0 +1,20 @@
+\begin{tikzpicture}[px=.0225,every node/.style={font=\scriptsize,align=center},pipe/.style={double,double distance=1.2mm,draw=Guide,double=BodyBlue!10}]
+\draw[load arrow,line width=2pt] (961,434)--(961,460); \draw[load arrow,line width=2pt] (1285,434)--(1285,460); \node at (965,480) {Rain gages}; \node at (1286,480) {Atmospheric sampling};
+\foreach \x in {937,991} \draw[profile] (\x-18,513)--(\x-18,547)--(\x,569)--(\x+19,547)--(\x+19,513);
+\draw[->] (991,569)--(991,611)--(1088,611); \draw (937,569)--(937,630); \draw[->] (937,630)--(1088,630); \draw (930,602)--(943,592) (930,608)--(943,598);
+\draw[fill=BodyBlue!6] (1088,514) rectangle (1182,554); \node at (1135,534) {Digital\\recorder}; \draw[->] (1135,595)--(1135,555);
+\draw[fill=BodyBlue!6,semithick] (1088,595) rectangle (1182,763); \foreach \y/\n in {611/1,630/2,651/3,671/4,688/5,708/6,728/7,747/8} \node at (1098,\y) {\n}; \node at (1142,672) {System\\control\\unit};
+\draw[pipe] (1240,572)--(1240,628)--(1271,658)--(1271,702); \draw[pipe] (1333,572)--(1333,620)--(1290,650)--(1290,702);
+\draw[profile,fill=white] (1199,513)--(1199,552) .. controls (1205,575) and (1275,578) .. (1280,552)--(1280,513) (1292,513)--(1292,552) .. controls (1298,575) and (1368,578) .. (1373,552)--(1373,513); \draw (1295,500)--(1373,516); \fill (1373,516) circle[radius=2.5]; \node at (1242,534) {Dry\\deposition}; \node at (1334,534) {Wet\\deposition};
+\draw[pipe] (1347,638)--(1347,616)--(1430,616)--(1430,862)--(1351,862);
+\draw[fill=BodyBlue!10] (1261,703)--(1284,687)--(1399,687)--(1378,703)--cycle (1378,703)--(1399,687)--(1399,744)--(1378,762)--cycle; \draw[fill=white] (1261,703) rectangle (1378,762); \node at (1320,738) {Sample\\cooler};
+\foreach \x in {-26,-19,...,30} \draw[thin] (1347+.55*\x,674)--(1347+1.2*\x,702); \draw[fill=SoilTan!25] (1317,650)--(1317,668) .. controls (1325,680) and (1370,680) .. (1377,668)--(1377,650); \draw[fill=SoilTan!12] (1347,650) ellipse[x radius=30,y radius=12];
+\draw[->] (1135,763)--(1135,788)--(1284,843); \draw[pipe] (1317,894)--(1317,1028)--(1138,1028)--(1138,985); \draw[semithick,fill=BodyBlue!6] (1317,860) circle[radius=35]; \node at (1317,860) {Sample\\pump};
+\draw[rounded corners=2mm,fill=BodyBlue!6] (918,782) rectangle (1128,861); \node at (1022,820) {Optional sensors:\\Rainfall, Stage, Temperature,\\Conductivity, pH, etc.};
+\foreach \x/\y in {996/688,1015/708,1034/728,1058/747} \draw[->] (\x,782)--(\x,\y)--(1088,\y);
+\node at (1081,884) {Storm sewer}; \fill[BodyBlue!12] (975,935) .. controls (1040,934) and (1080,926) .. (1200,924)--(1203,945) .. controls (1205,965) and (1200,985) .. (1190,989)--(987,989)--cycle; \draw[profile] (987,893)--(1190,893) (987,989)--(1190,989); \draw[profile] (987,893) .. controls (970,900) and (970,930) .. (987,940); \draw[profile] (986,964) ellipse[x radius=12,y radius=25]; \draw[profile] (1191,918) ellipse[x radius=12,y radius=25]; \draw[profile] (1191,943) .. controls (1208,955) and (1206,980) .. (1190,989);
+\draw[BodyBlue] (959,935) .. controls (1040,936) and (1070,933) .. (1090,927)--(1237,924); \draw[load arrow,line width=1.6pt] (1170,941)--(1146,941); \draw[load arrow,line width=1.6pt] (1238,941)--(1213,941);
+\draw[fill=white] (1015,930) rectangle (1112,989); \draw (1015,989)--(1037,976)--(1091,976)--(1112,989); \node at (1064,957) {Constriction}; \draw[fill=black,rounded corners=1mm] (1135,970) rectangle (1161,984);
+\draw[pipe] (1040,976)--(1040,1012); \draw[pipe] (1120,980)--(1120,1043); \draw[rounded corners=1.5mm,fill=BodyBlue!6] (1002,1012) rectangle (1080,1051) (1082,1043) rectangle (1160,1082); \node at (1042,1031) {Stage\\sensor}; \node at (1122,1062) {Stage\\sensor};
+\draw[->] (1002,1031)--(910,1031)--(910,671)--(1088,671); \draw[->] (1082,1062)--(886,1062)--(886,651)--(1088,651);
+\end{tikzpicture}

@@ -1,0 +1,6 @@
+\begin{tikzpicture}[px=.0175,every node/.style={font=\footnotesize},b/.style={draw=BodyBlue,line width=1pt,fill=BodyBlue!6}]
+\draw[profile,fill=BodyBlue!10] plot[smooth cycle,tension=.7] coordinates {(872,120)(900,88)(955,97)(1000,104)(1040,90)(1075,97)(1105,120)(1118,145)(1090,165)(1050,158)(1010,162)(960,167)(910,155)(866,160)};
+\node[align=center] at (992,131) {Hydrologic phenomenon\\(e.g.\ precipitation)};
+\foreach \y/\t/\d in {226/Sensing/{Transform the intensity of\\the phenomenon into an\\observable signal},305/Recording/{Make an electronic or\\paper record of the signal},383/Transmission/{Move the record to a\\central processing site},459/Translation/{Convert the record into\\a computerized data sequence},538/Editing/{Check the data and eliminate\\errors and redundant information},616/Storage/{Archive the data on a\\computer tape or disk},695/Retrieval/{Recover the data in\\the form required}} {\draw[b] (928,\y-29) rectangle (1057,\y+29); \node at (992,\y) {\t}; \node[right,align=left] at (1080,\y) {\d};}
+\draw[->] (994,163)--(994,196); \foreach \a/\b in {255/276,334/354,412/430,488/509,567/587,645/666,724/750} \draw[->] (994,\a)--(994,\b); \node at (994,763) {User of data};
+\end{tikzpicture}
