@@ -156,6 +156,15 @@
   \endgroup}
 % Folios of the scanned edition, kept as link targets (for the index).
 \newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
+% Index: \pg links a page number to that folio; \idxa--\idxc are the entry levels.
+\newcommand{\pg}[1]{\hyperlink{original.#1}{#1}}
+\newcommand{\idxsetup}{\small\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\idxentry}[2]{\par\hangindent=2.6em\hangafter=1\noindent\hspace*{#1}#2}
+\newcommand{\idxa}[1]{\idxentry{0pt}{#1}}
+\newcommand{\idxb}[1]{\idxentry{1em}{#1}}
+\newcommand{\idxc}[1]{\idxentry{2em}{#1}}
+\newcommand{\idxgap}{\par\addvspace{1.6ex}}
+\newcommand{\idxletter}[1]{\par\addvspace{1.8ex}\textbf{#1}\par\nopagebreak\vspace{.4ex}}
 
 \title{\Huge\bfseries APPLIED HYDROLOGY}
 \author{Ven Te Chow \and David R. Maidment \and Larry W. Mays}
@@ -187,10 +196,14 @@
   {\itshape Professor of Civil Engineering\\ The University of Texas at Austin\par}
   \vfill
   {\bfseries McGraw-Hill, Inc.\par}
-  {\small Copyright \copyright\ 1988 by McGraw-Hill, Inc. All rights reserved.\\ ISBN 0-07-010810-2\par}
-  \vspace{0.5cm}
-  {\small This \LaTeX{} transcription was prepared for readability and private study; the text follows the 1988 edition.\par}
+  \vspace{1ex}
+  {\small New York\quad St.\ Louis\quad San Francisco\quad Auckland\quad Bogot\'a\\
+  Caracas\quad Lisbon\quad London\quad Madrid\quad Mexico City\quad Milan\\
+  Montreal\quad New Delhi\quad San Juan\quad Singapore\\
+  Sydney\quad Tokyo\quad Toronto\par}
 \end{titlepage}
+
+\input{copyright}
 
 \setcounter{page}{5}
 \chapter*{About the Authors}
@@ -232,7 +245,8 @@
 \input{chapter14}
 \input{chapter15}
 
-% \backmatter
-% \input{index}
+% ================= Back matter =================
+\backmatter
+\input{index}
 
 \end{document}
