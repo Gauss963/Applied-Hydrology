@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[book axis,width=8cm,height=7cm,scale only axis,axis lines=left,xmin=0,xmax=4.2,ymin=0,ymax=4.2,
+ xtick={0,1,2,3,4},ytick={0,.2,1,2,3,4},yticklabels={0,0.2,1,2,3,4},xlabel={Velocity $u$ (m/s)},ylabel={Elevation $z$ (m)},clip=false]
+\pgfplotsinvokeforeach{.2,.55,1,1.5,2,2.5,3,3.5,4}{\draw[direction,semithick] (axis cs:0,#1)--(axis cs:{.226/.4*ln(#1/.01)},#1);}
+\addplot[BodyBlue,line width=1.2pt,domain=0:3.385,samples=80] ({x},{.01*exp(x*.4/.226)});
+\draw[ForceRed,thick] (axis cs:1.27,.05)--(axis cs:2.12,.35) (axis cs:2.85,1.5)--(axis cs:3.13,2.5);
+\draw (axis cs:1.27,.05)--(axis cs:2.12,.05)--(axis cs:2.12,.35) (axis cs:2.85,1.5)--(axis cs:3.13,1.5)--(axis cs:3.13,2.5);
+\addplot[only marks,mark=*,mark size=1.8pt,BodyBlue] coordinates {(1.69,.2)(2.994,2)};
+\node[right,font=\footnotesize] (a) at (axis cs:3.5,2.7) {$\dfrac{u}{u^*}=\dfrac1k\ln\dfrac{z}{z_0}$}; \draw[->] (a.west)--(axis cs:3.2,2.8);
+\node[right,font=\footnotesize] (b) at (axis cs:3.5,1.85) {$\dfrac{du}{dz}=0.28~\text{s}^{-1}$}; \draw[->] (b.west)--(axis cs:3.15,1.95);
+\node[right,font=\footnotesize] (c) at (axis cs:2.75,.42) {$\dfrac{du}{dz}=2.8~\text{s}^{-1}$}; \draw[->] (c.west)--(axis cs:2.15,.2);
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,66 @@
+\begin{tikzpicture}[px=.0212,every node/.style={font=\footnotesize},
+  dot/.style={circle,fill=BodyBlue,inner sep=0pt,minimum size=#1},
+  pics/bed/.style={code={\fill[pattern=north west lines,pattern color=SoilTan] (0,0)--(158,14)--(158,22)--(0,8)--cycle;
+    \draw[SoilTan,line width=1pt] (0,0)--(158,14);}}]
+% ---- column heading
+\node at (694,89) {\underline{Space-time domain}};
+% ---- (a)
+\draw[profile] (227,186)--(385,201); \pic at (305,193) {water level};
+\pic at (227,245) {bed}; \node at (229,268) {0}; \node at (386,282) {$L$};
+\draw[direction] (202,213)--(236,218); \node[left] at (202,211) {$I$};
+\draw[direction] (382,235)--(416,239); \node[right] at (416,241) {$Q$};
+\draw[->] (633,266)--(633,138); \draw[->] (633,266)--(763,266);
+\draw (743,266)--(743,156);
+\foreach \y in {156,192,229,266} {\node[dot=1.6mm] at (633,\y) {}; \node[dot=1.6mm] at (743,\y) {};}
+\node at (649,124) {Time $t$}; \node at (633,282) {0}; \node at (743,282) {$L$}; \node at (685,304) {Distance $x$};
+\node at (416,326) {(\emph{a})\enspace Deterministic lumped steady-flow model, $I=Q$.};
+% ---- (b), (c) hydrographs
+\foreach \o in {0,237} {\begin{scope}[yshift=-\o*.0212cm]
+  \draw[->] (55,507)--(55,376); \draw[->] (55,507)--(184,507);
+  \foreach \x in {86,117,148} \draw (\x,507)--(\x,501);
+  \draw[profile] (55,461) .. controls (76,455) and (74,385) .. (85,385) .. controls (97,385) and (98,425) .. (115,441) .. controls (132,456) and (150,459) .. (176,464);
+  \node at (63,366) {$I(t)$}; \node at (57,521) {0}; \node at (182,521) {$t$};
+  \draw[->] (430,507)--(430,376); \draw[->] (430,507)--(560,507);
+  \foreach \x in {463,494,525} \draw (\x,507)--(\x,501);
+  \draw[profile] (430,469) .. controls (478,467) and (460,412) .. (488,412) .. controls (512,412) and (512,464) .. (555,471);
+  \node at (438,366) {$Q(t)$}; \node at (431,521) {0}; \node at (557,521) {$t$};
+  \draw[->] (442,520)--(463,520); \draw[->] (512,520)--(494,520); \node at (479,520) {$\Delta t$};
+  \node at (229,507) {0}; \node at (386,521) {$L$};
+  \draw[->] (633,507)--(633,378); \draw[->] (633,507)--(763,507); \draw (743,507)--(743,396);
+  \node at (649,366) {Time $t$}; \node at (632,521) {0}; \node at (743,521) {$L$};
+  \draw[thin] (605,432)--(621,432) (605,468)--(621,468);
+  \draw[->] (613,441)--(613,433); \draw[->] (613,460)--(613,467); \node at (613,450) {$\Delta t$};
+\end{scope}}
+\pic at (227,485) {bed};
+\draw[profile] (227,402)--(385,433); \pic at (306,417.5) {water level}; \node at (306,456) {$S$};
+\foreach \y/\s in {396/1.7mm,432/1.9mm,468/3.2mm,507/1.5mm} \node[dot=\s] at (633,\y) {};
+\foreach \y/\s in {396/2.3mm,432/2.8mm,468/1.9mm,507/1.6mm} \node[dot=\s] at (743,\y) {};
+\node at (688,541) {Distance $x$};
+\node at (400,563) {(\emph{b})\enspace Deterministic lumped unsteady-flow model, $dS/dt=I(t)-Q(t)$.};
+% ---- (c)
+\pic at (227,697) {bed};
+\draw[profile] (230,627) .. controls (280,642) and (320,646) .. (385,649); \pic at (306,644) {water level};
+\draw[construction] (281,640)--(281,702) (333,647)--(333,706);
+\draw[thin] (229,712)--(229,732) (281,716)--(281,737) (333,721)--(333,741) (385,726)--(385,746);
+\foreach \x/\y in {229/722,281/727,333/733} {\draw[<->,thin] (\x,\y)--++(52,4.5) node[midway,fill=white,inner sep=.5pt,font=\scriptsize] {$\Delta x$};}
+\foreach \x in {671,708,743} \draw (\x,744)--(\x,634);
+\foreach \y in {634,670,707} \draw (633,\y)--(743,\y);
+\foreach \x/\y/\s in {633/634/1.5mm,671/634/1.7mm,708/634/1.9mm,743/634/2.3mm,633/670/1.9mm,671/670/2.1mm,708/670/2.4mm,743/670/2.8mm,633/707/3.2mm,671/707/2.8mm,708/707/2.3mm,743/707/1.9mm,633/744/1.5mm,671/744/1.6mm,708/744/1.6mm,743/744/1.6mm} \node[dot=\s] at (\x,\y) {};
+\draw[->] (652,758)--(671,758); \draw[->] (726,758)--(708,758); \node[font=\scriptsize] at (689,758) {$\Delta x$};
+\node at (694,780) {Distance $x$};
+\node at (410,805) {(\emph{c})\enspace Deterministic distributed unsteady-flow model.};
+% ---- (d)
+\pic at (367,918) {water level}; \node at (369,944) {$Q$}; \draw[direction] (355,953)--(391,957);
+\pic at (222,965) {bed}; \node at (381,1001) {$L$};
+\draw[->] (430,985)--(430,857); \draw[->] (430,985)--(560,985); \node at (431,846) {$Q$}; \node at (546,970) {$f(Q)$};
+\foreach \y in {893,922,952} \draw (430,\y)--(435,\y);
+\draw[profile,pattern=north east lines,pattern color=BodyBlue!60] (430,884) .. controls (434,908) and (464,905) .. (464,921) .. controls (464,938) and (436,938) .. (430,961);
+\draw[ForceRed] (436,923) circle[radius=42];
+\draw[ForceRed] (478,924)--(735,955); \draw[ForceRed] (747,956) circle[radius=12];
+\node at (507,1001) {(Probability distribution)};
+\draw[->] (633,985)--(633,857); \draw[->] (633,985)--(763,985);
+\foreach \y in {893,924,955} \draw (633,\y)--(639,\y);
+\foreach \y in {894,925,956,986} \draw[profile,fill=BodyBlue!15] (742,\y-8) .. controls (743,\y-3) and (752,\y-4) .. (752,\y) .. controls (752,\y+4) and (743,\y+3) .. (742,\y+8)--cycle;
+\node at (650,844) {Time $t$}; \node at (772,1000) {$L$}; \node at (690,1017) {Distance $x$};
+\node at (418,1042) {(\emph{d})\enspace Stochastic space-independent time-independent model.};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+\begin{tikzpicture}[px=.0218,every node/.style={font=\scriptsize,align=left},
+ pics/cloud/.style={code={\draw[BodyBlue,fill=BodyBlue!6] plot[smooth cycle,tension=.7] coordinates {(-27,8)(-24,-4)(-14,-6)(-6,-17)(7,-14)(13,-7)(24,-6)(28,6)(20,13)(-18,13)};}}]
+\draw[line width=1.3pt,BodyBlue] (68,185)--(769,185); \draw[line width=1.3pt,SoilTan!80!black] (68,451)--(769,451);
+\node[right] at (90,97) {SPACE}; \node[right] at (90,212) {ATMOSPHERE}; \node[right] at (88,470) {OCEAN, LAND};
+\node at (245,113) {Incoming\\solar\\radiation}; \node at (231,151) {100}; \node at (504,92) {Outgoing radiation}; \node at (416,128) {Shortwave}; \node at (604,128) {Longwave};
+\draw[decorate,decoration={brace,amplitude=3pt}] (350,146)--(519,146); \draw[decorate,decoration={brace,amplitude=3pt}] (538,146)--(737,146);
+\foreach \x/\t in {373/6,424/20,507/4,553/6,608/38,716/26} \node at (\x,157) {\t};
+\begin{scope}[ForceRed,semithick]
+\draw[->] (232,185)--(232,378); \draw[->] (232,403)--(232,449);
+\draw[->] (232,185) .. controls (232,235) and (228,252) .. (207,254); \draw[->] (232,240) .. controls (232,310) and (228,332) .. (208,335);
+\draw (232,185)--(272,216); \draw (232,185)--(278,258); \draw (232,185)--(331,451);
+\draw[->] (331,451)--(364,396) (388,355)--(497,168); \draw[->] (350,250)--(410,168); \draw[->] (338,193)--(361,168);
+\draw (293,231)--(301,238)--(309,231); \draw (302,294)--(310,303)--(319,294);
+\end{scope}
+\begin{scope}[FieldTeal,semithick]
+\draw[->] (552,382)--(552,168); \draw[->] (552,382) .. controls (554,345) and (562,336) .. (589,336);
+\draw[->] (606,203)--(606,168); \draw[->] (718,232)--(718,168); \draw[->] (686,451)--(686,423); \draw[->] (741,451)--(741,369);
+\end{scope}
+\pic at (318,325) {cloud}; \pic at (188,352) {cloud}; \pic at (727,251) {cloud};
+\node at (195,256) {16}; \node at (190,351) {3}; \node at (138,290) {Absorbed\\by water\\vapor, dust, O$_3$}; \node at (123,363) {Absorbed\\by clouds};
+\node[fill=white,inner sep=1pt] at (325,212) {Backscattered\\by air}; \node[fill=white,inner sep=1pt] at (316,273) {Reflected\\by clouds}; \node[fill=white,inner sep=1pt] at (364,374) {Reflected\\by surface}; \node at (233,391) {Absorbed};
+\node at (623,221) {Net emission by\\water vapor, CO$_2$}; \node at (573,311) {15}; \node at (633,319) {Absorption\\by water\\vapor, CO$_2$}; \node at (729,282) {Emission\\by clouds};
+\node at (580,414) {Net surface\\emission of\\longwave radiation}; \node at (687,404) {Sensible\\heat flux}; \node at (742,349) {Latent\\heat flux};
+\foreach \x/\t in {234/51,562/21,687/7,743/23} \node at (\x,470) {\t};
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+% ---- (a)
+\begin{scope}\clip (271,146) .. controls (278,136) and (286,122) .. (293,118)--(293,261)--(271,261)--cycle;
+\fill[pattern=north west lines,pattern color=ForceRed!80] (268,100) rectangle (296,262);\end{scope}
+\draw[ForceRed] (271,146)--(271,261) (293,118)--(293,261);
+\draw[->] (184,261)--(184,88); \draw[->] (184,261)--(589,261);
+\draw[profile] (184,261) .. controls (225,226) and (244,190) .. (271,146) .. controls (284,125) and (294,114) .. (305,114) .. controls (322,114) and (337,150) .. (361,183) .. controls (395,229) and (450,259) .. (549,260);
+\node at (160,95) {$Q(t)$}; \node[align=center] at (152,179) {[L$^3$/T]\\or\\[0pt][L/T]};
+\node at (252,275) {$(j-1)\Delta t$}; \node at (303,275) {$j\Delta t$}; \node at (569,279) {Time $t$};
+\node at (390,303) {(\emph{a})\enspace Continuous time domain};
+% ---- (b)
+\draw[->] (184,508)--(184,335); \draw[->] (184,508)--(589,508);
+\draw[profile,dashed] (190,502) .. controls (225,466) and (244,436) .. (271,393) .. controls (284,370) and (294,360) .. (305,360) .. controls (322,360) and (337,397) .. (361,432) .. controls (395,476) and (450,505) .. (530,507);
+\foreach \x/\y in {205/489,227/460,249/429,271/393,293/366,316/366,339/399,361/432,383/456,406/472,429/483,451/491,473/497,497/502} {\draw[BodyBlue] (\x,508)--(\x,\y); \fill[BodyBlue] (\x,\y) circle[radius=3.4];}
+\node at (163,342) {$Q_j$}; \node[align=center] at (150,429) {[L/T]\\or\\[0pt][L$^3$/T]};
+\foreach \x/\t in {196/1,217/2,240/3,261/\cdot,283/j,305/\cdot,327/\cdot,349/\cdot} \node at (\x,525) {$\t$};
+\node at (520,526) {Discrete time index $j$}; \node at (455,398) {$Q_j=Q(j\Delta t)$};
+\node at (392,551) {(\emph{b})\enspace Sample data representation};
+% ---- (c)
+\fill[pattern=north west lines,pattern color=ForceRed!80] (272,755) rectangle (295,640);
+\draw[profile,semithick] (185,749)--(207,749)--(207,736)--(229,736)--(229,709)--(251,709)--(251,679)--(272,679)--(272,640)--(295,640)--(295,615)--(318,615)--(318,652)--(340,652)--(340,685)--(363,685)--(363,707)--(385,707)--(385,719)--(407,719)--(407,732)--(430,732)--(430,742)--(453,742)--(453,746)--(475,746)--(475,750)--(498,750)--(498,755);
+\foreach \x/\y in {207/749,229/736,251/709,272/679,295/640,318/652,340/685,363/707,385/719,407/732,430/742,453/746,475/750} \draw[profile,semithick] (\x,755)--(\x,\y);
+\draw[->] (185,755)--(185,583); \draw[->] (185,755)--(591,755);
+\node at (161,591) {$Q_j$}; \node[align=center] at (120,676) {[L$^3$] or [L]\\[2pt][L$^3$/T] or [L/T]};
+\foreach \x/\t in {196/1,217/2,240/3,261/\cdot,283/j,305/\cdot,327/\cdot,349/\cdot} \node at (\x,774) {$\t$};
+\node at (522,775) {Discrete time index $j$};
+\node at (545,668) {$\displaystyle Q_j=\int\limits_{(j-1)\Delta t}^{j\Delta t}\!\!Q(t)dt\quad\text{or}\quad\frac{1}{\Delta t}\int\limits_{(j-1)\Delta t}^{j\Delta t}\!\!Q(t)dt$};
+\node at (392,800) {(\emph{c})\enspace Pulse data representation};
+\end{tikzpicture}

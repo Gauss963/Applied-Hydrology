@@ -1,0 +1,229 @@
+% Chow, Maidment & Mays, APPLIED HYDROLOGY (McGraw-Hill, 1988)
+% LaTeX transcription. Compile with: tectonic main.tex  (or latexmk -xelatex main.tex)
+\documentclass[11pt,a4paper,twoside,openany]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[no-math]{fontspec} % TeX Gyre Adventor on the cover only
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.markings,decorations.pathreplacing,patterns,shapes,positioning,angles,quotes,intersections}
+% Structure, loads, water and geometric construction lines.
+\definecolor{BodyBlue}{HTML}{145580}
+\definecolor{ForceRed}{HTML}{B33C18}
+\definecolor{FieldTeal}{HTML}{00736D}
+\definecolor{Guide}{HTML}{586778}
+\definecolor{AngleInk}{HTML}{713B82}
+\definecolor{SoilTan}{HTML}{B08D57}
+\tikzset{
+  profile/.style={color=BodyBlue,line width=.95pt},
+  load arrow/.style={color=ForceRed,line width=.95pt,->},
+  direction/.style={color=FieldTeal,line width=.95pt,->},
+  construction/.style={color=Guide,thin,dashed},
+  angle arc/.style={color=AngleInk,semithick},
+  section hatch/.style={pattern=north east lines,pattern color=Guide,draw=Guide,thin},
+  % Figures traced in the pixel grid of the page scans (y downwards).
+  px/.style={x=#1cm,y=-#1cm,>=Latex,line join=round,line cap=round,font=\small},
+  px/.default=.0205,
+  flow box/.style={draw=BodyBlue,line width=.9pt,fill=BodyBlue!5,align=center,inner sep=3pt},
+  dim/.style={Guide,thin,{Latex[length=1.6mm]}-{Latex[length=1.6mm]}},
+  % free-surface symbol, placed with its tip on the water surface
+  pics/water level/.style={code={\draw[BodyBlue,semithick] (0,0)--(-1.1mm,1.9mm)--(1.1mm,1.9mm)--cycle
+    (-1.2mm,-.8mm)--(1.2mm,-.8mm) (-.75mm,-1.5mm)--(.75mm,-1.5mm);}},
+}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18,
+  book axis/.style={>=Latex,axis line style={thin},tick style={thin,Guide},ticklabel style={font=\footnotesize},
+    label style={font=\small},legend style={font=\footnotesize,draw=none,fill=none},
+    every axis plot/.append style={line width=.95pt},scaled ticks=false},
+}
+\usepgfplotslibrary{fillbetween,groupplots}
+\usepackage{caption}
+\usepackage{array,booktabs,multirow,tabularx,longtable,threeparttable}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage{needspace,multicol}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Layout ----------
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+\let\cleardoublepage\clearpage
+\raggedbottom
+\setlength{\headheight}{14pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.75}
+\setcounter{totalnumber}{5}
+\setcounter{topnumber}{4}
+
+% Captions in the style of the book: "FIGURE 1.1.1" on its own line
+\DeclareCaptionLabelFormat{upper}{\MakeUppercase{#1}~#2}
+\captionsetup{font=small,labelfont=bf,labelformat=upper,labelsep=newline,justification=raggedright,singlelinecheck=false}
+\captionsetup[table]{textfont=bf,skip=4pt}
+
+% Chapter heading in the style of the book: "CHAPTER 1" between rules, then title
+\titleformat{\chapter}[display]
+  {\normalfont\raggedleft}
+  {\rule{4.6cm}{.6pt}\\[1ex]{\Large CHAPTER}\\[.6ex]{\fontsize{38}{40}\selectfont\thechapter}\\\rule{4.6cm}{.6pt}}
+  {2ex}
+  {\LARGE\MakeUppercase}
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont\raggedleft}{}{0pt}
+  {{\titlerule[.6pt]}\vspace{1ex}\LARGE\MakeUppercase}[{\vspace{1ex}\titlerule[.6pt]}]
+\titlespacing*{\chapter}{0pt}{10pt}{40pt}
+\titleformat{\part}[display]{\normalfont\centering}{\Large PART \thepart}{2ex}{\Huge\bfseries\MakeUppercase}
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{2.6ex plus .8ex minus .2ex}{.9ex plus .2ex}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+
+% Equations carry the book's own numbers, (section.number), through \tag{1.1.1}.
+\numberwithin{equation}{section}
+
+% \bookfig[placement]{1.1.1}{caption}: figures/fig1.1.1.tex under the book's number
+\newcommand{\bookfig}[3][htbp]{%
+  \begin{figure}[#1]\centering
+  \input{figures/fig#2.tex}%
+  \renewcommand{\thefigure}{#2}\renewcommand{\theHfigure}{#2}%
+  \caption{#3}\label{fig:#2}\end{figure}}
+% \tabcap{1.1.1}{title}: table title under the book's number
+\newcommand{\tabcap}[2]{%
+  \renewcommand{\thetable}{#1}\renewcommand{\theHtable}{#1}\caption{#2}\label{tab:#1}}
+\newcommand{\tabsource}[1]{\par\smallskip{\footnotesize\raggedright #1\par}}
+
+% ---------- Examples, problems, references ----------
+\newenvironment{example}[1]
+  {\par\addvspace{1.2ex plus .4ex}\begin{list}{}{\leftmargin=1.8em\rightmargin=0pt
+     \listparindent=1.5em\itemindent=0pt\parsep=0pt\topsep=0pt\partopsep=0pt}\small
+   \item\relax\textbf{Example #1.}\ \ignorespaces}
+  {\end{list}\addvspace{1.2ex plus .4ex}}
+\newcommand{\solution}{\par\smallskip\noindent\textbf{\textit{Solution.}}\ }
+\newcommand{\runin}[1]{\par\addvspace{1.1ex plus .3ex}\noindent\textbf{#1}\ }
+\newcommand{\backsection}[1]{\par\addvspace{3.5ex plus 1ex}\Needspace{5\baselineskip}%
+  \noindent{\large\bfseries\MakeUppercase{#1}}\markright{#1}\par\nobreak\addvspace{1ex}}
+\newcommand{\bibhead}[1]{\par\addvspace{1.4ex}\Needspace{3\baselineskip}\noindent{\small\bfseries #1}\par\nobreak\addvspace{.5ex}}
+\newenvironment{references}
+  {\begin{list}{}{\leftmargin=2.4em\itemindent=-2.4em\itemsep=0pt\parsep=0pt\topsep=0pt\labelwidth=0pt\labelsep=0pt}\small}
+  {\end{list}}
+\newenvironment{problems}
+  {\backsection{Problems}\begin{list}{}{\leftmargin=3.4em\labelwidth=3em\labelsep=.4em\itemsep=.25ex\parsep=0pt\topsep=0pt\listparindent=0pt}\small}
+  {\end{list}}
+\newcommand{\prob}[1]{\item[\textbf{#1.}]}
+
+% ---------- Notation macros ----------
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\od}[2]{\frac{d #1}{d #2}}
+% volume, printed in the book as a barred V
+\newcommand{\Vol}{{\ooalign{$V$\cr\hidewidth\raisebox{.25ex}{\rule{.62em}{.45pt}}\hidewidth\cr}}}
+\newcommand{\ff}{\mathrm{f}} % Darcy-Weisbach friction factor, distinct from infiltration rate f
+\newcommand{\cs}{\text{c.s.}}
+\newcommand{\cv}{\text{c.v.}}
+\newcommand{\iintcs}{\mathop{\iint}\limits_{\cs}}
+\newcommand{\iiintcv}{\mathop{\iiint}\limits_{\cv}}
+\newcommand{\dC}{$^\circ$C}
+\newcommand{\dF}{$^\circ$F}
+\newcommand{\BC}{\textsc{b.c.}}
+\newcommand{\AD}{\textsc{a.d.}}
+\newcommand{\fn}[1]{\footnote{#1}}
+% Keep editorial notes distinct from the book's numbered footnotes.
+\newcommand{\ednote}[1]{%
+  \begingroup
+  \renewcommand{\thefootnote}{\ensuremath{\ast}}%
+  \footnote[0]{$^\ast$\,\emph{Transcription note.} #1}%
+  \endgroup}
+% Folios of the scanned edition, kept as link targets (for the index).
+\newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
+
+\title{\Huge\bfseries APPLIED HYDROLOGY}
+\author{Ven Te Chow \and David R. Maidment \and Larry W. Mays}
+
+% Keep irregular lines in the figures reproducible.
+\pgfmathsetseed{731}
+\begin{document}
+
+% ================= Front matter =================
+\frontmatter
+% The cover and its verso have no folios or PDF page anchors.
+\hypersetup{pageanchor=false}
+\include{cover}
+\thispagestyle{empty}\null\clearpage
+\hypersetup{pageanchor=true}
+\begin{titlepage}
+  \raggedleft
+  \rule{\textwidth}{.8pt}\par\vspace{1ex}
+  {\Huge\bfseries APPLIED\\[.4ex] HYDROLOGY\par}
+  \vspace{1ex}\rule{\textwidth}{.8pt}\par
+  \vspace{2.5cm}
+  {\Large\bfseries Ven Te Chow\par}
+  {\itshape Late Professor of Hydrosystems Engineering\\ University of Illinois, Urbana-Champaign\par}
+  \vspace{.8cm}
+  {\Large\bfseries David R. Maidment\par}
+  {\itshape Associate Professor of Civil Engineering\\ The University of Texas at Austin\par}
+  \vspace{.8cm}
+  {\Large\bfseries Larry W. Mays\par}
+  {\itshape Professor of Civil Engineering\\ The University of Texas at Austin\par}
+  \vfill
+  {\bfseries McGraw-Hill, Inc.\par}
+  {\small Copyright \copyright\ 1988 by McGraw-Hill, Inc. All rights reserved.\\ ISBN 0-07-010810-2\par}
+  \vspace{0.5cm}
+  {\small This \LaTeX{} transcription was prepared for readability and private study; the text follows the 1988 edition.\par}
+\end{titlepage}
+
+\setcounter{page}{5}
+\chapter*{About the Authors}
+\origpage{v}
+\markboth{About the Authors}{About the Authors}
+\addcontentsline{toc}{chapter}{About the Authors}
+\input{authors}
+
+\tableofcontents
+
+\chapter*{Preface}
+\origpage{xi}
+\markboth{Preface}{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\input{preface}
+
+% The book has no list of symbols; notation.tex is reserved for one.
+
+% ================= Main matter =================
+\mainmatter
+\part{Hydrologic Processes}
+\input{chapter1}
+\input{chapter2}
+\input{chapter3}
+\input{chapter4}
+\input{chapter5}
+\input{chapter6}
+
+% Not yet transcribed:
+% \part{Hydrologic Analysis}
+% \input{chapter7}
+% \input{chapter8}
+% \input{chapter9}
+% \input{chapter10}
+% \input{chapter11}
+% \input{chapter12}
+% \part{Hydrologic Design}
+% \input{chapter13}
+% \input{chapter14}
+% \input{chapter15}
+
+% \backmatter
+% \input{index}
+
+\end{document}

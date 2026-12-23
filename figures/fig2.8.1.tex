@@ -1,0 +1,20 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+\fill[BodyBlue!4] (83,838) rectangle (563,1049);
+\draw[profile] (83,838)--(563,838); \pic at (296,838) {water level};
+\fill[pattern=north east lines,pattern color=SoilTan] (75,1049) rectangle (567,1060); \draw[SoilTan!80!black,line width=1.3pt] (73,1049)--(567,1049);
+\draw (90,838)--(90,1049);
+\draw[profile] (90,1049) .. controls (140,1005) and (196,935) .. (198,838);
+\foreach \y/\x in {862/197,901/188,939/175,976/157,1015/127} \draw[direction,semithick] (90,\y)--(\x,\y);
+\fill[BodyBlue] (157,976) circle[radius=3]; \draw[ForceRed,thick] (133,1015)--(183,938); \draw (133,1015)--(183,1015)--(183,938);
+\node at (119,967) {$u$}; \node at (194,976) {$dz$}; \node at (154,1026) {$du$};
+\draw[->] (85,1010)--(85,940); \node at (73,959) {$z$};
+\foreach \x in {195,238,281} \draw[load arrow,line width=1.4pt] (\x+34,1044)--(\x,1044);
+\node[align=center] at (239,1014) {Wall shear\\stress $\tau_0$};
+\begin{scope}\clip (300,838) rectangle (563,1049);
+\foreach \i in {1,...,34} {\pgfmathsetmacro\r{5+\i*1.65} \pgfmathsetmacro\cx{330+\i*4.4+rnd*(230-\i*4.4-\r)*.82} \pgfmathsetmacro\cy{1047-\r-rnd*max(0,(\i-12))*2.0}
+ \draw[Guide!75,line width=.35pt] (\cx,\cy) ellipse[x radius=\r,y radius={\r*(.8+.25*rnd)}];}
+\end{scope}
+\draw[ForceRed,line width=1.6pt,dash pattern=on 9pt off 6pt] (354,960)--(492,960); \draw[ForceRed,line width=1pt] (354,954)--(354,966) (490,954)--(490,966);
+\draw[->] (317,908)--(367,954); \node[left] at (311,902) {Area $A$};
+\draw[->] (596,884)--(545,900); \node[right] at (600,884) {Momentum flux}; \node[right] at (600,929) {$\tau=\dfrac{\dot mV}{A}\propto\dfrac{du}{dz}$};
+\end{tikzpicture}

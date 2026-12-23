@@ -1,0 +1,8 @@
+\begin{tikzpicture}[px=.026,every node/.style={font=\footnotesize}]
+\fill[pattern=north west lines,pattern color=SoilTan!80] (95,159) rectangle (450,242);
+\draw[SoilTan!80!black,line width=1.3pt] (95,159)--(450,159); \node[right] at (453,157) {Surface};
+\draw[load arrow] (117,92)--(176,157); \draw[load arrow] (177,157)--(237,89); \draw[direction] (176,161)--(176,181);
+\draw[FieldTeal,line width=.95pt,->,decorate,decoration={snake,amplitude=1.1mm,segment length=3mm,post length=1.5mm}] (356,157)--(356,115);
+\node[align=left,left] at (128,122) {Incoming $R_i$\\radiation}; \node[align=left,right] at (213,124) {$\alpha R_i$ reflected\\($\alpha$ = albedo)}; \node[right] at (365,121) {$R_e$ emitted};
+\node[fill=white,align=center,inner sep=2pt] at (178,202) {$(1-\alpha)R_i$\\Absorbed}; \node[fill=white,align=center,inner sep=2pt] at (361,202) {$R_n=(1-\alpha)R_i-R_e$\\Net radiation absorbed};
+\end{tikzpicture}

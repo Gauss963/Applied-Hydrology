@@ -1,0 +1,24 @@
+\begin{tikzpicture}[px=.0195,every node/.style={font=\scriptsize},
+ b/.style={flow box,minimum width=2.0cm,minimum height=.66cm,inner sep=1.5pt},
+ l/.style={flow box,minimum width=1.3cm,minimum height=.72cm,inner sep=.5pt,font=\fontsize{6.2}{7}\selectfont},
+ q/.style={draw=Guide,line width=.7pt,align=center,minimum width=1.95cm,minimum height=.66cm}]
+\node[flow box,minimum width=3.5cm,minimum height=.95cm,font=\footnotesize] (S) at (391,149) {System\\$f$(randomness, space, time)};
+\draw[direction] (263,149)--(S.west); \node[left] at (263,149) {Input};
+\draw[direction] (S.east)--(517,149); \node[right] at (517,149) {Output};
+\node[b] (D) at (210,268) {Deterministic}; \node[b] (T) at (570,268) {Stochastic};
+\node[b] (L) at (131,361) {Lumped}; \node[b] (X) at (291,361) {Distributed};
+\node[b] (I) at (490,361) {Space-independent}; \node[b] (C) at (649,361) {Space-correlated};
+\foreach \n/\x/\t in {a/92/{Steady\\flow},b/168/{Unsteady\\flow},c/253/{Steady\\flow},d/328/{Unsteady\\flow},
+ e/452/{Time-\\independent},f/528/{Time-\\correlated},g/611/{Time-\\independent},h/687/{Time-\\correlated}}
+ \node[l] (\n) at (\x,440) {\t};
+\begin{scope}[semithick,Guide]
+\draw (S.south)--(391,223) (D.north)--(210,223)--(570,223)--(T.north);
+\draw (D.south)--(210,324) (L.north)--(131,324)--(291,324)--(X.north);
+\draw (T.south)--(570,326) (I.north)--(490,326)--(649,326)--(C.north);
+\foreach \p/\u/\v in {L/a/b,X/c/d,I/e/f,C/g/h} {\coordinate (m) at ($(\p.south)+(0,24)$);
+  \draw (\p.south)--(m) (\u.north)|-(m)-|(\v.north);}
+\end{scope}
+\node[q] (M) at (806,191) {Model\\accounts\\for}; \node[q] (R) at (806,271) {Randomness?};
+\node[q] (V) at (806,363) {Spatial variation?}; \node[q] (Z) at (806,441) {Time variation?};
+\draw[Guide,semithick] (M)--(R)--(V)--(Z);
+\end{tikzpicture}

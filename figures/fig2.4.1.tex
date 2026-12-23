@@ -1,0 +1,19 @@
+\begin{tikzpicture}[px=.021,every node/.style={font=\footnotesize}]
+\fill[pattern=north east lines,pattern color=BodyBlue!55] (167,909)--(568,961)--(568,1043)--(167,991)--cycle;
+\draw[profile] (167,909)--(568,961);
+\fill[pattern=north west lines,pattern color=SoilTan] (143,988)--(580,1045)--(580,1057)--(143,1000)--cycle;
+\draw[SoilTan!80!black,line width=1.3pt] (143,988)--(580,1045);
+\draw[ForceRed,line width=1.1pt] (167,853)--(568,905); \draw[thin] (167,853)--(568,853);
+\draw[line width=1pt] (124,1105)--(613,1105); \node[left] at (118,1105) {Datum};
+\foreach \x/\a/\b/\c/\d in {167/853/909/991/1105,568/905/961/1043/1105} {\draw[dim] (\x,\a)--(\x,\b); \draw[dim] (\x,\b)--(\x,\c); \draw[dim] (\x,\c)--(\x,\d);}
+\draw[dim] (568,853)--(568,905);
+\node at (143,884) {$\dfrac{V_1^2}{2g}$}; \node at (143,949) {$y_1$}; \node at (143,1048) {$z_1$};
+\node at (590,872) {$h_f$}; \node at (592,932) {$\dfrac{V_2^2}{2g}$}; \node at (590,1002) {$y_2$}; \node at (590,1074) {$z_2$};
+\node[draw,circle,inner sep=1.5pt] at (168,830) {1}; \node[draw,circle,inner sep=1.5pt] at (568,830) {2};
+\draw[->] (372,823)--(305,866); \node[right] at (372,821) {Energy grade line};
+\draw[Guide] (325,873)--(425,873)--(425,887); \node at (381,865) {1}; \node at (440,876) {$S_f$};
+\node[fill=white,inner sep=2pt] at (375,980) {Control volume};
+\draw[Guide] (314,1011)--(314,1021)--(385,1021); \node at (303,1023) {$S_0$}; \node at (358,1031) {1};
+\draw[angle arc] (352,1021) arc[start angle=180,end angle=188,radius=33]; \draw[AngleInk,->] (406,1032)--(368,1020); \node[AngleInk] at (414,1036) {$\theta$};
+\draw[dim] (169,1018)--(566,1070) node[midway,fill=white,inner sep=2pt,text=black] {$L$};
+\end{tikzpicture}

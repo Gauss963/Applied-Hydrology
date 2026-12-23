@@ -1,0 +1,24 @@
+% Plotted from the values of Table 2.3.1.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 3,vertical sep=1.75cm},book axis,width=9.2cm,scale only axis,
+  xmin=0,xmax=8,xtick={0,2,4,6,8},axis lines=left,clip=false,xlabel={Time (h)},
+  xlabel style={at={(axis description cs:1.02,0)},anchor=west},title style={at={(0,1.03)},anchor=south west,font=\small\bfseries,align=left}]
+\nextgroupplot[height=4.2cm,ymin=0,ymax=2.5,ytick={0,.5,1,1.5,2,2.5},yticklabels={0,0.5,1.0,1.5,2.0,2.5},ylabel={Incremental depth (in)},title={Precipitation\\and streamflow}]
+\addplot[BodyBlue,const plot,line width=1.2pt] coordinates {(0,.15)(.5,.26)(1,1.33)(1.5,2.20)(2,2.08)(2.5,.20)(3,.09)(3.5,0)};
+\addplot[ForceRed,const plot,semithick] coordinates {(0,.02)(.5,.03)(1,.06)(1.5,.17)(2,.44)(2.5,.84)(3,1.13)(3.5,1.06)(4,.69)(4.5,.36)(5,.22)(5.5,.17)(6,.11)(6.5,.06)(7,.04)(7.5,.04)(8,.04)};
+\draw[->] (axis cs:3.4,2)--(axis cs:2.52,1.75) node[pos=0,right,font=\footnotesize] {Precipitation input $I_j$};
+\draw[->] (axis cs:4.95,1.12)--(axis cs:4.02,.86) node[pos=0,right,font=\footnotesize] {Streamflow output $Q_j$};
+\coordinate (T) at (axis cs:2.5,0);
+\nextgroupplot[height=4.6cm,ymin=-1.5,ymax=2.5,ytick={-1.5,-1,-.5,0,.5,1,1.5,2,2.5},yticklabels={$-1.5$,$-1.0$,$-0.5$,0.0,0.5,1.0,1.5,2.0,2.5},ylabel={Incremental depth (in)},title={Change\\in storage}]
+\addplot[FieldTeal,const plot,pattern=north west lines,pattern color=FieldTeal!60] coordinates {(0,.13)(.5,.23)(1,1.27)(1.5,2.03)(2,1.64)(2.5,0)} \closedcycle;
+\addplot[ForceRed,const plot,pattern=north east lines,pattern color=ForceRed!60] coordinates {(2.5,0)(2.5,-.64)(3,-1.04)(3.5,-1.06)(4,-.69)(4.5,-.36)(5,-.22)(5.5,-.17)(6,-.11)(6.5,-.06)(7,-.04)(8,0)} \closedcycle;
+\draw[thin] (axis cs:0,0)--(axis cs:8,0);
+\node[fill=white,inner sep=1.5pt,font=\footnotesize] at (axis cs:1.72,.8) {Gain}; \node[fill=white,inner sep=1.5pt,font=\footnotesize] at (axis cs:3.55,-.4) {Loss};
+\draw[->] (axis cs:3.4,1.75) to[bend right=35] (axis cs:2.26,1.72); \node[right,font=\footnotesize] at (axis cs:3.4,1.65) {$\Delta S_j=I_j-Q_j$};
+\nextgroupplot[height=4.6cm,ymin=0,ymax=6,ytick={0,...,6},ylabel={Cumulative Depth (in)},title={Storage on\\the watershed}]
+\addplot[BodyBlue,smooth,tension=.45,mark=*,mark size=1.5pt] coordinates {(0,0)(.5,.13)(1,.36)(1.5,1.62)(2,3.65)(2.5,5.29)(3,4.65)(3.5,3.61)(4,2.55)(4.5,1.85)(5,1.49)(5.5,1.27)(6,1.10)(6.5,1.00)(7,.93)(7.5,.89)(8,.86)};
+\draw[->] (axis cs:4.5,4.2)--(axis cs:3.58,3.65) node[pos=0,right,font=\footnotesize] {Storage $S_j=S_{j-1}+\Delta S_j$};
+\coordinate (B) at (axis cs:2.5,5.29);
+\end{groupplot}
+\draw[construction] (T)--(B);
+\end{tikzpicture}

@@ -1,0 +1,51 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize},
+  wall/.style={SoilTan!80!black,line width=1.1pt},
+  wall hatch/.style={postaction={draw,line width=.5pt,decorate,decoration={border,segment length=1.1mm,amplitude=1.4mm,angle=#1}}}]
+\tikzset{wall hatch/.default=60}
+% ---- (a)
+\begin{scope}
+\clip (164,157) .. controls (260,95) and (380,100) .. (503,125)--(503,240) .. controls (380,222) and (270,240) .. (164,345)--cycle;
+\fill[pattern=north east lines,pattern color=BodyBlue!55] (160,90) rectangle (504,350);
+\end{scope}
+\draw[construction,semithick,BodyBlue] (164,165) .. controls (260,103) and (380,106) .. (503,131)--(503,238) .. controls (380,222) and (270,240) .. (164,345)--cycle;
+\draw[wall,wall hatch=60] (140,163) .. controls (250,88) and (400,92) .. (581,143);
+\draw[wall,wall hatch=-60] (148,372) .. controls (250,235) and (400,205) .. (576,263);
+\draw[Guide,densely dotted,thick] (222,128)--(222,290) (503,131)--(569,150)--(569,250)--(503,234);
+\node[fill=white,inner sep=1.5pt] at (185,221) {I}; \node[fill=white,inner sep=1.5pt] at (311,180) {II}; \node at (535,191) {III};
+\node[draw=ForceRed,thick,fill=ForceRed!15,minimum size=.62cm,inner sep=0pt] at (372,179) {$d\Vol$};
+\node[align=center] at (176,83) {Impermeable\\boundary}; \node[align=center] at (118,215) {Control\\surface}; \draw[->,Guide] (128,232)--(163,248);
+\draw[Guide,pattern=north east lines,pattern color=BodyBlue!55] (292,349) rectangle (315,373); \node[right] at (333,361) {Control volume};
+\node[align=left] at (362,416) {(\emph{a})\enspace Fluid in regions I and II (the control volume) at time $t$ occupies regions\\ \phantom{(\emph{a})\enspace}II and III at time $t+\Delta t$.};
+% ---- (b)
+\draw[wall,wall hatch=60] (138,537) .. controls (175,506) and (215,492) .. (257,485);
+\draw[wall,wall hatch=-60] (147,747) .. controls (180,706) and (215,676) .. (257,653);
+\draw[construction] (164,530) .. controls (190,510) and (215,503) .. (250,494) (164,535)--(164,718) .. controls (185,698) and (210,674) .. (250,650);
+\draw[Guide,densely dotted,thick] (222,503)--(222,665);
+\fill[ForceRed!20] (164,588)--(222,557)--(222,577)--(164,608)--cycle; \draw[ForceRed!70,thin] (164,588)--(222,557) (164,608)--(222,577);
+\draw[load arrow] (164,598)--(210,574); \draw[direction] (164,598)--(118,598);
+\draw[angle arc] (156,598) arc[start angle=180,end angle=333,radius=8];
+\node at (190,558) {$d\Vol$}; \node at (124,583) {$\vect{dA}$}; \node[AngleInk] at (151,581) {$\theta$}; \node at (198,607) {$\vect V$}; \node at (244,619) {II}; \node at (193,645) {I};
+\node at (190,768) {\underline{Inflow}}; \node at (190,796) {$\vect V\cdot\vect{dA}=V\cos\theta\,dA\;(\cos\theta<0)$};
+\node[align=center] at (195,865) {(\emph{b}) Expanded view\\of inflow region.};
+% ---- (c)
+\draw[wall,wall hatch=60] (466,487)--(581,517); \draw[wall,wall hatch=-60] (466,607) .. controls (505,612) and (545,622) .. (575,636);
+\draw[construction] (468,497)--(503,506)--(503,605)--(468,600);
+\draw[Guide,densely dotted,thick] (503,506)--(569,522)--(569,622)--(503,605);
+\fill[ForceRed!20] (503,540)--(569,558)--(569,576)--(503,558)--cycle; \draw[ForceRed!70,thin] (503,540)--(569,558) (503,558)--(569,576);
+\draw[load arrow] (503,549)--(569,567); \draw[direction] (503,549)--(569,549);
+\draw[angle arc] (529,549) arc[start angle=0,end angle=15,radius=26];
+\node at (537,533) {$\vect{dA}$}; \node[AngleInk] at (490,547) {$\theta$}; \node at (535,579) {$\vect V$}; \node at (470,554) {II};
+\draw[dim] (504,590)--(568,603) node[midway,fill=white,inner sep=.5pt,text=black] {$\Delta l$};
+\draw[->,Guide] (592,593)--(571,593); \node[right] at (590,593) {III};
+\node at (528,768) {\underline{Outflow}}; \node at (518,794) {$d\Vol=\Delta l\cos\theta\,dA$}; \node at (525,821) {$\vect V\cdot\vect{dA}=V\cos\theta\,dA\;(\cos\theta>0)$};
+\node[align=center] at (527,865) {(\emph{c}) Expanded view of\\outflow region.};
+% ---- (d)
+\draw[->] (127,1078)--(127,936); \draw[->] (127,1006)--(363,1006);
+\draw[profile] plot[domain=0:360,samples=73] ({127+\x*0.589},{1006-59*cos(\x)});
+\foreach \t in {90,180,270,360} {\draw ({127+\t*.589},1006)--({127+\t*.589},1000);}
+\node[anchor=north] at (190,1008) {$90^\circ$}; \node[anchor=north] at (233,1008) {$180^\circ$}; \node[anchor=north] at (299,1008) {$270^\circ$}; \node[anchor=north] at (341,1008) {$360^\circ$};
+\draw (124,947)--(130,947) (124,1065)--(130,1065); \node[left] at (124,947) {1}; \node[left] at (124,1022) {0}; \node[left] at (124,1065) {$-1$};
+\node at (82,932) {$\cos\theta$}; \node[right] at (362,1006) {$\theta$};
+\node[align=left,right] at (415,1000) {$\cos\theta>0$ for outflow\\[.4ex]$\cos\theta=0$ at impermeable boundaries\\[.4ex]$\cos\theta<0$ for inflow};
+\node at (351,1115) {(\emph{d}) $\cos\theta$ vs.\ $\theta$ for inflow and outflow.};
+\end{tikzpicture}

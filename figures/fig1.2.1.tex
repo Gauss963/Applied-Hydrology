@@ -1,0 +1,32 @@
+\begin{tikzpicture}[px=.0195,every node/.style={font=\footnotesize},
+  b/.style={flow box,minimum width=2.4cm,minimum height=1.08cm},
+  s/.style={draw=ForceRed,line width=.9pt,circle,minimum size=.95cm,fill=ForceRed!6}]
+\node[b] (P) at (178,432) {Precipitation};
+\node[b] (E) at (684,432) {Evaporation};
+\node[b] (I) at (500,611) {Interception};
+\node[b] (T) at (500,692) {Transpiration};
+\node[b] (O) at (312,827) {Overland\\flow};
+\node[b] (S) at (502,827) {Surface\\runoff};
+\node[b] (R) at (684,827) {Runoff to\\streams and\\ocean};
+\node[b] (F) at (312,940) {Infiltration};
+\node[b] (U) at (502,940) {Subsurface\\flow};
+\node[b] (G) at (312,1052) {Groundwater\\recharge};
+\node[b] (W) at (502,1052) {Groundwater\\flow};
+\node[s] (A) at (684,611) {$\Sigma$};
+\node[s] (B) at (684,940) {$\Sigma$};
+\begin{scope}[->,semithick,FieldTeal]
+\draw (E)--(P); \draw (A)--(E); \draw (R)--(A); \draw (B)--(R);
+\draw (175,460)--(175,940)--(F); \draw (175,519)--(595,519)--(A);
+\draw (175,611)--(I); \draw (I)--(A); \draw (T)--(595,692)--(A);
+\draw (175,827)--(O); \draw (O)--(S); \draw (O)--(F);
+\draw (F)--(U); \draw (F)--(G); \draw (G)--(W);
+\draw (479,911)--(479,856); \draw (520,856)--(520,911);
+\draw (479,1023)--(479,968); \draw (520,968)--(520,1023);
+\draw (S)--(604,827)--(604,868)--(B); \draw (U)--(B); \draw (W)--(604,1052)--(604,1008)--(B);
+\draw (342,911)--(342,876)--(404,876)--(404,840) arc[start angle=90,end angle=-90,x radius=.17cm,y radius=-.25cm] --(404,692)--(T);
+\end{scope}
+\foreach \x/\y in {664/576,644/600,648/634,673/652,664/905,644/931,648/966} \node[ForceRed] at (\x,\y) {$+$};
+\draw[construction] (90,752)--(706,752) (90,886)--(586,886)--(586,1110);
+\foreach \a/\b/\t in {406/750/Atmospheric water,754/884/{Surface\\water},888/1108/Subsurface water}
+  {\draw[dim] (84,\a)--(84,\b) node[midway,rotate=90,fill=white,align=center,text=black,inner sep=2pt] {\t};}
+\end{tikzpicture}

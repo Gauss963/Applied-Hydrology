@@ -1,0 +1,18 @@
+\begin{tikzpicture}[px=.0205]
+\draw[Guide,dashed,line width=1.1pt] (297,161) ellipse[x radius=130,y radius=28];
+\draw[Guide,dashed,line width=1.1pt] (167,161)--(167,350) (427,161)--(427,350);
+\draw[Guide,dashed,line width=1.1pt] (297,350) ellipse[x radius=130,y radius=28];
+\draw[profile,fill=BodyBlue!6] (427,313) .. controls (350,300) and (290,222) .. (215,221) .. controls (180,221) and (168,235) .. (168,252) .. controls (172,300) and (300,325) .. (427,313);
+\begin{scope}[FieldTeal,semithick]
+\draw (427,313) .. controls (380,303) and (330,298) .. (300,285) .. controls (270,270) and (240,252) .. (217,238);
+\draw (275,273) .. controls (250,270) and (225,264) .. (206,258);
+\draw (305,288) .. controls (296,275) and (291,262) .. (285,253);
+\draw (330,297) .. controls (305,301) and (285,297) .. (264,292);
+\end{scope}
+\foreach \x in {236,297,357} \draw[direction] (\x,110)--(\x,160);
+\node at (300,93) {Precipitation $I(t)$};
+\draw[Guide,->] (135,227)--(182,227); \node[left,align=right] at (135,227) {Watershed\\divide};
+\draw[Guide,->] (283,222)--(251,253); \node at (343,214) {Watershed surface};
+\draw[Guide,->] (478,206)--(428,206); \node[right] at (478,206) {System boundary};
+\draw[direction] (427,313)--(478,313); \node[right] at (478,313) {Streamflow $Q(t)$};
+\end{tikzpicture}

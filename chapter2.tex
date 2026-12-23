@@ -1,0 +1,714 @@
+% Source PDF 32
+\chapter{Hydrologic Processes}
+\origpage{20}%
+
+Hydrologic processes transform the space and time distribution of water throughout the hydrologic cycle. The motion of water in a hydrologic system is influenced by the physical properties of the system, such as the size and shape of its flow paths, and by the interaction of the water with other working media, including air and heat energy. Phase changes of water between liquid, solid, and vapor are important in some cases. Many physical laws govern the operation of hydrologic systems.
+
+A consistent mechanism needed for developing hydrologic models is provided by the \emph{Reynolds transport theorem}, also called the \emph{general control volume equation}. The Reynolds transport theorem is used to develop the continuity, momentum, and energy equations for various hydrologic processes.
+
+\section{Reynolds Transport Theorem}
+
+The Reynolds transport theorem takes physical laws that are normally applied to a discrete mass of a substance and applies them instead to a fluid flowing continuously through a control volume. For this purpose, two types of fluid properties can be distinguished: \emph{extensive} properties, whose values depend on the amount of mass present, and \emph{intensive} properties, which are independent of mass. For any extensive property $B$, a corresponding intensive property $\beta$ can be defined as the quantity of $B$ per unit mass of fluid, that is $\beta = dB/dm$. $B$ and $\beta$ can be scalar or vector quantities depending on the property being considered.
+
+The Reynolds transport theorem relates the time rate of change of an extensive property in the fluid, $dB/dt$, to the external causes producing this
+% Source PDF 33
+\origpage{21}%
+change. Consider fluid momentum; in this case, $\vect B = m\vect V$ and $\bm\beta = d(m\vect V)/dm = \vect V$, the fluid velocity, where bold face type indicates a vector quantity. By Newton's second law, the time rate of change of momentum is equal to the net applied force on the fluid: $d\vect B/dt = d(m\vect V)/dt = \Sigma\vect F$. The extensive properties discussed in this book are the mass, momentum, and energy of liquid water, and the mass of water vapor.
+
+When Newton's second law or other physical laws are applied to a solid body, the focus is on the motion of the body and the analysis follows the body wherever it moves. This is the \emph{Lagrangian} view of motion. Although this concept can be applied to fluids, it is more common to consider that fluids form a continuum wherein the motion of individual particles is not traced. The focus is then on a control volume, a fixed frame in space through which the fluid passes, called the \emph{Eulerian} view of motion. The theorem separates the action of external influences on the fluid, expressed by $dB/dt$, into two components: the time rate of change of the extensive property stored within the control volume, and the net outflow of the extensive property across the control surface. The Reynolds transport theorem is commonly used in fluid mechanics (White, 1979; Shames, 1982; Fox and MacDonald, 1985; and Roberson and Crowe, 1985). Although it has not been widely used in hydrology up to this time it provides a consistent means for applying physical laws to hydrologic systems.
+
+To derive the governing equation of the theorem, consider the control volume shown in Fig.~2.1.1, whose boundary is defined by the dashed control surface. Within the control volume there is a shaded element of volume $d\Vol$. If the density of the fluid is $\rho$, the mass of fluid in the element is $dm = \rho d\Vol$, the amount of extensive property $B$ contained in the fluid element is $dB = \beta dm = \beta\rho d\Vol$, and the total amount of extensive property within any volume is the integral of these elemental amounts over that volume:
+\[B = \iiint \beta\rho\, d\Vol \tag{2.1.1}\]
+where $\iiint$ indicates integration over a volume.
+
+Fluid flows from left to right through the control volume in Fig.~2.1.1, but no fluid passes through the upper or lower boundary. After a small interval of time $\Delta t$, the fluid mass inside the control volume at time $t$ has moved to the right and occupies the space delineated by dotted lines. Three regions of space can then be identified: region I, to the left, which the fluid mass occupies at time $t$ but not at $t+\Delta t$; region II, in the center, filled by the fluid mass at both points in time; and region III, on the right, outside the control volume, which the fluid mass occupies at $t+\Delta t$ but not at $t$. For the cross-hatched fluid mass initially within the control volume, the time rate of change of the extensive property can be defined by
+\[\od{B}{t} = \lim_{\Delta t\to0}\frac{1}{\Delta t}\left[(B_{\mathrm{II}}+B_{\mathrm{III}})_{t+\Delta t} - (B_{\mathrm{I}}+B_{\mathrm{II}})_t\right] \tag{2.1.2}\]
+where the subscripts $t$ and $t+\Delta t$ are used to denote the values of the subscripted
+% Source PDF 34
+\origpage{22}%
+% Source PDF 35
+\origpage{23}%
+quantities at these two time points. Rearranging (2.1.2) to separate the extensive property remaining within the control volume ($B_{\mathrm{II}}$) from that passing across the control surface ($B_{\mathrm I}$) and ($B_{\mathrm{III}}$) yields
+\[\od{B}{t} = \lim_{\Delta t\to0}\left\{\frac{1}{\Delta t}\left[(B_{\mathrm{II}})_{t+\Delta t} - (B_{\mathrm{II}})_t\right] + \frac{1}{\Delta t}\left[(B_{\mathrm{III}})_{t+\Delta t} - (B_{\mathrm I})_t\right]\right\} \tag{2.1.3}\]
+
+\bookfig{2.1.1}{Fluid control volume for derivation of the Reynolds transport theorem.}
+
+As $\Delta t$ approaches 0, region II becomes coincident with the control volume, and the first term in (2.1.3) becomes the time derivative ($d/dt$) of the amount of $B$ stored within the control volume:
+\[\lim_{\Delta t\to0}\frac{1}{\Delta t}\left[(B_{\mathrm{II}})_{t+\Delta t} - (B_{\mathrm{II}})_t\right] = \frac{d}{dt}\iiintcv \beta\rho\, d\Vol \tag{2.1.4}\]
+
+In this equation, the total derivative $d/dt$ is used to account for the case when the control volume is \emph{deformable} (i.e., changes in size and shape as time passes). If the control volume is \emph{fixed} in space and time, the total derivative can be replaced by the partial derivative $\partial/\partial t$ because the focus is on the time rate of change of the extensive property stored in the control volume without regard for its internal spatial distribution.
+
+The second term in Eq.~(2.1.3), involving $B_{\mathrm I}$ and $B_{\mathrm{III}}$, represents the flow of the extensive property across the control surface. Figure 2.1.1(\emph{c}) shows a close-up view of region III at the outlet from the control volume. An element of area in the outlet control surface is labeled $dA$, and the element of volume $d\Vol$ is the volume of the tube containing all the fluid passing through $dA$ in time $\Delta t$. The length of the tube is $\Delta l = V\Delta t$, the length of the flow path in time $\Delta t$. The volume of the tube is $d\Vol = \Delta l\cos\theta\, dA$ where $\theta$ is the angle between the velocity vector $\vect V$ and the direction normal to the area element $dA$. The amount of extensive property $B$ in the tube is $\beta\rho d\Vol = \beta\rho\Delta l\cos\theta\, dA$. The total amount of fluid in region III is found by integrating these elemental amounts over the entire outlet control surface. Thus the term in $B_{\mathrm{III}}$ in (2.1.3) can be written as
+\[\lim_{\Delta t\to0}\left\{\frac{1}{\Delta t}(B_{\mathrm{III}})_{t+\Delta t}\right\} = \lim_{\Delta t\to0}\frac{\displaystyle\iint\beta\rho\Delta l\cos\theta\, dA}{\Delta t} \tag{2.1.5}\]
+where the double integral $\iint$ indicates that the integral is over a surface.
+
+As $\Delta t$ approaches 0, the limit of the ratio $\Delta l/\Delta t$ is the magnitude of the fluid velocity $V$. Let the \emph{normal area vector} $\vect{dA}$ be defined as a vector of magnitude $dA$ with direction normal to the area $dA$ pointing \emph{outward} from the control surface; then the term $V\cos\theta\, dA$ can be expressed as the vector dot product $\vect V\cdot\vect{dA}$. So Eq.\ (2.1.5) can be rewritten to give the flow rate of the extensive property leaving the control surface as
+\[\lim_{\Delta t\to0}\left\{\frac{1}{\Delta t}(B_{\mathrm{III}})_{t+\Delta t}\right\} = \mathop{\iint}\limits_{\mathrm{III}}\beta\rho\,\vect V\cdot\vect{dA} \tag{2.1.6}\]
+
+% Source PDF 36
+\origpage{24}%
+A similar analysis may be made for fluid entering the control volume in region I [see Fig.~2.1.1(\emph{b})]. In this case, $\cos\theta$ is negative and $d\Vol = \Delta l\cos(180^\circ-\theta)\,dA = -\Delta l\cos\theta\,dA$, so that
+\[\begin{aligned}
+\lim_{\Delta t\to0}\left\{\frac{1}{\Delta t}(B_{\mathrm I})_t\right\} &= \lim_{\Delta t\to0}\frac{\displaystyle\iint\beta\rho(-\Delta l\cos\theta\, dA)}{\Delta t}\\
+&= -\mathop{\iint}\limits_{\mathrm I}\beta\rho\vect V\cdot\vect{dA}
+\end{aligned} \tag{2.1.7}\]
+Substituting (2.1.4), (2.1.6), and (2.1.7) into (2.1.3) gives
+\[\od{B}{t} = \frac{d}{dt}\iiintcv\beta\rho\, d\Vol + \mathop{\iint}\limits_{\mathrm{III}}\beta\rho\vect V\cdot\vect{dA} + \mathop{\iint}\limits_{\mathrm I}\beta\rho\vect V\cdot\vect{dA} \tag{2.1.8}\]
+For fluid entering the control volume, the angle between the velocity vector $\vect V$, pointing into the control volume, and the area vector $\vect{dA}$, pointing out, is in the range $90^\circ < \theta < 270^\circ$ for which $\cos\theta$ is negative [see Fig 2.1.1 (\emph{d})]. Consequently, $\vect V\cdot\vect{dA}$ is always negative for inflow. For fluid leaving the control volume $\cos\theta$ is positive, so $\vect V\cdot\vect{dA}$ is always positive for outflow. At the impermeable boundaries, $\vect V$ and $\vect{dA}$ are perpendicular and therefore $\vect V\cdot\vect{dA} = 0$. Thus, the integrals in (2.1.8) over inlet I and outlet III can be replaced by a single integral over the entire control surface representing the outflow minus inflow, or \emph{net outflow}, of extensive property $B$:
+\[\od{B}{t} = \frac{d}{dt}\iiintcv\beta\rho\, d\Vol + \iintcs\beta\rho\vect V\cdot\vect{dA} \tag{2.1.9}\]
+
+Equation (2.1.9) is the governing equation of the Reynolds transport theorem. It is used a number of times in this book, and it is worthwhile to review the meaning of each term. As stated previously, the equation will be used to provide a mechanism for taking physical laws normally applied to a discrete mass and applying them instead to continuously flowing fluid. In words, the Reynolds transport theorem states that the \emph{total rate of change of an extensive property} of a fluid is equal to the \emph{rate of change of extensive property stored in the control volume}, $d/dt\iiint\beta\rho d\Vol$, plus the net \emph{outflow of extensive property through the control surface}, $\iint\beta\rho\vect V\cdot\vect{dA}$. When using the theorem, inflows are always considered negative and outflows positive.
+
+In the following sections, the Reynolds transport theorem is applied to develop continuity, momentum, and energy equations for hydrologic processes.
+
+\section{Continuity Equations}
+
+The conservation of mass is the most useful physical principle in hydrologic analysis and is required in almost all applied problems. \emph{Continuity equations}
+% Source PDF 37
+\origpage{25}%
+expressing this principle can be developed for a fluid volume, for a flow cross-section, and for a point within a flow. In this chapter, only the \emph{integral equation of continuity} for a flow volume is developed. The equation for continuity at a point will be derived in Chap.~4 to describe flow in a porous medium, and the continuity equation at a cross section will be derived in Chap.~9 to describe flow at a river section. The integral equation of continuity is the basis for the other two forms.
+
+\subsection{Integral Equation of Continuity}
+
+The integral equation of continuity applies to a volume of fluid. If mass is the extensive property being considered in the Reynolds transport theorem, then $B = m$, and $\beta = dB/dm = 1$. By the law of conservation of mass, $dB/dt = dm/dt = 0$ because mass cannot be created or destroyed. Substituting these values into the Reynolds transport theorem (2.1.9) gives
+\[0 = \frac{d}{dt}\iiintcv\rho\, d\Vol + \iintcs\rho\vect V\cdot\vect{dA} \tag{2.2.1}\]
+which is the integral equation of continuity for an unsteady, variable-density flow.
+
+If the flow has constant density, $\rho$ can be divided out of both terms of (2.2.1), leaving
+\[\frac{d}{dt}\iiintcv d\Vol + \iintcs\vect V\cdot\vect{dA} = 0 \tag{2.2.2}\]
+The integral $\iiint d\Vol$ is the volume of fluid stored in the control volume, denoted by $S$, so the first term in (2.2.2) is the time rate of change of storage $dS/dt$. The second term, the net outflow, can be split into inflow $I(t)$ and outflow $Q(t)$:
+\[\iintcs\vect V\cdot\vect{dA} = \mathop{\iint}\limits_{\text{outlet}}\vect V\cdot\vect{dA} + \mathop{\iint}\limits_{\text{inlet}}\vect V\cdot\vect{dA} = Q(t) - I(t) \tag{2.2.3}\]
+and the integral equation of continuity can be rewritten
+\[\od{S}{t} + Q(t) - I(t) = 0\]
+or
+\[\od{S}{t} = I(t) - Q(t) \tag{2.2.4}\]
+which is the integral equation of continuity for an unsteady, constant density flow, used extensively in this book. When the flow is steady, $dS/dt = 0$, and (2.2.2) reduces to
+% Source PDF 38
+\origpage{26}%
+\[\iintcs\vect V\cdot\vect{dA} = 0 \tag{2.2.5}\]
+which states that the volumetric inflow rate and outflow rate are equal; that is, $I(t) = Q(t)$. A steady flow is one in which the velocity at every point in the flow is constant in time. A simple way of thinking about this is to imagine taking a ``snapshot'' of the flow now, and again five minutes later; if the the flow is steady, the two snapshots will be identical.
+
+If the total amounts of inflow and outflow are equal, the system is said to be \emph{closed} so that
+\[\int_{-\infty}^{\infty} I(t)\,dt = \int_{-\infty}^{\infty} Q(t)\,dt \tag{2.2.6}\]
+When this condition does not hold, the system is \emph{open}. The hydrologic cycle is a closed system for water, but the rainfall-runoff process on a watershed is an open system, because not all the rainfall becomes runoff; some is returned to the atmosphere through evaporation.
+
+The continuity equations above are derived for \emph{single phase} flow, that is, a liquid or a gas, but not both together. In multiphase situations, such as when water is evaporating, the liquid and gaseous phases of water must be carefully distinguished. A continuity equation should be written separately for each phase of the flow; for each phase $dB/dt$ is the rate at which mass is being added to, or taken from, that phase.
+
+\section{Discrete Time Continuity}
+
+Because most hydrologic data are available only at discrete time intervals, it is necessary to reformulate the continuity equation (2.2.4) on a discrete time basis. Suppose that the time horizon is divided into intervals of length $\Delta t$, indexed by $j$. Equation (2.2.4) can be rewritten as $dS = I(t)\,dt - Q(t)\,dt$ and integrated over the $j$th time interval to give
+\[\int_{S_{j-1}}^{S_j} dS = \int_{(j-1)\Delta t}^{j\Delta t} I(t)\,dt - \int_{(j-1)\Delta t}^{j\Delta t} Q(t)\,dt \tag{2.3.1}\]
+or
+\[S_j - S_{j-1} = I_j - Q_j \qquad\qquad j = 1, 2, \ldots \tag{2.3.2}\]
+where $I_j$ and $Q_j$ are the volumes of inflow and outflow in the $j$th time interval. Note that in Eq.~(2.2.4), $I(t)$ and $Q(t)$ are flow rates, having dimensions [L$^3$/T], while $S$ is a volume, having dimensions [L$^3$]. In (2.3.2), all the variables have dimensions [L$^3$]. If the incremental change in storage is denoted by $\Delta S_j$, then one writes $\Delta S_j = I_j - Q_j$, and
+\[S_j = S_{j-1} + \Delta S_j \tag{2.3.3}\]
+% Source PDF 39
+\origpage{27}%
+If the initial storage at time 0 is $S_0$, then $S_1 = S_0 + I_1 - Q_1$, $S_2 = S_1 + I_2 - Q_2$, and so on. By substituting for intermediate storage values, one obtains
+\[S_j = S_0 + \sum_{i=1}^{j}(I_i - Q_i) \tag{2.3.4}\]
+which is the discrete-time continuity equation.
+
+\subsection{Data Representation}
+
+The functions $Q(t)$ and $I(t)$ are defined on a continuous time domain; that is, a value of the function is defined at every instant of the time domain, and these values can change from one instant to the next [Fig.~2.3.1(\emph{a})]. Figure 2.3.1 shows two methods by which a continuous time function can be represented on a discrete time domain. The first method [Fig.~2.3.1(\emph{b})] uses a \emph{sample data function} in which the value of a function $Q(t)$ in the $j$th time interval, $Q_j$, is given simply by the instantaneous value of $Q(t)$ at time $j\Delta t$:
+\[Q_j = Q(t_j) = Q(j\Delta t) \tag{2.3.5}\]
+The dimensions of $Q(t)$ and $Q_j$ are the same, either [L$^3$/T] or [L/T].
+
+The second method uses a \emph{pulse data function} [Fig.~2.3.1(\emph{c})], in which the value of the discrete time function $Q_j$ is given by the area under the continuous time function:
+\[Q_j = \int_{(j-1)\Delta t}^{j\Delta t} Q(t)\,dt \tag{2.3.6}\]
+Here $Q_j$ has dimensions of [L$^3$] or [L] for $Q(t)$ in dimensions of [L$^3$/T] or [L/T], respectively. Alternatively, the dimensions of $Q_j$ and $Q(t)$ can be kept the same if $Q_j$ is calculated as the \emph{average rate} over the interval:
+\[Q_j = \frac{1}{\Delta t}\int_{(j-1)\Delta t}^{j\Delta t} Q(t)\,dt \tag{2.3.7}\]
+
+\bookfig{2.3.1}{A continuous time function $Q(t)$, (\emph{a}), can be defined on a discrete time domain either by a sampled data system (\emph{b}), in which instantaneous values of the continuous time function are used, or by a pulse data system (\emph{c}), in which the integral or average value of the function over the interval is used.}
+
+The two principle variables of interest in hydrology, streamflow and precipitation, are measured as sample data and pulse data respectively. When the values of streamflow and precipitation are recorded by gages at a given instant, the streamflow gage value is the flow rate at that instant, while the precipitation gage value is the accumulated depth of precipitation which has occurred up to that instant. The successive differences of the measurements of accumulated precipitation form a pulse data series (in inches or centimeters). When divided by the time interval $\Delta t$, as in Eq.~(2.3.7), the resulting data give the \emph{precipitation intensity} (in inches per hour or centimeters per hour). The continuity equation must be applied carefully when using such discrete time data.
+
+\begin{example}{2.3.1}
+Calculate the storage of water on a watershed as a function of time given the data in columns 3 and 4 of Table 2.3.1 for incremental precipitation
+% Source PDF 40
+\origpage{28}%
+over the watershed and streamflow measured at its outlet. These data are adapted from a flood that occurred on Shoal Creek at Northwest Park in Austin, Texas on May 24--25, 1981. The watershed area is 7.03~mi$^2$. Assume that the initial storage is zero.
+\solution The precipitation input is recorded as a pulse data sequence in column 3; the value shown is the incremental depth for the preceding time interval (e.g., the value shown at $t = 0.5$~h, 0.15~in, is the precipitation depth occurring during the first 0.5~h and the value shown at $t = 1$~h, 0.26~in, is the incremental precipitation
+% Source PDF 41
+\origpage{29}%
+between $t = 0.5$~h and $t = 1$~h, and so on). The streamflow output is recorded as a sample data sequence; the value shown is the instantaneous flow rate (e.g., the streamflow rate is 246~cfs at $t = 0.5$~h, 283~cfs at $t = 1$~h, and so on). To apply the discrete time continuity equation (2.3.4), the streamflow must be converted to a pulse data sequence. The time interval is $\Delta t = 0.5~\text{h} = 0.5\times3600~\text{s} = 1800$~s. For each 0.5~h interval, the volume of streamflow is calculated by averaging the streamflow rates at the ends of the interval and multiplying by $\Delta t$. The equivalent depth over the watershed of incremental streamflow is then calculated by dividing the streamflow volume by the watershed area, which is $7.03~\text{mi}^2 = 7.03\times5280^2~\text{ft}^2 = 1.96\times10^8$~ft$^2$.
+
+For example, during the first time interval, between 0 and 0.5~h, the streamflows [Col.(4)] are $Q(0) = 203$~cfs and $Q(0.5) = 246$~cfs, so the incremental volume in this interval is $[(203+246)/2]\times\Delta t = 224.5\times1800 = 4.04\times10^5$~ft$^3$. The equivalent depth over the watershed is $Q_1 = 4.04\times10^5/1.96\times10^8 = 2.06\times10^{-3}~\text{ft} = 2.06\times10^{-3}\times12~\text{in} = 0.02$~in, as shown in column 5.
+
+The incremental precipitation $I_1$ for the same time interval is 0.15~in, so the incremental change in storage is found from Eq.~(2.3.2) with $j = 1$:
+\begin{align*}
+\Delta S_1 &= I_1 - Q_1\\
+&= 0.15 - 0.02\\
+&= 0.13~\text{in}
+\end{align*}
+as shown in column 6. The cumulative storage on the watershed is found from (2.3.3) with $j = 1$ and initial storage $S_0 = 0$:
+\begin{align*}
+S_1 &= S_0 + \Delta S_1\\
+&= 0 + 0.13\\
+&= 0.13~\text{in}
+\end{align*}
+as shown in column 7. The calculations for succeeding time intervals are similar. Table 2.3.1 shows that of the 6.31~in total precipitation, 5.45~in, or 86 percent, appeared as streamflow at the watershed outlet in the eight hours after precipitation began. The remaining 0.86~in was retained in storage on the watershed. In columns 5 and 6 it can be seen that after precipitation ceased, all streamflow was drawn directly from storage.
+
+The values of incremental precipitation and streamflow, change in storage, and cumulative storage are plotted in Fig.~2.3.2. The critical time is $t = 2.5$~h, when the maximum storage occurs. Before 2.5~h, precipitation exceeds streamflow and there is a gain in storage; after 2.5~h, the reverse occurs and there is a loss in storage.
+\end{example}
+
+\begin{table}[htbp]
+\tabcap{2.3.1}{The time distribution of storage on a watershed calculated using the discrete-time continuity equation (Example 2.3.1)}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+\multicolumn{1}{l}{\textbf{1}} & \multicolumn{1}{l}{\textbf{2}} & \multicolumn{1}{l}{\textbf{3}} & \multicolumn{1}{l}{\textbf{4}} & \multicolumn{1}{l}{\textbf{5}} & \multicolumn{1}{l}{\textbf{6}} & \multicolumn{1}{l@{}}{\textbf{7}}\\
+\multicolumn{1}{l}{\textbf{Time}} & \multicolumn{1}{l}{\textbf{Time}} & \multicolumn{1}{l}{\textbf{Incremental}} & \multicolumn{1}{l}{\textbf{Instantaneous}} & \multicolumn{1}{l}{\textbf{Incremental}} & \multicolumn{1}{l}{\textbf{Incremental}} & \multicolumn{1}{l@{}}{\textbf{Cumulative}}\\
+\multicolumn{1}{l}{\textbf{interval}} & & \multicolumn{1}{l}{\textbf{precipitation}} & \multicolumn{1}{l}{\textbf{streamflow}} & \multicolumn{1}{l}{\textbf{streamflow}} & \multicolumn{1}{l}{\textbf{storage}} & \multicolumn{1}{l@{}}{\textbf{storage}}\\
+\multicolumn{1}{l}{$j$} & \multicolumn{1}{l}{$t$} & \multicolumn{1}{l}{$I_j$} & \multicolumn{1}{l}{$Q(t)$} & \multicolumn{1}{l}{$Q_j$} & \multicolumn{1}{l}{$\Delta S_j$} & \multicolumn{1}{l@{}}{$S_j$}\\
+ & \multicolumn{1}{l}{\textbf{(h)}} & \multicolumn{1}{l}{\textbf{(in)}} & \multicolumn{1}{l}{\textbf{(cfs)}} & \multicolumn{1}{l}{\textbf{(in)}} & \multicolumn{1}{l}{\textbf{(in)}} & \multicolumn{1}{l@{}}{\textbf{(in)}}\\
+\midrule
+ & 0.0 & & 203 & & & 0.00\\
+1 & 0.5 & 0.15 & 246 & 0.02 & 0.13 & 0.13\\
+2 & 1.0 & 0.26 & 283 & 0.03 & 0.23 & 0.36\\
+3 & 1.5 & 1.33 & 828 & 0.06 & 1.27 & 1.62\\
+4 & 2.0 & 2.20 & 2323 & 0.17 & 2.03 & 3.65\\
+5 & 2.5 & 2.08 & 5697 & 0.44 & 1.64 & 5.29\\
+6 & 3.0 & 0.20 & 9531 & 0.84 & $-0.64$ & 4.65\\
+7 & 3.5 & 0.09 & 11025 & 1.13 & $-1.04$ & 3.61\\
+8 & 4.0 & & 8234 & 1.06 & $-1.06$ & 2.55\\
+9 & 4.5 & & 4321 & 0.69 & $-0.69$ & 1.85\\
+10 & 5.0 & & 2246 & 0.36 & $-0.36$ & 1.49\\
+11 & 5.5 & & 1802 & 0.22 & $-0.22$ & 1.27\\
+12 & 6.0 & & 1230 & 0.17 & $-0.17$ & 1.10\\
+13 & 6.5 & & 713 & 0.11 & $-0.11$ & 1.00\\
+14 & 7.0 & & 394 & 0.06 & $-0.06$ & 0.93\\
+15 & 7.5 & & 354 & 0.04 & $-0.04$ & 0.89\\
+16 & 8.0 & & 303 & 0.04 & $-0.04$ & 0.86\\[1ex]
+\multicolumn{1}{l}{Total} & & 6.31 & & 5.45 & & \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\bookfig{2.3.2}{The time distribution of storage on a watershed calculated using the discrete-time continuity equation (Example 2.3.1).}
+
+\section{Momentum Equations}
+
+When the Reynolds transport theorem is applied to fluid momentum, the extensive property is $\vect B = m\vect V$, and $\bm\beta = d\vect B/dm = \vect V$. By Newton's second law, the time rate of change of momentum is equal to the net force applied in a given direction, so $d\vect B/dt = d(m\vect V)/dt = \Sigma\,\vect F$. Substituting into the Reynolds transport theorem (2.1.9), results in
+% Source PDF 42
+\origpage{30}%
+\[\sum\vect F = \frac{d}{dt}\iiintcv\vect V\rho\, d\Vol + \iintcs\vect V\rho\vect V\cdot\vect{dA} \tag{2.4.1}\]
+the integral momentum equation for an unsteady, nonuniform flow. A \emph{nonuniform flow} is one in which the velocity does vary in space; in a \emph{uniform flow} there is no spatial variation.
+
+If a nonuniform flow is steady (in time), the time derivative in Eq.~(2.4.1) drops out, leaving
+\[\sum\vect F = \iintcs\vect V\rho\vect V\cdot\vect{dA} \tag{2.4.2}\]
+For a steady uniform flow the velocity is the same at all points on the control surface, and therefore the integral over the control surface is zero and the forces applied to the system are in equilibrium:
+\[\sum\vect F = 0 \tag{2.4.3}\]
+
+% Source PDF 43
+\origpage{31}%
+% Source PDF 44
+\origpage{32}%
+\subsection{Steady Uniform Flow in an Open Channel}
+
+In this section, the momentum equation is applied to steady uniform flow in an open channel. The more complex case of unsteady nonuniform flow is treated in Sec.~9.1. Figure 2.4.1 shows a steady flow in a uniform channel, that is, a channel whose cross section, slope, and boundary roughness do not change along its length. The continuity, momentum, and energy equations can be applied to the control volume between sections 1 and 2.
+
+\runin{Continuity.} For steady flow, Eq.~(2.2.5) holds and $Q_1 = Q_2$; for uniform flow, the velocity is the same everywhere in the flow, so $V_1 = V_2$. Hence, cross-sectional area $A_1 = Q_1/V_1 = Q_2/V_2 = A_2$, and since the channel is uniform, it follows that the depths are also equal, $y_1 = y_2$.
+
+\runin{Energy.} The energy equation from fluid mechanics (Roberson and Crowe, 1985) is written for sections 1 and 2 as
+\[z_1 + y_1 + V_1^2/2g = z_2 + y_2 + V_2^2/2g + h_f \tag{2.4.4}\]
+where $z$ is the bed elevation, $g$ is the acceleration due to gravity, and $h_f$ is the head loss between the two sections. Head loss is the energy lost due to friction effects per unit weight of fluid. With $V_1 = V_2$ and $y_1 = y_2$, (2.4.4) reduces to
+\[h_f = z_1 - z_2 \tag{2.4.5}\]
+Dividing both sides by $L$, the length of the channel, the following is obtained.
+\[\frac{h_f}{L} = \frac{z_1 - z_2}{L} \tag{2.4.6}\]
+
+\bookfig{2.4.1}{Steady uniform flow in an open channel.}
+
+The bed slope $S_0 = \tan\theta$ where $\theta$ is the angle of inclination of the channel bed. If $\theta$ is small ($<10^\circ$), then $\tan\theta\approx\sin\theta = (z_1-z_2)/L$. In this case, the
+% Source PDF 45
+\origpage{33}%
+\emph{friction slope}, $S_f = h_f/L$, is equal to the bed slope $S_0$. It is assumed in this analysis that the only source of energy loss is friction between the flow and the channel wall. In general, energy can also be lost because of such factors as wind shear on the surface and eddy motion arising from abrupt changes in the channel geometry, but these effects will not be discussed until Chap.~9. When wall friction is the only source of energy loss, the slope of the energy grade line is equal to the friction slope $S_f$, as shown in Fig.~2.4.1.
+
+\runin{Momentum.} There are three forces acting on the fluid control volume: friction, gravity, and pressure. Of these, the pressure forces at the two ends of the section are equal and cancel each other for uniform flow (because $y_1 = y_2$). So the friction and gravity forces must be balanced, because, with the flow steady and uniform, Eq.~(2.4.3) applies ($\Sigma\vect F = 0$). The friction force $\vect F_f$ is equal to the product of the \emph{wall shear stress} $\tau_0$ and the area over which it acts, $PL$, where $P$ is the \emph{wetted perimeter} of the cross section; that is, $\vect F_f = -\tau_0PL$, where the negative sign indicates that the friction force acts opposite to the direction of flow. The weight of fluid in the control volume is $\gamma AL$, where $\gamma$ is the \emph{specific weight} of the fluid (weight per unit volume); the gravity force on the fluid, $\vect F_g$, is the component of the weight acting in the direction of flow, that is, $\vect F_g = \gamma AL\sin\theta$. Hence
+\[\sum\vect F = 0 = -\tau_0PL + \gamma AL\sin\theta \tag{2.4.7}\]
+When $\theta$ is small, $\sin\theta\approx S_0$, so the approximation is made that
+\[\begin{aligned}\tau_0 &= \frac{\gamma ALS_0}{PL}\\ &= \gamma RS_0\end{aligned} \tag{2.4.8}\]
+where $R = A/P$ is the \emph{hydraulic radius}. For a steady uniform flow, $S_0 = S_f$, so
+\[\tau_0 = \gamma RS_f \tag{2.4.9}\]
+
+By a similar analysis, Henderson (1966) showed that (2.4.9) is also valid for nonuniform flow, although the bed slope $S_0$ and friction slope $S_f$ are no longer equal. Equation (2.4.9) expresses a linkage between the momentum and energy principles in that the effects of friction are represented from the momentum viewpoint as the wall shear stress $\tau_0$ and from the energy viewpoint as a rate of energy dissipation $S_f$.
+
+\section{Open Channel Flow}
+
+Open channel flow is channel flow with a free surface, such as flow in a river or in a partially full pipe. In this section the \emph{Manning equation} to determine the velocity of open channel flow is derived, on the basis of the \emph{Darcy-Weisbach} equation for head losses due to wall friction.
+
+In fluid mechanics, the head loss $h_f$ over a length $L$ of pipe of diameter $D$ for a flow with velocity $V$ is given by the Darcy-Weisbach equation
+% Source PDF 46
+\origpage{34}%
+\[h_f = \ff\frac{L}{D}\frac{V^2}{2g} \tag{2.5.1}\]
+where $\ff$ is the Darcy-Weisbach friction factor and $g$ is the acceleration due to gravity (Roberson and Crowe, 1985). Using the definition of friction slope, $S_f = h_f/L$, (2.5.1) can be solved for $V$:
+\[V = \sqrt{\frac{2g}{\ff}DS_f} \tag{2.5.2}\]
+The hydraulic radius $R$ of a circular pipe is $R = A/P = (\pi D^2/4)/\pi D = D/4$, so the pipe diameter $D$ can be replaced in (2.5.2) by
+\[D = 4R \tag{2.5.3}\]
+to give the Darcy-Weisbach equation:
+\[V = \sqrt{\frac{8g}{\ff}RS_f} \tag{2.5.4}\]
+The \emph{Chezy C} is defined as $C = \sqrt{8g/\ff}$; using this symbol, (2.5.4) is rewritten
+\[V = C\sqrt{RS_f} \tag{2.5.5}\]
+which is \emph{Chezy's equation} for open channel flow. Manning's equation is produced from Chezy's equation by setting $C = R^{1/6}/n$, where $n$ is the \emph{Manning roughness coefficient}:
+\[V = \frac{R^{2/3}S_f^{1/2}}{n} \tag{2.5.6}\]
+Manning's equation (2.5.6) is valid for SI units, with $R$ in meters and $V$ in meters per second ($S_f$ is dimensionless). Values of Manning's $n$ for various surfaces are listed in Table 2.5.1. For $V$ in feet per second and $R$ in feet, Manning's equation is rewritten
+\[V = \frac{1.49}{n}R^{2/3}S_f^{1/2} \tag{2.5.7}\]
+[$1.49 = (3.281)^{1/3}$ and 3.281~ft = 1~m]. By comparing Eqs.~(2.5.4) and (2.5.6), Manning's $n$ can be expressed in terms of the Darcy-Weisbach friction factor $\ff$, as follows:
+\[n = \sqrt{\frac{\ff}{8g}}R^{1/6} \tag{2.5.8}\]
+with all values in SI units.
+
+Manning's equation is valid for \emph{fully turbulent flow}, in which the Darcy-Weisbach friction factor $\ff$ is independent of the \emph{Reynolds number Re}. Henderson (1966) gives the following criterion for fully turbulent flow:
+% Source PDF 47
+\origpage{35}%
+\[n^6\sqrt{RS_f} \ge 1.9\times10^{-13} \text{ with R in feet} \tag{2.5.9\emph{a}}\]
+or
+\[n^6\sqrt{RS_f} \ge 1.1\times10^{-13} \text{ with R in meters} \tag{2.5.9\emph{b}}\]
+
+\begin{table}[htbp]
+\tabcap{2.5.1}{Manning roughness coefficients for various open channel surfaces}
+\small
+\begin{tabular}{@{}l@{\hspace{5em}}l@{}}
+\toprule
+ & \textbf{Typical}\\
+ & \textbf{Manning roughness}\\
+\textbf{Material} & \textbf{coefficient}\\
+\midrule
+Concrete & 0.012\\[.6ex]
+Gravel bottom with sides --- concrete & 0.020\\
+\phantom{Gravel bottom with sides} --- mortared stone & 0.023\\
+\phantom{Gravel bottom with sides} --- riprap & 0.033\\[.6ex]
+Natural stream channels\\
+\quad Clean, straight stream & 0.030\\
+\quad Clean, winding stream & 0.040\\
+\quad Winding with weeds and pools & 0.050\\
+\quad With heavy brush and timber & 0.100\\[.6ex]
+Flood Plains\\
+\quad Pasture & 0.035\\
+\quad Field crops & 0.040\\
+\quad Light brush and weeds & 0.050\\
+\quad Dense brush & 0.070\\
+\quad Dense trees & 0.100\\
+\bottomrule
+\end{tabular}
+\tabsource{\emph{Source:} Chow, 1959.}
+\end{table}
+
+\begin{example}{2.5.1}
+There is uniform flow in a 200-ft wide rectangular channel with bed slope 0.03 percent and Manning's $n$ is 0.015. If the depth is 5~ft, calculate the velocity and flow rate, and verify that the flow is fully turbulent so that Manning's equation applies.
+\solution The wetted perimeter in the channel is $P = 200 + 2\times5 = 210$~ft. The hydraulic radius is $R = A/P = 200\times5/210 = 4.76$~ft. The flow velocity is given by Manning's equation with $n = 0.015$ and $S_f = S_0$ (for uniform flow) $= 0.03\% = 0.0003$.
+\begin{align*}
+V &= \frac{1.49}{n}R^{2/3}S_f^{1/2}\\
+&= \frac{1.49}{0.015}(4.76)^{2/3}(0.0003)^{1/2}\\
+&= 4.87~\text{ft/s}
+\end{align*}
+The flow rate is $Q = VA = 4.87\times200\times5 = 4870$~cfs. The criterion for fully turbulent flow is calculated from (2.5.9\emph{a}):
+% Source PDF 48
+\origpage{36}%
+\begin{align*}
+n^6\sqrt{RS_f} &= (0.015)^6(4.76\times0.0003)^{1/2}\\
+&= 4.3\times10^{-13}
+\end{align*}
+which is greater than $1.9\times10^{-13}$ so the criterion is satisfied and Manning's equation is applicable.
+\end{example}
+
+In the event that the flow is not fully turbulent, the flow velocity may be computed with the Darcy-Weisbach equation (2.5.4), calculating the friction factor $\ff$ as a function of the Reynolds number $Re$ and the boundary roughness. Figure (2.5.1) shows a modified form of the \emph{Moody diagram} for pipe flow; the pipe diameter $D$ is replaced by $4R$. The Reynolds number is given by
+\[Re = \frac{4VR}{\nu} \tag{2.5.10}\]
+where $\nu$ is the \emph{kinematic viscosity} of water, given in Table 2.5.2 as a function of temperature. The \emph{relative roughness} $\epsilon$ is defined by
+\[\epsilon = \frac{k_s}{4R} \tag{2.5.11}\]
+where $k_s$ is the size of sand grains resulting in a surface resistance equivalent to that observed in the channel.
+
+Figure 2.5.1 for open channel flow was constructed from equations presented by Chow (1959) and Henderson (1966). For Reynolds number less than 2000, the flow is \emph{laminar}, and
+\[\ff = \frac{C_L}{Re} \tag{2.5.12}\]
+where $C_L = 96$ for a smooth-surfaced channel of infinite width and larger if the surface is rough (Chow, 1959; Emmett, 1978). As the Reynolds number increases past 2000, the flow enters a region where both laminar and turbulent effects govern friction losses and the friction factor is given by a modified form of the Colebrook-White equation (Henderson, 1966):
+\[\begin{aligned}
+\frac{1}{\sqrt{\ff}} &= -2\log_{10}\left[\frac{k_s}{12R} + \frac{2.5}{Re\sqrt{\ff}}\right]\\
+&= -2\log_{10}\left[\frac{\epsilon}{3} + \frac{2.5}{Re\sqrt{\ff}}\right]
+\end{aligned} \tag{2.5.13}\]
+
+For large Reynolds numbers, that is, in the upper right region of the Moody diagram, the flow is fully turbulent, and the friction factor is a function of the relative roughness alone. Eq.~(2.5.13) reduces to
+\[\frac{1}{\sqrt{\ff}} = -2\log_{10}\left(\frac{\epsilon}{3}\right) \tag{2.5.14}\]
+% Source PDF 49
+\origpage{37}%
+\bookfig{2.5.1}{Moody diagram for open channel flow.}
+% Source PDF 50
+\origpage{38}%
+\begin{table}[htbp]
+\tabcap{2.5.2}{Physical properties of water at standard atmospheric pressure}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+ & & \multicolumn{1}{l}{\textbf{Specific}} & \multicolumn{1}{l}{\textbf{Dynamic}} & \multicolumn{1}{l}{\textbf{Kinematic}} & \multicolumn{1}{l@{}}{\textbf{Vapor}}\\
+\multicolumn{1}{@{}l}{\textbf{Temperature}} & \multicolumn{1}{l}{\textbf{Density}} & \multicolumn{1}{l}{\textbf{weight}} & \multicolumn{1}{l}{\textbf{viscosity}} & \multicolumn{1}{l}{\textbf{viscosity}} & \multicolumn{1}{l@{}}{\textbf{pressure}}\\
+\midrule
+ & \multicolumn{1}{l}{\textbf{kg/m$^3$}} & \multicolumn{1}{l}{\textbf{N/m$^3$}} & \multicolumn{1}{l}{\textbf{N$\cdot$s/m$^2$}} & \multicolumn{1}{l}{\textbf{m$^2$/s}} & \multicolumn{1}{l@{}}{\textbf{N/m$^2$ abs.}}\\
+\midrule
+0\dC & 1000 & 9810 & $1.79\times10^{-3}$ & $1.79\times10^{-6}$ & 611\\
+5\dC & 1000 & 9810 & $1.51\times10^{-3}$ & $1.51\times10^{-6}$ & 872\\
+10\dC & 1000 & 9810 & $1.31\times10^{-3}$ & $1.31\times10^{-6}$ & 1230\\
+15\dC & 999 & 9800 & $1.14\times10^{-3}$ & $1.14\times10^{-6}$ & 1700\\
+20\dC & 998 & 9790 & $1.00\times10^{-3}$ & $1.00\times10^{-6}$ & 2340\\
+25\dC & 997 & 9781 & $8.91\times10^{-4}$ & $8.94\times10^{-7}$ & 3170\\
+30\dC & 996 & 9771 & $7.96\times10^{-4}$ & $7.99\times10^{-7}$ & 4250\\
+35\dC & 994 & 9751 & $7.20\times10^{-4}$ & $7.24\times10^{-7}$ & 5630\\
+40\dC & 992 & 9732 & $6.53\times10^{-4}$ & $6.58\times10^{-7}$ & 7380\\
+50\dC & 988 & 9693 & $5.47\times10^{-4}$ & $5.54\times10^{-7}$ & 12,300\\
+60\dC & 983 & 9643 & $4.66\times10^{-4}$ & $4.74\times10^{-7}$ & 20,000\\
+70\dC & 978 & 9594 & $4.04\times10^{-4}$ & $4.13\times10^{-7}$ & 31,200\\
+80\dC & 972 & 9535 & $3.54\times10^{-4}$ & $3.64\times10^{-7}$ & 47,400\\
+90\dC & 965 & 9467 & $3.15\times10^{-4}$ & $3.26\times10^{-7}$ & 70,100\\
+100\dC & 958 & 9398 & $2.82\times10^{-4}$ & $2.94\times10^{-7}$ & 101,300\\
+\midrule
+ & \multicolumn{1}{l}{\textbf{slugs/ft$^3$}} & \multicolumn{1}{l}{\textbf{lb/ft$^3$}} & \multicolumn{1}{l}{\textbf{lb-sec/ft$^2$}} & \multicolumn{1}{l}{\textbf{ft$^2$/sec}} & \multicolumn{1}{l@{}}{\textbf{psia}}\\
+\midrule
+40\dF & 1.94 & 62.43 & $3.23\times10^{-5}$ & $1.66\times10^{-5}$ & 0.122\\
+50\dF & 1.94 & 62.40 & $2.73\times10^{-5}$ & $1.41\times10^{-5}$ & 0.178\\
+60\dF & 1.94 & 62.37 & $2.36\times10^{-5}$ & $1.22\times10^{-5}$ & 0.256\\
+70\dF & 1.94 & 62.30 & $2.05\times10^{-5}$ & $1.06\times10^{-5}$ & 0.363\\
+80\dF & 1.93 & 62.22 & $1.80\times10^{-5}$ & $0.930\times10^{-5}$ & 0.506\\
+100\dF & 1.93 & 62.00 & $1.42\times10^{-5}$ & $0.739\times10^{-5}$ & 0.949\\
+120\dF & 1.92 & 61.72 & $1.17\times10^{-5}$ & $0.609\times10^{-5}$ & 1.69\\
+140\dF & 1.91 & 61.38 & $0.981\times10^{-5}$ & $0.514\times10^{-5}$ & 2.89\\
+160\dF & 1.90 & 61.00 & $0.838\times10^{-5}$ & $0.442\times10^{-5}$ & 4.74\\
+180\dF & 1.88 & 60.58 & $0.726\times10^{-5}$ & $0.385\times10^{-5}$ & 7.51\\
+200\dF & 1.87 & 60.12 & $0.637\times10^{-5}$ & $0.341\times10^{-5}$ & 11.53\\
+212\dF & 1.86 & 59.83 & $0.593\times10^{-5}$ & $0.319\times10^{-5}$ & 14.70\\
+\bottomrule
+\end{tabular*}
+\tabsource{\emph{Source:} Roberson, J. A., and C. T. Crowe, Engineering Fluid Mechanics, 2nd ed., Houghton Mifflin, Boston, 1980, Table A-5, p.~642. Used with permission.}
+\end{table}
+
+For this case, the friction factor $\ff$ can be eliminated between Eqs.~(2.5.14) and (2.5.8) to solve for the relative roughness $\epsilon$ as a function of Manning's $n$ and hydraulic radius $R$:
+\[\epsilon = 3\times10^{-\phi R^{1/6}/(4n\sqrt{2g})} \tag{2.5.15}\]
+where $\phi = 1$ for SI units and 1.49 for English units. To use the Moody diagram given $R$ and $V$, $\epsilon$ is calculated using (2.5.15) with the given value of $n$, then the Reynolds number is computed using (2.5.10) and the corresponding value of $\ff$ read from Fig.~2.5.1. An estimate of $V$ is obtained from Eq.~(2.5.4), and the process is repeated iteratively until the values for $V$ converge.
+
+% Source PDF 51
+\origpage{39}%
+The Moody diagram given here for open channel flow has some limitations. First, it accounts for resistance due to friction elements randomly distributed on the channel wall, but it does not account for form drag associated with nonuniformities in the channel. Emmett (1978) found that the friction factor for thin sheet flows on soil or grass surfaces could be as much as a factor of 10 greater than the value for friction drag alone. Also, the Moody diagram is valid only for fixed bed channels, not for erodable ones. The shape of the cross section (rectangular, triangular, circular, etc.) has some influence on the friction factor but the effect is not large. Because of these limitations, the Moody diagram shown should be applied only to lined channels with uniform cross section.
+
+\section{Porous Medium Flow}
+
+A porous medium is an interconnected structure of tiny conduits of various shapes and sizes. For steady uniform flow in a circular pipe of diameter $D$, (2.4.9) remains valid:
+\[\tau_0 = \gamma RS_f \tag{2.6.1}\]
+with the hydraulic radius $R = D/4$. For laminar flow in a circular conduit, the wall shear stress is given by
+\[\tau_0 = \frac{8\mu V}{D} \tag{2.6.2}\]
+where $\mu$ is the dynamic viscosity of the fluid. Combining (2.6.1) and (2.6.2) gives
+\[V = \left(\frac{\gamma D^2}{32\mu}\right)S_f \tag{2.6.3}\]
+which is the \emph{Hagen-Poiseulle equation} for laminar flow in a circular conduit.
+
+For flow in a porous medium, part of the cross-sectional area $A$ is occupied by soil or rock strata, so the ratio $Q/A$ does not equal the actual fluid velocity, but defines a volumetric flux $q$ called the \emph{Darcy flux}. \emph{Darcy's law} for flow in a porous medium is written from (2.6.3) as
+\[\frac{Q}{A} = q = KS_f \tag{2.6.4}\]
+where $K$ is the \emph{hydraulic conductivity} of the medium, $K = \gamma D^2/32\mu$. Values of the hydraulic conductivity for various porous media are shown in Table 2.6.1 along with values of the \emph{porosity} $\eta$, the ratio of the volume of voids to the total volume of the medium. The actual average fluid velocity in the medium is
+\[V_a = \frac{q}{\eta} \tag{2.6.5}\]
+
+Darcy's law is valid so long as flow is laminar. Flow in a circular conduit is laminar when its Reynolds number
+% Source PDF 52
+\origpage{40}%
+\[Re = \frac{VD}{\nu} \tag{2.6.6}\]
+is less than 2000, a condition satisfied by almost all naturally occurring flows in porous media.
+
+\begin{table}[htbp]
+\tabcap{2.6.1}{Hydraulic conductivity and porosity of unconsolidated porous media}
+\small
+\begin{tabular}{@{}l@{\hspace{4em}}l@{\hspace{4em}}l@{}}
+\toprule
+ & \textbf{Hydraulic} & \\
+ & \textbf{conductivity} & \textbf{Porosity}\\
+\textbf{Material} & $K$ \textbf{(cm/s)} & $\eta$ \textbf{(\%)}\\
+\midrule
+Gravel & $10^{-1}$--$10^2$ & 25--40\\
+Sand & $10^{-5}$--1 & 25--50\\
+Silt & $10^{-7}$--$10^{-3}$ & 35--50\\
+Clay & $10^{-9}$--$10^{-5}$ & 40--70\\
+\bottomrule
+\end{tabular}
+\tabsource{\emph{Source:} Freeze and Cherry, 1979.}
+\end{table}
+
+\begin{example}{2.6.1}
+Water is percolating through a fine sand aquifer with hydraulic conductivity $10^{-2}$~cm/s and porosity 0.4 toward a stream 100~m away. If the slope of the water table is 1 percent, calculate the travel time of water to the stream.
+\solution The Darcy flux $q$ is calculated by (2.6.4) with $K = 0.01$~cm/sec $= 8.64$~m/day and $S_f = 1\% = 0.01$; hence $q = KS_f = 8.64\times0.01 = 0.086$~m/day. The water velocity $V_a$ is given by (2.6.5): $V_a = q/\eta = 0.086/0.4 = 0.216$~m/day. The travel time to the stream 100~m away is $100/V_a = 100/0.216 = 463$~days $= 1.3$~years.
+\end{example}
+
+\section{Energy Balance}
+
+The energy balance of a hydrologic system is an accounting of all inputs and outputs of energy to and from a system, taking the difference between the rates of input and output as the rate of change of storage, as was done for the continuity or mass balance equation in Sec.~2.2. In the basic Reynolds transport theorem, Eq.~(2.1.9), the extensive property is now taken as $B = E$, the amount of energy in the fluid system, which is the sum of \emph{internal energy} $E_u$, \emph{kinetic energy} $\frac12mV^2$, and \emph{potential energy} $mgz$ ($z$ represents elevation):
+\[B = E = E_u + \frac12mV^2 + mgz \tag{2.7.1}\]
+Hence,
+\[\beta = \od{B}{m} = e_u + \frac12V^2 + gz \tag{2.7.2}\]
+where $e_u$ is the internal energy per unit mass. By the \emph{first law of thermodynamics},
+% Source PDF 53
+\origpage{41}%
+the net rate of energy transfer into the fluid, $dE/dt$, is equal to the rate at which heat is transferred into the fluid, $dH/dt$, less the rate at which the fluid does work on its surroundings, $dW/dt$:
+\[\od{B}{t} = \od{E}{t} = \od{H}{t} - \od{W}{t} \tag{2.7.3}\]
+Substituting for $dB/dt$ and $\beta$ in the Reynolds transport theorem
+\[\od{H}{t} - \od{W}{t} = \frac{d}{dt}\iiintcv(e_u + \tfrac12V^2 + gz)\rho\, d\Vol + \iintcs(e_u + \tfrac12V^2 + gz)\rho\vect V\cdot\vect{dA} \tag{2.7.4}\]
+This is the energy balance equation for an unsteady variable-density flow.
+
+\subsection{Internal Energy}
+
+\runin{Sensible heat.} \emph{Sensible heat} is that part of the internal energy of a substance that is proportional to the substance's temperature. Temperature changes produce proportional changes in internal energy, the coefficient of proportionality being the \emph{specific heat} $C_p$
+\[de_u = C_p\,dT \tag{2.7.5}\]
+The subscript $p$ denotes that the specific heat is measured at constant pressure.
+
+\bookfig{2.7.1}{Specific and latent heats for water. Latent heat is absorbed or given up when water changes its state of being solid, liquid, or gas.}
+
+\runin{Latent heat.} When a substance changes phase (solid, liquid, or gaseous state) it gives up or absorbs \emph{latent heat}. The three latent heats of interest are those for \emph{fusion}, or melting, of ice to water; for \emph{vaporization} of liquid water to water vapor; and for \emph{sublimation}, or direct conversion, of ice to water vapor. Figure 2.7.1 shows how the internal energy of water varies as the result of sensible
+% Source PDF 54
+\origpage{42}%
+and latent heat transfer. Latent heat transfers at phase changes are indicated by the vertical jumps in internal energy at melting and vaporization. Internal energy changes due to sensible heat transfer are shown by the sloping lines.
+
+Phase changes can occur at temperatures other than the normal ones of 0\dC\ for melting and 100\dC\ for boiling. Evaporation, for example, can occur at any temperature below the boiling point. At any given temperature, the latent heat of sublimation (solid to gas) equals the sum of the latent heats of fusion (solid to liquid) and vaporization (liquid to gas).
+
+Latent heat transfers are the dominant cause of internal energy changes for water in most hydrologic applications; the amount of latent heat involved is much larger than the sensible heat transfer for a change in temperature of a few degrees, which is the usual case in hydrologic processes. The latent heat of vaporization $l_v$ varies slightly with temperature according to
+\[l_v = 2.501\times10^6 - 2370T~\text{(J/kg)} \tag{2.7.6}\]
+where $T$ is temperature in \dC\ and $l_v$ is given in joules (J) per kilogram (Raudkivi, 1979). A joule is an SI unit representing the amount of energy required to exert a force of 1 newton through a distance of 1 meter.
+
+\section{Transport Processes}
+
+Heat energy transport takes place in three ways: \emph{conduction}, \emph{convection}, and \emph{radiation}. Conduction results from random molecular motion in substances; heat is transferred as molecules in higher temperature zones collide with and transfer energy to molecules in lower temperature zones, as in the gradual warming along an iron bar when one end is placed in a fire. Convection is the transport of heat energy associated with mass motion of a fluid, such as eddy motion in a fluid stream. Convection transports heat on a much larger scale than conduction in fluids, but its extent depends on fluid turbulence so it cannot be characterized as precisely. Radiation is the direct transfer of energy by means of electromagnetic waves, and can take place in a vacuum.
+
+The conduction and convection processes that transfer heat energy also transport mass and momentum (Bird, Stewart, and Lightfoot, 1960; Fahien, 1983). For each of the extensive properties mass, momentum, and energy, the rate of flow of extensive property per unit area of surface through which it passes is called the \emph{flux}. For example, in Darcy's law, volumetric flow rate is $Q$ across area $A$, so the volumetric flux is $q = Q/A$; the corresponding mass flow rate is $\dot m = \rho Q$, so the mass flux is $\rho Q/A$. By analogy the momentum flow rate is $\dot mV = \rho QV$ and the momentum flux is $\dot mV/A = \rho QV/A = \rho V^2$. The corresponding energy flow rate is $dE/dt$ and the energy flux is $(dE/dt)/A$, measured in watts per meter squared in the SI system; a watt (W) is one joule per second. In general, a flux is given by
+\[\text{Flux} = \frac{\text{flow rate}}{\text{area}} \tag{2.8.1}\]
+
+% Source PDF 55
+\origpage{43}%
+\subsection{Conduction}
+
+In conduction the flux is directly proportional to the gradient of a \emph{potential} (Fahien, 1983). For example, the lateral transfer of momentum in a laminar flow is described by \emph{Newton's law of viscosity}, in which the potential is the flow velocity:
+\[\tau = \mu\od{u}{z} \tag{2.8.2}\]
+Here $\tau$ is momentum flux, $\mu$ is a proportionality coefficient called the dynamic viscosity (measured in lb$\cdot$s/ft$^2$ or N$\cdot$s/m$^2$), and $du/dz$ is the gradient of the velocity $u$ as a function of distance $z$ from the boundary. The symbol $\tau$ is usually used to represent a shear stress, but it can be shown that the dimensions of shear stress and momentum flux are the same, and $\tau$ can be thought of as the lateral momentum flux in a fluid flow occurring through the action of shear stress between elements of fluid having different velocities, as shown in Fig.~2.8.1.
+
+\bookfig{2.8.1}{The relationship between the momentum flux and the velocity gradient in a free surface flow. Momentum is transferred between the wall and the interior of the flow through molecular and turbulent eddy motion. The shear stress in the interior of the flow is the same as the momentum flux through a unit area (dashed line) parallel to the boundary.}
+
+Analogous to Newton's law of viscosity for momentum, the laws of conduction for mass and energy are \emph{Fick's law of diffusion}, and \emph{Fourier's law of heat conduction}, respectively (Carslaw and Jaeger, 1959). Their governing equations have the same form as (2.8.2), as shown in Table 2.8.1. The measure of potential for mass conduction is the mass concentration $C$ of the substance being transported. In Chap.~4, for example, when the transport of water vapor in air is described, $C$ is the mass of water vapor per unit mass of moist air. The proportionality constant for mass conduction is the \emph{diffusion coefficient} $D$. The measure of potential for heat energy transport is the temperature $T$ and the proportionality constant is the heat conductivity $k$ of the substance.
+
+The proportionality constant can also be written in a \emph{kinematic} form. For example, the dynamic viscosity $\mu$ and the kinematic viscosity $\nu$ are related by
+\[\mu = \rho\nu \tag{2.8.3}\]
+% Source PDF 56
+\origpage{44}%
+so Eq.~(2.8.2) can be rewritten
+\[\tau = \rho\nu\od{u}{z} \tag{2.8.4}\]
+The dimensions of $\nu$ are [L$^2$/T].
+
+\subsection{Convection}
+
+For convection, transport occurs through the action of turbulent eddies, or the mass movement of elements of fluid with different velocities, rather than through the movement of individual molecules as in conduction. Convection requires a flowing fluid, while conduction does not. The momentum flux in a turbulent flow is not governed by Newton's law of viscosity but is related to the instantaneous departures of the turbulent velocity from its time-averaged value. It is convenient, however, to write equations describing convection in the same form as those for conduction. For momentum transfer, the flux in a turbulent flow is written as
+\[\tau_{turb} = \rho K_m\od{u}{z} \tag{2.8.5}\]
+% Source PDF 57
+\origpage{45}%
+where $K_m$ is the \emph{momentum diffusivity}, or \emph{eddy viscosity}, with dimensions [L$^2$/T]. $K_m$ is four to six orders of magnitude greater than $\nu$ (Priestley, 1959), and turbulent momentum flux is the dominant form of momentum transfer in surface water flow and in air flow over the land surface. Equations analogous to (2.8.5) can be written for mass and energy transport as shown in Table 2.8.1.
+
+\begin{table}[htbp]
+\tabcap{2.8.1}{Laws of conduction and corresponding equations for convection of mass, momentum, and heat energy in a fluid}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Extensive property transported}}\\
+\cmidrule(l){2-4}
+ & \textbf{Mass} & \textbf{Momentum} & \textbf{Heat energy}\\
+\midrule
+\textbf{Conduction:}\\
+Name of law & Fick's & Newton's & Fourier's\\[.8ex]
+Equation & $\displaystyle f_m = -D\od{C}{z}$ & $\displaystyle\tau = \mu\od{u}{z}$ & $\displaystyle f_h = -k\od{T}{z}$\\[2ex]
+\quad Flux & $f_m$ & $\tau$ & $f_h$\\[.6ex]
+\quad Constant of\\
+\quad proportionality & D & $\mu$ & $k$\\
+ & (diffusion coeff.) & (viscosity) & (heat conductivity)\\[1ex]
+\quad Potential gradient & $\displaystyle\od{C}{z}$ & $\displaystyle\od{u}{z}$ & $\displaystyle\od{T}{z}$\\[1.6ex]
+ & (concentration) & (velocity) & (temperature)\\[.8ex]
+\textbf{Convection:}\\[.4ex]
+Equation & $\displaystyle f_m = -\rho K_w\od{C}{z}$ & $\displaystyle\tau = \rho K_m\od{u}{z}$ & $\displaystyle f_h = -\rho C_pK_h\od{T}{z}$\\[2ex]
+\quad Diffusivity [L$^2$/T] & $K_w$ & $K_m$ & $K_h$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+It should be noted that the direction of transport of extensive properties described by the equations in Table 2.8.1 is transverse to the direction of flow. For example, in Fig.~2.8.1, the flow is horizontal while the transport process is vertical through the dashed area shown. Extensive property transport in the direction of motion is called \emph{advection} and is described by the term $\iint\beta\rho\,\vect V\cdot\vect{dA}$ in the Reynolds transport theorem, Eq.~(2.1.9).
+
+\subsection{Velocity Profile}
+
+Determination of the rates of conduction and convection of momentum requires knowledge of the velocity profile in the boundary layer. For flow of air over land or water, the \emph{logarithmic velocity profile} is applicable (Priestley, 1959). The wind velocity $u$ is given as a function of the elevation $z$ by
+\[\frac{u}{u^*} = \frac1k\ln\left(\frac{z}{z_0}\right) \tag{2.8.6}\]
+where the shear velocity $u^* = \sqrt{\tau_0/\rho}$ ($\tau_0$ is the boundary shear stress and $\rho$ is the fluid density), $k$ is von Karman's constant ($\approx0.4$), and $z_0$ is the \emph{roughness height} of the surface. Table 2.8.2 gives values of the roughness height for some surfaces. By differentiating (2.8.6), the velocity gradient is found to be
+\[\od{u}{z} = \frac{u^*}{kz} \tag{2.8.7}\]
+This equation can be used to determine the laminar and turbulent momentum fluxes at various elevations.
+
+\begin{table}[htbp]
+\tabcap{2.8.2}{Approximate values of the roughness height of natural surfaces}
+\small
+\begin{tabular}{@{}l@{\hspace{5em}}l@{}}
+\toprule
+ & \textbf{Roughness height} $z_0$\\
+\textbf{Surface} & \textbf{(cm)}\\
+\midrule
+Ice, mud flats & 0.001\\
+Water & 0.01 -- 0.06\\
+Grass (up to 10 cm high) & 0.1 -- 2.0\\
+Grass (10 -- 50 cm high) & 2 -- 5\\
+Vegetation (1 -- 2 m high) & 20\\
+Trees (10 -- 15 m high) & 40 -- 70\\
+\bottomrule
+\end{tabular}
+\tabsource{\emph{Source:} Brutsaert, W., Evaporation into the atmosphere, D. Reidel, Dordrecht, Holland, 1982, Table 5.1, p.~114 (adapted).}
+\end{table}
+
+% Source PDF 58
+\origpage{46}%
+\begin{example}{2.8.1}
+The wind speed has been measured at 3~m/s at a height of 2~m above a short grass field ($z_0 = 1$~cm). Plot the velocity profile and calculate the rates of laminar and turbulent momentum flux at 20~cm, and the turbulent momentum flux at 2~m elevation. For air, $\rho = 1.20$~kg/m$^3$, $\nu = 1.51\times10^{-5}$~m$^2$/s, and $K_m = 1.5$~m$^2$/s.
+\solution The shear velocity is calculated from Eq.~(2.8.6) using the known velocity $u = 3$~m/s at $z = 2$~m:
+\begin{align*}
+\frac{u}{u^*} &= \frac1k\ln\left(\frac{z}{z_0}\right)\\
+\frac{3}{u^*} &= \frac{1}{0.4}\ln\left(\frac{2}{0.01}\right)
+\end{align*}
+Solving, $u^* = 0.226$~m/s.
+
+The velocity profile is found by substituting values for $z$ in (2.8.6); for example, for $z = 20$~cm $= 0.2$~m, then
+\[\frac{u}{0.226} = \frac{1}{0.4}\ln\left(\frac{0.2}{0.01}\right)\]
+Solving, $u = 1.7$~m/s at $z = 0.2$~m. Similarly computed values for other values of $z$ are plotted in Fig.~2.8.2. The velocity gradient at $z = 0.2$~m is given by Eq.\ (2.8.7):
+\[\od{u}{z} = \frac{u^*}{kz} = \frac{0.226}{0.4\times0.2} = 2.83~\text{s}^{-1}\]
+and the laminar momentum flux $\tau$ is given by Newton's law of viscosity (2.8.4) with air density $\rho = 1.20$~kg/m$^3$ and the kinematic viscosity $\nu = 1.51\times10^{-5}$~m$^2$/s.
+\begin{align*}
+\tau &= \rho\nu\od{u}{z}\\
+&= 1.20\times1.51\times10^{-5}\times2.83\\
+&= 5.1\times10^{-5}~\text{N/m}^2
+\end{align*}
+at $z = 0.2$~m. The turbulent momentum flux is given by Eq.~(2.8.5):
+\begin{align*}
+\tau_{turb} &= \rho K_m\od{u}{z}\\
+&= 1.20\times1.5\times2.83\\
+&= 5.1~\text{N/m}^2
+\end{align*}
+at $z = 0.2$~m. The ratio $\tau_{turb}/\tau = K_m/\nu = 5.1/(5.1\times10^{-5}) = 10^5$; hence, turbulent momentum flux (convection by eddy diffusion) is the dominant transport mechanism in this air stream. At $z = 2$~m, $du/dz = u^*/kz = 0.226/(0.4\times2) = 0.28$~s$^{-1}$ and $\tau_{turb} = \rho K_m(du/dz) = 1.20\times1.50\times0.28 = 0.51$~N/m$^2$. Note that the ratio of the convective momentum fluxes at 0.2 and 2.0~m is $5.1/0.51 = 10$; the momentum flux (or shear stress) is inversely proportional to elevation in a logarithmic velocity profile. The momentum flux, therefore, is largest near the ground surface and diminishes as elevation increases.
+\end{example}
+
+% Source PDF 59
+\origpage{47}%
+\bookfig{2.8.2}{Logarithmic velocity profile for roughness height $z_0 = 1$~cm and measured velocity 3~m/s at height 2~m in a flow of air (Example 2.8.1). The resulting velocity gradient and shear stress are inversely proportional to elevation.}
+
+\subsection{Radiation}
+
+When radiation strikes a surface (see Fig.~2.8.3), it is either reflected or absorbed. The fraction reflected is called the \emph{albedo} $\alpha$ ($0\le\alpha\le1$). For example, deep water bodies absorb most of the radiation they receive, having $\alpha\approx0.06$, while fresh snow reflects most of the incoming radiation, with $\alpha$ as high as 0.9 (Brutsaert, 1982). Radiation is also continuously emitted from all bodies at rates depending on their surface temperatures. The \emph{net radiation} $R_n$ is the net input of radiation at the surface at any instant; that is, the difference between the radiation absorbed, $R_i(1-\alpha)$ (where $R_i$ is the incident radiation), and that emitted, $R_e$:
+\[R_n = R_i(1-\alpha) - R_e \tag{2.8.8}\]
+Net radiation at the earth's surface is the major energy input for evaporation of water.
+
+\bookfig{2.8.3}{Radiation balance at the surface of a substance.}
+
+\runin{Emission.} Radiation emission is governed by the Stefan-Boltzmann law
+\[R_e = e\sigma T^4 \tag{2.8.9}\]
+where $e$ is the \emph{emissivity} of the surface, $\sigma$ is the Stefan-Boltzmann constant ($5.67\times10^{-8}$~W/m$^2\cdot$K$^4$) and $T$ is the absolute temperature of the surface in degrees Kelvin (Giancoli, 1984); the Kelvin temperature equals the Celsius temperature plus 273. For a perfect radiator, or \emph{black body}, the emissivity is $e = 1$; for water surfaces $e\approx0.97$. The \emph{wavelength} $\lambda$ of emitted radiation is inversely proportional to the surface temperature, as given by \emph{Wien's law}:
+\[\lambda = \frac{2.90\times10^{-3}}{T} \tag{2.8.10}\]
+where $T$ is in degrees Kelvin and $\lambda$ is in meters (Giancoli, 1984). As a
+% Source PDF 60
+\origpage{48}%
+consequence of Wien's law, the radiation emitted by the sun has a much shorter wavelength than that emitted by the cooler earth.
+
+\runin{Reflection and scattering.} The albedo $\alpha$ in Eq.~(2.8.8) measures the proportion of incoming radiation that is reflected back into the atmosphere. The albedo varies somewhat depending on the wavelength of the radiation and its angle of incidence, but it is customary to adopt a single value typical of the type of surface.
+
+When radiation strikes tiny particles in the atmosphere of a size on the same order of magnitude as the radiation wavelength, the radiation is scattered randomly in all directions. Small groups of molecules called \emph{aerosols} scatter light in this way. The addition of aerosols and dust particles to the atmosphere from human activity in modern times has given rise to concern about the \emph{greenhouse effect}, in which some of the radiation emitted by the earth is scattered back by the atmosphere; increased scattering results in a general warming of the earth's surface. However, the precise magnitude of the earth's warming by this mechanism is not yet known.
+
+\runin{Net radiation at Earth's surface.} The intensity of solar radiation arriving at the top of the atmosphere is decreased by three effects before reaching a unit area of the earth's surface: scattering in the atmosphere, absorption by clouds, and the obliqueness of the earth's surface to the incoming radiation (a function of latitude, season, and time of day). The intensity of solar radiation received per unit area of the earth's surface is denoted by $R_s$. The atmosphere also acts as a radiator, especially on cloudy days, emitting longer wave radiation than the sun because its temperature is lower; the intensity of this radiation is denoted $R_l$. The incoming radiation at the earth's surface is thus $R_i = R_s + R_l$. The earth emits radiation $R_e$ (of a wavelength close to that of the atmospheric radiation), and the net radiation received at the earth's surface is
+\[R_n = (R_s + R_l)(1-\alpha) - R_e \tag{2.8.11}\]
+
+The interaction of radiation processes between the atmosphere and the earth's surface is complex. Figure 2.8.4 presents a summary of relative values for the various components of the annual average atmospheric and surface heat balance. It can be seen that for 100 units of incoming solar radiation at the top of the atmosphere, about half (51 units) reaches the earth's surface and is absorbed there; of these 51 units, 21 are emitted as longwave radiation, leaving a net
+% Source PDF 61
+\origpage{49}%
+radiation of 30 units at the earth's surface; 23 units of this energy input are used to evaporate water, and thus returned to the atmosphere as latent heat flux; the remaining 7 units go to heat the air overlying the earth's surface, as sensible heat flux.
+
+\bookfig{2.8.4}{Radiation and heat balance in the atmosphere and at the earth's surface. (\emph{Source:} ``Understanding Climatic Change,'' p.~18, National Academy of Sciences, Washington, D.C., 1975. Used with permission.)}
+
+\backsection{References}
+\begin{references}
+\item Bird, R. B., W. E. Stewart, and E. N. Lightfoot, \emph{Transport Phenomena}, Wiley, New York, 1960.
+\item Brutsaert, W., \emph{Evaporation into the Atmosphere}, D. Reidel, Dordrecht, Holland, 1982.
+\item Carslaw, H. R., and J. C. Jaeger, \emph{Conduction of Heat in Solids}, 2nd ed., Oxford University Press, Oxford, 1959.
+\item Chow, V. T., \emph{Open-channel Hydraulics}, McGraw-Hill, New York, 1959.
+\item Emmett, W. W., Overland flow, in \emph{Hillslope Hydrology}, ed.\ by M. J. Kirkby, Wiley, Chichester, England, pp.~145--176, 1978.
+\item Fahien, R. W., \emph{Fundamentals of Transport Phenomena}, McGraw-Hill, New York, 1983.
+\item Fox, R. W., and A. T. MacDonald, \emph{Introduction to Fluid Mechanics}, 3rd ed., Wiley, New York, 1985.
+\item Freeze, R. A., and J. A. Cherry, \emph{Groundwater}, Prentice-Hall, Englewood Cliffs, N.J., 1979.
+\item French, R. H., \emph{Open-channel Hydraulics}, McGraw-Hill, New York, 1985.
+\item Giancoli, D. C., \emph{General Physics}, Prentice-Hall, Englewood Cliffs, N.J., 1984.
+\item Henderson, F. M., \emph{Open Channel Flow}, Macmillan, New York, 1966.
+\item Oke, T. R., \emph{Boundary Layer Climates}, Methuen, London, 1978.
+\item Priestley, C. H. B., \emph{Turbulent Transfer in the Lower Atmosphere}, University of Chicago Press, 1959.
+% Source PDF 62
+\origpage{50}%
+\item Raudkivi, A. J., \emph{Hydrology}, Pergamon Press, Oxford, 1979.
+\item Roberson, J. A., and C. T. Crowe, \emph{Engineering Fluid Mechanics}, 3rd ed., Houghton-Mifflin, Boston, 1985.
+\item Shames, I. V., \emph{Mechanics of Fluids}, 2nd ed., McGraw-Hill, New York, 1982.
+\item White, F. M., \emph{Fluid Mechanics}, McGraw-Hill, New York, 1979.
+\end{references}
+
+\begin{problems}
+\prob{2.2.1} A reservoir has the following inflows and outflows (in cubic meters) for the first three months of the year. If the storage at the beginning of January is 60~m$^3$, determine the storage at the end of March.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Month} & \textbf{Jan} & \textbf{Feb} & \textbf{Mar}\\
+\midrule
+Inflow & 4 & 6 & 9\\
+Outflow & 8 & 11 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\prob{2.2.2} Compute the constant draft from a 500-hectare reservoir for a 30-day period during which the reservoir level dropped half a meter despite an average upstream inflow of 200,000~m$^3$/day. During the period, the total seepage loss was 2~cm, the total precipitation was 10.5~cm, and the total evaporation was 8.5~cm. (1 hectare $= 10^4$~m$^2$).
+\prob{2.2.3} Solve Prob.~2.2.2 if the reservoir area is 1200 acres, the drop in level 2~ft, the inflow 25~ft$^3$/s, the seepage loss 1~in, the precipitation 4~in and the evaporation 3~in (1 acre = 43,560~ft$^2$).
+\prob{2.2.4} From the hydrologic records of over 50 years on a drainage basin of area 500~km$^2$, the average annual rainfall is estimated as 90~cm and the average annual runoff as 33~cm. A reservoir in the basin, having an average surface area of 1700 hectares, is planned at the basin outlet to collect available runoff for supplying water to a nearby community. The annual evaporation over the reservoir surface is estimated as 130~cm. There is no groundwater leakage or inflow to the basin. Determine the available average annual withdrawal from the reservoir for water supply.
+\prob{2.2.5} Solve Prob.~2.2.4 if the drainage basin area is 200~mi$^2$, annual rainfall 35~in$^2$, runoff 13~in, reservoir area 4200 acres, and evaporation 50~in.
+\prob{2.2.6} The consecutive monthly flows into and out of a reservoir in a given year are the following, in relative units:
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+\textbf{Month} & \textbf{J} & \textbf{F} & \textbf{M} & \textbf{A} & \textbf{M} & \textbf{J} & \textbf{J} & \textbf{A} & \textbf{S} & \textbf{O} & \textbf{N} & \textbf{D}\\
+\midrule
+Inflow & 3 & 5 & 4 & 3 & 4 & 10 & 30 & 15 & 6 & 4 & 2 & 1\\
+Outflow & 6 & 8 & 7 & 10 & 6 & 8 & 20 & 13 & 4 & 5 & 7 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+The reservoir contains 60 units at the beginning of the year. How many units of water are in the reservoir at the middle of August? At the end of the year?
+\prob{2.3.1} Specify whether the following variables are usually recorded as sample data or pulse data: (\emph{a}) daily maximum air temperature, (\emph{b}) daily precipitation, (\emph{c}) daily wind speed, (\emph{d}) annual precipitation, (\emph{e}) annual maximum discharge.
+% Source PDF 63
+\origpage{51}%
+\prob{2.3.2} The precipitation and streamflow for the storm of May 12, 1980, on Shoal Creek at Northwest Park in Austin, Texas, are shown below. Calculate the time distribution of storage on the watershed assuming that the initial storage is 0. Compute the total depth of precipitation and the equivalent depth of streamflow which occurred during the 8-hour period. How much storage remained in the watershed at the end of the period? What percent of the precipitation appeared as streamflow during this period? What was the maximum storage? Plot the time distribution of incremental precipitation, streamflow, change in storage, and cumulative storage. The watershed area is 7.03~mi$^2$.
+\begin{center}\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\textbf{Time (h)} & 0 & 0.5 & 1.0 & 1.5 & 2.0 & 2.5 & 3.0 & 3.5 & \\
+\textbf{Incremental Precipitation (in)} & & 0.18 & 0.42 & 0.21 & 0.16 & & & & \\
+\textbf{Instantaneous Streamflow (cfs)} & 25 & 27 & 38 & 109 & 310 & 655 & 949 & 1060 & \\
+\midrule
+\textbf{Time} & 4.0 & 4.5 & 5.0 & 5.5 & 6.0 & 6.5 & 7.0 & 7.5 & 8.0\\
+\textbf{Instantaneous Streamflow (cfs)} & 968 & 1030 & 826 & 655 & 466 & 321 & 227 & 175 & 160\\
+\bottomrule
+\end{tabular}
+\end{center}
+\prob{2.5.1} Calculate the velocity and flow rate of a uniform flow 3~ft deep in a 100-ft-wide stream with approximately rectangular cross section, bed slope 1 percent, and Manning's $n$ of 0.035. Check that the criterion for fully turbulent flow is satisfied.
+\prob{2.5.2} Solve Prob.~2.5.1 for a channel 30~m wide with flow 1~m deep.
+\prob{2.5.3} Solve Prob.~2.5.1 for a stream channel with approximately trapezoidal cross section with 100-ft bottom width and sides of slope 3 horizontal : 1 vertical.
+\prob{2.5.4} Solve Prob.~2.5.3 if the bottom width is 30~m and the depth 1~m.
+\prob{2.5.5} Water is flowing over an asphalt parking lot with slope 0.5 percent and Manning's $n$ is 0.015. Calculate the velocity and flow rate if the flow is 1~in deep. Check that the criterion for fully turbulent flow is satisfied.
+\prob{2.5.6} Solve Prob.~2.5.5 if the flow depth is 1~cm. Assume kinematic viscosity is $1\times10^{-6}$~m$^2$/s.
+\prob{2.5.7} Solve Prob.~2.5.5 for a flow depth of 0.5~in. Show that the criterion for fully turbulent flow is not satisfied, and compute the velocity and flow rate using the Darcy-Weisbach equation and the Moody diagram. By what percent is the velocity obtained from this procedure different from what would have been obtained if Manning's equation had been used? Assume kinematic viscosity is $1\times10^{-5}$~ft$^2$/s.
+\prob{2.5.8} Solve Prob.~2.5.7 if the flow depth is 1~mm.
+\prob{2.5.9} For a steady uniform flow in a circular conduit of diameter $D$, show that the wall shear stress $\tau_0$ is given by
+\[\tau_0 = \frac{\gamma Dh_f}{4L}\]
+where $\gamma$ is the specific weight of the fluid and $h_f$ is the head loss over a length $L$ of the conduit.
+\prob{2.5.10} For laminar flow in a circular conduit use Newton's law of viscosity, $\tau_0 = \mu\,du/dy$, where $u$ is the fluid velocity at distance $y$ from the wall, to establish that the velocity distribution in the conduit is given by $u = u_{max}(1-r^2/R^2)$, where $r$ is the distance from the center of a pipe of radius $R$ and $u_{max}$ is the velocity at the pipe center.
+% Source PDF 64
+\origpage{52}%
+\prob{2.5.11} Use the parabolic velocity distribution formula for laminar flow in a circular conduit, given in Prob.~2.5.10, to establish that the wall shear stress is $\tau_0 = 8\mu V/D$, in which $V$ is the average pipe velocity.
+\prob{2.5.12} A rectangular open channel 12~m wide and 1~m deep has a slope of 0.001 and is lined with cemented rubble ($n = 0.025$). Determine (\emph{a}) its maximum discharge capacity, and (\emph{b}) the maximum discharge obtainable by changing the cross-sectional dimensions without changing the rectangular form of the section, the slope, and the volume of excavation. Hint: the best hydraulic rectangular section has a minimum wetted perimeter or a width-depth ratio of 2.
+\prob{2.5.13} Solve Prob.~2.5.12 if the channel is 30~ft wide and 4~ft deep.
+\prob{2.6.1} Water is flowing with a friction slope $S_f = 0.01$. Determine (\emph{a}) the velocity of flow in a thin capillary tube of diameter 1~mm ($\nu = 1.00\times10^{-6}$~m$^2$/s), (\emph{b}) the Darcy flux $Q/A$ and the actual velocity of flow through a fine sand and (\emph{c}) gravel.
+\prob{2.6.2} Compute the rate of flow of water at 20\dC\ through a 10-m-long conduit filled with fine sand of effective diameter 0.01~mm under a pressure head difference of 0.5~m between the ends of the conduit. The cross-sectional area of the conduit is 2.0~m$^2$.
+\prob{2.6.3} Solve Example 2.6.1 in the text if the water is flowing through: (\emph{a}) gravel with a hydraulic conductivity of 10~cm/s and a porosity of 30 percent, (\emph{b}) silt with a hydraulic conductivity of $10^{-4}$~cm/s and a porosity of 45 percent, and (\emph{c}) clay with a hydraulic conductivity of $10^{-7}$~cm/s and a porosity of 50 percent. Compare your answers with that obtained in the example.
+\prob{2.8.1} Air is flowing over a short grass surface, and the velocity measured at 2~m elevation is 1~m/s. Calculate the shear velocity and plot the velocity profile from the surface to height 4~m. Assume $z_0 = 1$~cm. Calculate the turbulent momentum flux at heights 20~cm and 2~m and compare the values. Assume $K_m = 0.07$~m$^2$/s and $\rho = 1.20$~kg/m$^3$ for air.
+\prob{2.8.2} Solve Prob.~2.8.1 if the fluid is water. Assume $K_m = 0.15$~m$^2$/s and $\rho = 1000$~kg/m$^3$. Calculate and compare the laminar and turbulent momentum fluxes at 20~cm elevation if $\nu = 1.51\times10^{-6}$~m$^2$/s for water.
+\prob{2.8.3} Assuming the sun to be a black body radiator with a surface temperature of 6000~K, calculate the intensity and wavelength of its emitted radiation.
+\prob{2.8.4} Solve Prob.~2.8.3 for the earth and compare the intensity and wavelength of the earth's radiation with that emitted by the sun. Assume the earth has a surface temperature of 300~K.
+\prob{2.8.5} The incoming radiation intensity on a lake is 200~W/m$^2$. Calculate the net radiation into the lake if the albedo is $\alpha = 0.06$, the surface temperature is 30\dC, and the emissivity is 0.97.
+\prob{2.8.6} Solve Prob.~2.8.5 for fresh snow if the albedo is $\alpha = 0.8$, the emissivity is 0.97, and the surface temperature is 0\dC.
+\prob{2.8.7} Solve Prob.~2.8.5 for a grassy field with albedo $\alpha = 0.2$, emissivity 0.97, and surface temperature 30\dC.
+\end{problems}
