@@ -1,0 +1,61 @@
+% Applied Hydrology (Chow, Maidment & Mays) cover, recreated in TikZ.
+% Compile with XeLaTeX (run twice for the page-anchored overlay).  Page size: A4.
+\documentclass{article}
+\usepackage[a4paper,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usepackage{graphicx}
+% set #2 at its natural height, stretched/condensed horizontally to width #1
+\newcommand*\fitwidth[2]{\resizebox{#1}{\height}{#2}}
+\pagestyle{empty}
+
+% TeX Gyre Adventor (ITC Avant Garde Gothic clone), loaded by file name
+\newfontfamily\bookfont{texgyreadventor-regular.otf}
+\newfontfamily\boldfont{texgyreadventor-bold.otf}
+
+\definecolor{coveryellow}{RGB}{241,218,108}
+\definecolor{ink}{RGB}{116,40,24}
+\definecolor{mauve}{RGB}{200,157,163}
+
+% all positions in mm, measured from the top-left corner of the page
+\newcommand*\xt{108.0}   % centre of the title
+\newcommand*\xa{48.4}    % centre of the author block
+\newcommand*\cx{134.1}   % common axis of the circles
+\newcommand*\ly{212.1}   % horizontal line (tangent point of all circles)
+\newcommand*\RL{52.6}     % large circles
+\newcommand*\rs{26.1}     % filled circles
+\newcommand*\chord{1.2}  % lower half-circle closed slightly below its centre
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm,
+    shift={(current page.north west)}]
+  \fill[coveryellow] (0,0) rectangle (210,297);
+
+  % title
+  \node[anchor=base,inner sep=0pt,text=ink] at (\xt+0.5,52.0)
+    {\fitwidth{95.7mm}{\fontsize{88pt}{88pt}\bookfont APPLIED}};
+  \node[anchor=base,inner sep=0pt,text=ink] at (\xt-0.7,71.5)
+    {\fitwidth{132.4mm}{\fontsize{65pt}{65pt}\boldfont HYDROLOGY}};
+
+  % authors
+  \node[anchor=base,inner sep=0pt,text=ink] at (\xa,191.8)
+    {\fitwidth{42.5mm}{\fontsize{25.7pt}{25.7pt}\bookfont Ven Te Chow}};
+  \node[anchor=base,inner sep=0pt,text=ink] at (\xa,199.8)
+    {\fitwidth{58.5mm}{\fontsize{25.7pt}{25.7pt}\bookfont David R. Maidment}};
+  \node[anchor=base,inner sep=0pt,text=ink] at (\xa,208.2)
+    {\fitwidth{46.7mm}{\fontsize{25.7pt}{25.7pt}\bookfont Larry W. Mays}};
+
+  % filled circles, kissing at the line
+  \filldraw[fill=mauve,draw=ink,line width=0.65mm] (\cx,\ly-\rs) circle (\rs);
+  \filldraw[fill=mauve,draw=ink,line width=0.65mm] (\cx,\ly+\rs) circle (\rs);
+
+  % large circle above, large (slightly more than) half-circle below
+  \draw[ink,line width=0.5mm] (\cx,\ly-\RL) circle (\RL);
+  \pgfmathsetmacro\chordang{asin(\chord/\RL)}
+  \draw[ink,line width=0.5mm,line join=miter]
+    (\cx,\ly+\RL) ++({180-\chordang}:\RL) arc[start angle=180-\chordang,end angle=360+\chordang,radius=\RL] -- cycle;
+
+  % horizontal rule across the whole cover
+  \draw[ink,line width=0.5mm] (0,\ly) -- (210,\ly);
+\end{tikzpicture}
+\end{document}
