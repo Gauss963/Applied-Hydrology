@@ -1,0 +1,8 @@
+\begin{tikzpicture}[px=.0212,every node/.style={font=\footnotesize}]
+\fill[BodyBlue!10] (170,930) rectangle (517,1053);
+\draw[SoilTan!80!black,line width=1pt] (170,930)--(517,930); \draw[profile] (170,1001)--(517,1001) (170,1127)--(517,1127); \draw[ForceRed,semithick,dashed] (168,1053)--(517,1053);
+\foreach \x in {178,229,281,334,386,439,488} \draw[SoilTan!80!black,thin] (\x-5,942)--(\x+5,937) (\x-4,939)--(\x+4,934) (\x-3,943)--(\x,933) (\x+1,943)--(\x+4,933);
+\node[right] at (168,966) {Upper layer parameters $K_1,\psi_1,\Delta\theta_1$}; \node[right] at (168,1029) {Lower layer}; \node[left] at (162,1053) {Wetting front};
+\node[right,align=center] at (168,1097) {Parameters $K_2,\psi_2,\Delta\theta_2$\\$(K_2<K_1)$};
+\draw[<->] (502,932)--(502,1000) node[midway,fill=BodyBlue!10,inner sep=1pt] {$H_1$}; \draw[<->] (470,1003)--(470,1052) node[midway,fill=BodyBlue!10,inner sep=1pt] {$L_2$}; \draw[<->] (502,1003)--(502,1126) node[pos=.6,fill=white,inner sep=1pt] {$H_2$};
+\end{tikzpicture}

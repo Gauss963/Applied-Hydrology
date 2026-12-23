@@ -1,0 +1,11 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+\fill[BodyBlue!8] (164,928)--(392,928)--(392,945) .. controls (390,968) and (352,955) .. (332,990) .. controls (318,1020) and (326,1060) .. (305,1103) .. controls (290,1135) and (260,1142) .. (238,1143)--(164,1143)--cycle;
+\draw[SoilTan!80!black,line width=1pt] (63,928)--(511,928);
+\foreach \x in {92,139,445,488} \draw[SoilTan!80!black,thin] (\x-5,940)--(\x+5,935) (\x-4,937)--(\x+4,932) (\x-3,941)--(\x,931) (\x+1,941)--(\x+4,931);
+\draw[profile,line width=1.6pt] (392,928)--(392,945) .. controls (390,968) and (352,955) .. (332,990) .. controls (318,1020) and (326,1060) .. (305,1103) .. controls (290,1135) and (260,1142) .. (238,1143) (238,1135)--(238,1154);
+\draw (164,928)--(164,1172); \draw[construction,semithick] (164,953)--(388,953) (164,1103)--(305,1103);
+\node at (164,914) {0}; \node at (261,914) {Moisture content}; \draw[->] (326,914)--(411,914);
+\draw (153,1005)--(153,1042); \node[rotate=90] at (153,1064) {Depth}; \draw[->] (153,1087)--(153,1172);
+\node at (256,941) {Saturation zone}; \node[align=center] at (242,1028) {Transmission\\zone}; \node[align=center] at (212,1123) {Wetting\\zone};
+\node[right] at (384,987) {Transition zone}; \draw[->] (384,985)--(354,976); \node[right] at (302,1156) {Wetting front}; \draw[->] (302,1152)--(282,1139);
+\end{tikzpicture}

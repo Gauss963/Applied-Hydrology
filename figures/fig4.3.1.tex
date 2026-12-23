@@ -1,0 +1,12 @@
+\begin{tikzpicture}[px=.0212,every node/.style={font=\footnotesize}]
+\fill[BodyBlue!8] (104,135)--(382,135)--(382,376) .. controls (382,381) and (379,383) .. (374,383)--(163,383)--(163,498)--(104,498)--cycle;
+\draw[profile] (104,116)--(554,116); \draw[SoilTan!80!black,line width=1pt,->] (104,135)--(556,135); \pic at (253,116) {water level};
+\draw[profile] (104,116)--(104,498) (113,135)--(113,498); \draw[profile] (382,135)--(382,376) .. controls (382,381) and (379,383) .. (374,383)--(163,383)--(163,498); \draw (382,418)--(382,476);
+\node at (109,126) {0}; \foreach \x in {92,208,428,523} \draw[SoilTan!80!black,thin] (\x-5,149)--(\x+5,144) (\x-4,146)--(\x+4,141) (\x-3,150)--(\x,140) (\x+1,150)--(\x+4,140);
+\draw[->] (302,88)--(302,114); \fill (302,126) circle[radius=2.5]; \draw[thin] (302,126)--(331,98) node[right] {$h_0$};
+\draw[dim] (302,137)--(302,382) node[midway,fill=BodyBlue!8,text=black] {$L$}; \node[align=center] at (204,253) {Wetted zone\\(conductivity $K$)}; \node at (231,372) {Wetting front};
+\foreach \x in {181,216,252,287,322,358} \draw[direction] (\x,384)--(\x,404);
+\draw[dim] (104,422)--(163,422) node[midway,fill=BodyBlue!8,inner sep=1pt,text=black] {$\theta_i$}; \draw[dim] (163,422)--(382,422) node[midway,fill=white,inner sep=2pt,text=black] {$\Delta\theta$};
+\draw[dim] (113,447)--(382,447) node[pos=.42,fill=white,inner sep=2pt,text=black] {$\theta_e$}; \draw[dim] (104,470)--(382,470) node[pos=.36,fill=white,inner sep=2pt,text=black] {$\eta$};
+\draw[->] (84,447)--(103,447); \node at (72,418) {$\theta_r$}; \draw[thin] (80,427)--(109,446);
+\end{tikzpicture}

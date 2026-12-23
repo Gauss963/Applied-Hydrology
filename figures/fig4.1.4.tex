@@ -1,0 +1,11 @@
+% Curves digitized from the scan.
+\begin{tikzpicture}[px=.0118,every node/.style={font=\footnotesize}]
+\draw (150,21) rectangle (682,765);
+\foreach \i in {1,...,8} {\pgfmathsetmacro\y{21+(8-\i)*106.3} \draw (150,\y)--(161,\y); \node[left] at (146,\y) {\ifnum\i=1 $-10$\else$-10^{\i}$\fi};}
+\foreach \i in {4,...,10} {\pgfmathsetmacro\y{78+(\i-4)*106.3} \draw (682,\y)--(671,\y); \node[right] at (690,\y) {$10^{-\i}$};}
+\foreach \i in {0,...,5} {\draw (150+\i*106.4,765)--+(0,-10) (150+\i*106.4,21)--+(0,10); \node[below] at (150+\i*106.4,770) {\ifnum\i=0 0\else 0.\i\fi};}
+\draw[profile,line width=1.4pt] plot[smooth,tension=.5] coordinates {(164,21)(171,78)(190,155)(214,236)(255,312)(312,391)(345,419)(362,440)(416,498)(465,532)(520,568)(570,593)(620,608)(650,620)(660,638)(668,690)(681,765)};
+\draw[ForceRed,line width=1.4pt] plot[smooth,tension=.5] coordinates {(251,765)(256,700)(274,610)(312,520)(362,435)(392,384)(412,340)(450,290)(488,252)(512,200)(540,172)(590,143)(640,107)(682,62)};
+\node at (222,167) {$\psi$}; \node at (541,225) {$K$};
+\node[rotate=90] at (30,393) {Soil suction head $\psi$ (mm)}; \node[rotate=90] at (815,391) {Hydraulic conductivity $K$ (mm/s)}; \node at (415,848) {Soil Moisture Content}; \node at (415,890) {$\theta$};
+\end{tikzpicture}

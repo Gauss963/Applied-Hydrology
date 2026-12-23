@@ -1,0 +1,16 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize},pics/soil/.style={code={\draw[SoilTan!80!black,thin] (-1.1mm,-.5mm)--(1mm,.5mm) (-.9mm,-1mm)--(1.2mm,0mm) (-.5mm,-1.1mm)--(-.1mm,.9mm) (.2mm,-.9mm)--(.6mm,1.1mm);}},
+  pics/grass/.style={code={\draw[FieldTeal,semithick] (0,0) to[bend left=15] (-1.8mm,2.4mm) (0,0) to[bend left=8] (-.8mm,3.4mm) (0,0)--(.3mm,3.8mm) (0,0) to[bend right=12] (1.4mm,2.8mm) (0,0) to[bend right=20] (2.1mm,1.6mm);}}]
+\fill[SoilTan!10] (165,108) .. controls (250,106) and (330,120) .. (400,170)--(488,246) .. controls (505,266) and (530,282) .. (574,285)--(574,300)--(165,300)--cycle;
+\fill[BodyBlue!10] (240,184) .. controls (320,186) and (380,225) .. (450,247) .. controls (470,253) and (485,256) .. (497,257)--(591,257)--(591,258) .. controls (574,280) .. (574,285)--(574,300)--(165,300)--(165,184)--cycle;
+\draw[profile] (165,108) .. controls (250,106) and (330,120) .. (400,170)--(488,246) .. controls (505,266) and (530,282) .. (574,285);
+\draw[BodyBlue,semithick] (173,184)--(240,184) .. controls (320,186) and (380,225) .. (450,247) .. controls (470,253) and (485,256) .. (497,257)--(591,257);
+\pic at (240,184) {water level}; \pic at (543,257) {water level};
+\foreach \x in {179,226,267} \pic at (\x,109) {grass};
+\foreach \x/\y in {176/118,216/119,257/122,298/130,342/148,381/171,420/196,449/222,517/279,556/290} \pic at (\x,\y) {soil};
+\foreach \x in {201,246} \draw[direction,semithick,decorate,decoration={snake,amplitude=.5mm,segment length=2mm,post length=1.6mm}] (\x,110)--(\x,138);
+\node[left] at (165,111) {Ground surface}; \node at (225,146) {Infiltration}; \node[left] at (173,184) {Water table};
+\node[align=center] at (357,187) {Subsurface\\flow}; \draw[direction] (402,196)--(421,214);
+\node[align=center] at (300,226) {Groundwater\\flow}; \draw[direction] (357,219)--(403,238);
+\node[right] at (484,233) {Subsurface outflow}; \draw[direction] (453,232)--(494,246);
+\node[left] at (478,263) {Groundwater outflow}; \draw[direction] (479,263)--(526,263);
+\end{tikzpicture}

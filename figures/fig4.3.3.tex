@@ -1,0 +1,17 @@
+% Lines from Eq. (4.3.11) with the printed exponents; points digitized from the scan.
+\begin{tikzpicture}
+\begin{loglogaxis}[book axis,width=8cm,height=7.6cm,scale only axis,xmin=1,xmax=500,ymin=.001,ymax=1,xtick={1,10,100},xticklabels={1,10,100},ytick={.001,.01,.1,1},yticklabels={0.001,0.01,0.1,1.0},minor tick style={draw=none},
+ xlabel={Soil suction head, $\psi$ (cm water)},ylabel={Effective saturation $s_e$},clip=false]
+\addplot[BodyBlue,domain=20:80,samples=2] {min(1,(16.3/x)^2.89)};
+\addplot[ForceRed,domain=42.5:130,samples=2] {(37.6/x)^3.69}; \addplot[FieldTeal,domain=49:152,samples=2] {(50.4/x)^4.17};
+\addplot[BodyBlue,smooth,mark=o,mark size=1.4pt,mark options={line width=.4pt}] coordinates {(10,1)(15.8,.97)(18.5,.95)(21,.88)(23,.8)(28.2,.37)};
+\addplot[only marks,mark=o,mark size=1.4pt,BodyBlue,mark options={line width=.4pt}] coordinates {(30.5,.275)(34.8,.18)(41,.1)(54,.037)};
+\addplot[only marks,mark=*,mark size=1.2pt,ForceRed] coordinates {(35.5,1)(43,.87)(45.5,.70)(47,.62)(48.5,.55)(50,.46)(53,.36)(54.5,.30)(58,.24)(63,.18)(69,.12)(79,.072)(106,.024)};
+\addplot[only marks,mark=o,mark size=1.4pt,FieldTeal,mark options={line width=.4pt}] coordinates {(44,1)(48,.95)(55,.70)(57,.60)(59,.52)(61,.46)(66,.32)(69,.25)(80,.13)(95,.066)};
+\begin{scope}[every node/.style={font=\footnotesize}]
+\node[left] at (axis cs:19,.55) {$\lambda=2.89$}; \draw[->] (axis cs:18.5,.57)--(axis cs:23.4,.68); \node[left] at (axis cs:24,.155) {$\lambda=3.69$}; \draw[->] (axis cs:23.5,.155)--(axis cs:63,.145); \node[right] at (axis cs:140,.047) {$\lambda=4.17$}; \draw[->] (axis cs:142,.048)--(axis cs:101,.074);
+\node at (axis cs:40,.33) {(1)}; \node at (axis cs:58,.075) {(2)}; \node at (axis cs:122,.098) {(3)};
+\node[right,align=left] at (axis cs:1.8,.0044) {(1)\enspace Fragmented mixture\\(2)\enspace Berea sandstone\\(3)\enspace Hygiene sandstone};
+\end{scope}
+\end{loglogaxis}
+\end{tikzpicture}

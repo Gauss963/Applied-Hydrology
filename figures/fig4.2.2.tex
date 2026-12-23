@@ -1,0 +1,13 @@
+% Computed from Eq. (4.2.3) with illustrative parameters.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=2.1cm},book axis,width=5.5cm,height=4.4cm,scale only axis,axis lines=left,xmin=0,xmax=4.4,ymin=0,ymax=1.12,xtick=\empty,xlabel={Time},clip=false]
+\nextgroupplot[ytick={.2,1},yticklabels={$f_c$,$f_0$},ylabel={Infiltration rate $f$}]
+\addplot[BodyBlue,domain=0:4.1,samples=60] {.2+.8*exp(-1*x)}; \addplot[ForceRed,domain=0:4.1,samples=60] {.2+.8*exp(-1.7*x)}; \draw[construction] (axis cs:0,.2)--(axis cs:4.2,.2);
+\node[font=\footnotesize] (k1) at (axis cs:1.55,.74) {$k_1$}; \draw[->] (k1)--(axis cs:.95,.515); \node[font=\footnotesize] (k2) at (axis cs:2.1,.58) {$k_2$}; \draw[->] (k2)--(axis cs:1.15,.32); \node[font=\footnotesize] at (axis cs:3.4,.42) {$(k_2>k_1)$};
+\node[font=\footnotesize] at (axis description cs:.5,-.22) {(\emph{a})\enspace Variation of the parameter $k$};
+\nextgroupplot[ytick={.2,.86},yticklabels={$f_c$,$f_0$},ylabel={Infiltration rate $f$ and\\cumulative infiltration $F$},ylabel style={align=center}]
+\addplot[BodyBlue,domain=0:4.1,samples=60] {.2+.66*exp(-1.1*x)} node[right,black,font=\footnotesize] {$f$}; \addplot[ForceRed,domain=0:4.1,samples=60] {.55*(.2*x+.6*(1-exp(-1.1*x)))} node[right,black,font=\footnotesize] {$F$}; \draw[construction] (axis cs:0,.2)--(axis cs:4.1,.2);
+\node[font=\footnotesize,align=left] at (axis cs:2.6,.98) {$f=f_c+(f_0-f_c)e^{-kt}$\\[.4ex]\phantom{$f$}$=\dfrac{dF}{dt}$};
+\node[font=\footnotesize] at (axis description cs:.5,-.22) {(\emph{b})\enspace Infiltration rate and cumulative infiltration.};
+\end{groupplot}
+\end{tikzpicture}

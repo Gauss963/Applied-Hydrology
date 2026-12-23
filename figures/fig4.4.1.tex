@@ -1,0 +1,7 @@
+\begin{tikzpicture}[px=.0212,every node/.style={font=\footnotesize}]
+\draw[SoilTan!80!black,line width=1pt,->] (73,112)--(361,112); \draw[->] (122,112)--(122,376);
+\foreach \x in {97,161,231,262,325} \draw[SoilTan!80!black,thin] (\x-5,124)--(\x+5,119) (\x-4,121)--(\x+4,116) (\x-3,125)--(\x,115) (\x+1,125)--(\x+4,115);
+\draw[profile,line width=1.4pt] (122,150) .. controls (165,150) and (195,133) .. (207,113); \draw[FieldTeal,line width=1.4pt] (122,213) .. controls (215,213) and (285,165) .. (291,113); \draw[ForceRed,line width=1.4pt] (122,322) .. controls (225,322) and (285,295) .. (287,245)--(291,113);
+\node at (122,101) {0}; \node at (289,95) {Saturated}; \node[right,align=center] at (366,112) {Soil moisture\\content}; \node[left,align=center] at (116,334) {Depth\\in soil};
+\node at (208,144) {$t<t_p$}; \node at (242,212) {$t=t_p$}; \node at (270,311) {$t>t_p$};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[px=.0215,every node/.style={font=\footnotesize}]
+\fill[BodyBlue!18] (211,147) arc[start angle=180,end angle=0,x radius=69.5,y radius=-15]--(350,304) arc[start angle=360,end angle=180,x radius=69.5,y radius=-18]--cycle;
+\draw[profile] (280.5,125) ellipse[x radius=69.5,y radius=14]; \draw[BodyBlue,semithick,fill=BodyBlue!30] (280.5,146) ellipse[x radius=69.5,y radius=15];
+\draw[profile] (211,125)--(211,360) (350,125)--(350,360); \draw[profile] (280.5,360) ellipse[x radius=69.5,y radius=21];
+\draw[ForceRed,line width=1.4pt] (211,304) arc[start angle=180,end angle=360,x radius=69.5,y radius=-18]; \draw[ForceRed,line width=1.2pt,dashed] (211,304) arc[start angle=180,end angle=0,x radius=69.5,y radius=-18];
+\pic at (280,111) {water level}; \foreach \x/\y in {219/163,245/168,279/170,313/168,338/163} \draw[SoilTan!80!black,thin] (\x-5,\y+3)--(\x+5,\y-2) (\x-4,\y)--(\x+4,\y-5) (\x-3,\y+4)--(\x,\y-6) (\x+1,\y+4)--(\x+4,\y-6);
+\foreach \x/\y in {227/310,253/319,280/322,307/319,335/310} \draw[direction] (\x,\y)--(\x,338);
+\node at (280,227) {Wet soil}; \node at (280,357) {Dry soil};
+\draw[->] (199,88)--(199,124); \node at (210,101) {$h_0$}; \draw[thin] (190,125)--(210,125) (190,148)--(210,148) (190,304)--(210,304);
+\draw[dim] (199,148)--(199,304) node[midway,fill=white,text=black] {$L$}; \node[left] at (168,143) {Ground surface}; \node[left] at (168,305) {Wetting front}; \draw[thin] (170,143)--(188,146) (170,305)--(188,304);
+\end{tikzpicture}

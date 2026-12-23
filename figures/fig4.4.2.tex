@@ -1,0 +1,10 @@
+\begin{tikzpicture}[px=.0212,every node/.style={font=\footnotesize}]
+\draw[->] (118,328)--(118,112); \draw[->] (118,328)--(464,328); \draw[->] (118,569)--(118,345); \draw[->] (118,569)--(464,569);
+\node[rotate=90] at (72,218) [align=center] {Infiltration rate $f$\\(in/hr or cm/hr)}; \node[rotate=90] at (62,456) [align=center] {Cumulative infiltration $F$\\(in.\ or cm)};
+\draw[profile,line width=1.5pt] (118,226)--(231,226) .. controls (275,275) and (330,295) .. (402,294); \draw[profile,line width=1.5pt,dashed] (178,121) .. controls (185,170) and (208,205) .. (231,226);
+\draw[ForceRed,semithick,dash dot] (231,226)--(400,226); \node at (99,226) {$i$}; \node[right] at (192,145) {Potential infiltration}; \node at (345,215) {Rainfall}; \node[right] at (320,268) {Actual infiltration}; \node at (438,315) {Time};
+\draw[construction,semithick] (231,226)--(231,569) (118,483)--(231,483);
+\draw[profile,line width=1.5pt] (118,569)--(231,483) .. controls (290,445) and (345,425) .. (402,420); \draw[profile,line width=1.5pt,dashed] (169,569) .. controls (178,535) and (195,508) .. (231,483);
+\draw[ForceRed,semithick,dash dot] (231,483)--(400,357); \node[right,align=center] at (402,361) {Accumulated\\rainfall}; \node[right] at (402,420) {Infiltration}; \node at (158,471) {$F_p=it_p$};
+\node at (119,582) {0}; \node at (164,582) {$t_0$}; \node at (232,582) {$t_p$}; \node[right] at (472,569) {Time};
+\end{tikzpicture}

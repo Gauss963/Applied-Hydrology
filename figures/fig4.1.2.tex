@@ -1,0 +1,23 @@
+% Traced from the scan: grains, the water films around them and the air-filled voids.
+\begin{tikzpicture}[px=.0105,every node/.style={font=\footnotesize},film/.style={draw=BodyBlue!30,fill=BodyBlue!30,line width=6pt},
+  grain/.style={draw=Guide,thin,preaction={fill=white},pattern={Lines[angle=45,distance=2.6mm]},pattern color=Guide}]
+\newcommand{\grains}[1]{
+\draw[#1] plot[smooth cycle,tension=.45] coordinates {(262,38)(110,45)(40,85)(22,130)(35,168)(120,180)(200,200)(255,212)(262,120)};
+\draw[#1] plot[smooth cycle,tension=.45] coordinates {(590,28)(560,40)(525,120)(515,170)(560,192)(650,215)(690,195)(755,130)(745,95)(660,45)};
+\draw[#1] plot[smooth cycle,tension=.45] coordinates {(345,120)(320,130)(278,195)(280,310)(310,340)(385,345)(415,290)(450,235)(440,180)(420,155)};
+\draw[#1] plot[smooth cycle,tension=.45] coordinates {(110,215)(120,260)(95,300)(97,380)(115,410)(205,400)(220,350)(272,315)(255,265)(190,220)};
+\draw[#1] plot[smooth cycle,tension=.45] coordinates {(490,218)(610,255)(605,300)(620,385)(500,388)(425,384)(402,355)(420,310)(465,265)};
+\draw[#1] plot[smooth cycle,tension=.45] coordinates {(340,354)(300,362)(235,388)(228,430)(262,500)(322,535)(355,470)(350,410)};
+\draw[#1] plot[smooth cycle,tension=.45] coordinates {(425,390)(385,415)(365,440)(372,480)(400,530)(440,555)(510,525)(500,470)(480,430)};
+}
+\grains{film} \fill[BodyBlue!30] (205,395)--(225,345)--(280,310)--(330,345)--(400,345)--(420,390)--(360,420)--(235,430)--cycle;
+\draw[film] (110,445)--(228,436)--(234,540) (725,436)--(585,442)--(582,540);
+\grains{grain}
+\draw[Guide,thin,fill=white] plot[smooth cycle,tension=.6] coordinates {(232,370)(260,346)(294,342)(290,358)(255,376)}; \draw[Guide,thin,fill=white] plot[smooth cycle,tension=.5] coordinates {(362,366)(394,364)(392,392)(364,406)};
+\draw[grain] plot[smooth cycle,tension=.45] coordinates {(110,452)(222,448)(230,560)(180,566)(92,545)(80,530)(108,495)};
+\draw[grain] plot[smooth cycle,tension=.45] coordinates {(598,452)(720,446)(716,490)(700,560)(610,568)(592,555)};
+\draw[ForceRed,line width=1.1pt,dashed] (170,89) rectangle (672,494);
+\node[align=left,right] at (735,307) {Control\\surface}; \draw[->] (738,287)--(680,262);
+\draw[grain] (880,172) rectangle (958,248); \draw[Guide,thin,fill=BodyBlue!30] (880,272) rectangle (958,348); \draw[Guide,thin] (880,372) rectangle (958,448);
+\node[right] at (970,210) {Solid particles}; \node[right] at (970,310) {Water}; \node[right] at (970,410) {Air-filled voids};
+\end{tikzpicture}

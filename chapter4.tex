@@ -1,0 +1,595 @@
+% Source PDF 111
+\chapter{Subsurface Water}
+\origpage{99}%
+
+Subsurface water flows beneath the land surface. In this chapter, only subsurface flow processes important to surface water hydrology are described. The broader field of groundwater flow is covered in a number of other textbooks (Freeze and Cherry, 1979; de Marsily, 1986).
+
+\section{Unsaturated Flow}
+
+Subsurface flow processes and the zones in which they occur are shown schematically in Fig.~4.1.1. Three important processes are \emph{infiltration} of surface water into the soil to become \emph{soil moisture}, \emph{subsurface flow} or unsaturated flow through the soil, and \emph{groundwater flow} or saturated flow through soil or rock strata. Soil and rock strata which permit water flow are called \emph{porous media}. Flow is unsaturated when the porous medium still has some of its voids occupied by air, and saturated when the voids are filled with water. The \emph{water table} is the surface where the water in a saturated porous medium is at atmospheric pressure. Below the water table, the porous medium is saturated and at greater pressure than atmospheric. Above the water table, capillary forces can saturate the porous medium for a short distance in the \emph{capillary fringe}, above which the porous medium is usually unsaturated except following rainfall, when infiltration from the land surface can produce saturated conditions temporarily. \emph{Subsurface} and \emph{groundwater outflow} occur when subsurface water emerges to become surface flow in a stream or spring. Soil moisture is extracted by evapotranspiration as the soil dries out.
+
+\bookfig{4.1.1}{Subsurface water zones and processes.}
+
+Consider a cross section through an unsaturated soil as shown in Fig.~4.1.2. A portion of the cross section is occupied by solid particles and the remainder by
+% Source PDF 112
+\origpage{100}%
+\emph{voids}. The \emph{porosity} $\eta$ is defined as
+\[\eta = \frac{\text{volume of voids}}{\text{total volume}} \tag{4.1.1}\]
+The range for $\eta$ is approximately $0.25<\eta<0.75$ for soils, the value depending on the soil texture (see Table~2.6.1).
+
+A part of the voids is occupied by water and the remainder by air, the volume occupied by water being measured by the \emph{soil moisture content} $\theta$ defined as
+\[\theta = \frac{\text{volume of water}}{\text{total volume}} \tag{4.1.2}\]
+Hence $0\le\theta\le\eta$; the soil moisture content is equal to the porosity when the soil is saturated.
+
+\bookfig{4.1.2}{Cross section through an unsaturated porous medium.}
+
+% Source PDF 113
+\origpage{101}%
+\subsection{Continuity Equation}
+
+A control volume containing unsaturated soil is shown in Figure 4.1.3. Its sides have length $dx$, $dy$, and $dz$, in the coordinate directions, so its volume is $dx\,dy\,dz$, and the volume of water contained in the control volume is $\theta\,dx\,dy\,dz$. The flow of water through the soil is measured by the \emph{Darcy flux} $q = Q/A$, the volumetric flow rate per unit area of soil. The Darcy flux is a vector, having components in each of the coordinate directions, but in this presentation the horizontal fluxes are assumed to be zero, and only the vertical or $z$ component of the Darcy flux is considered. As the $z$ axis is postive upward, upward flow is considered positive and downward flow negative.
+
+\bookfig{4.1.3}{Control volume for development of the continuity equation in an unsaturated porous medium.}
+
+In the Reynolds transport theorem, the extensive property $B$ is the mass of soil water, hence $\beta = dB/dm = 1$, and $dB/dt = 0$ because no phase changes are occurring in the water. The Reynolds transport theorem thus takes the form of the integral equation of continuity (2.2.1):
+\[0 = \frac{d}{dt}\iiintcv\rho_w\,d\Vol + \iintcs\rho_w\,\vect V\cdot\vect{dA} \tag{4.1.3}\]
+where $\rho_w$ is the density of water. The first term in (4.1.3) is the time rate of change of the mass of water stored within the control volume, which is given by
+\[\begin{aligned}
+\frac{d}{dt}\iiintcv\rho_w\,d\Vol &= \frac{d}{dt}(\rho_w\theta\,dx\,dy\,dz)\\
+&= \rho_w\,dx\,dy\,dz\,\pd{\theta}{t}
+\end{aligned} \tag{4.1.4}\]
+where the density is assumed constant and the partial derivative suffices because the spatial dimensions of the control volume are fixed. The second term in (4.1.3)
+% Source PDF 114
+\origpage{102}%
+is the net outflow of water across the control surface. As shown in Fig.~4.1.3, the volumetric inflow at the bottom of the control volume is $q\,dx\,dy$ and the outflow at the top is $[q+(\partial q/\partial z)dz]\,dx\,dy$, so the net outflow is
+\[\begin{aligned}
+\iintcs\rho_w\,\vect V\cdot\vect{dA} &= \rho_w\left(q+\pd{q}{z}\,dz\right)dx\,dy - \rho_wq\,dx\,dy\\
+&= \rho_w\,dx\,dy\,dz\,\pd{q}{z}
+\end{aligned} \tag{4.1.5}\]
+Substituting (4.1.4) and (4.1.5) into (4.1.3) and dividing by $\rho_w\,dx\,dy\,dz$ gives
+\[\pd{\theta}{t}+\pd{q}{z} = 0 \tag{4.1.6}\]
+This is the continuity equation for one-dimensional unsteady unsaturated flow in a porous medium. This equation is applicable to flow at shallow depths below the land surface. At greater depth, such as in deep aquifers, changes in the water density and in the porosity can occur as the result of changes in fluid pressure, and these must also be accounted for in developing the continuity equation.
+
+\subsection{Momentum Equation}
+
+In Eq.~(2.6.4) \emph{Darcy's Law} was developed to relate the Darcy flux $q$ to the rate of head loss per unit length of medium, $S_f$:
+\[q = KS_f \tag{4.1.7}\]
+Consider flow in the vertical direction and denote the total head of the flow by $h$; then $S_f = -\partial h/\partial z$ where the negative sign indicates that the total head is decreasing in the direction of flow because of friction. Darcy's law is then expressed as
+\[q = -K\pd{h}{z} \tag{4.1.8}\]
+
+Darcy's Law applies to a cross section of the porous medium found by averaging over an area that is large compared with the cross section of individual pores and grains of the medium (Philip, 1969). At this scale, Darcy's law describes a steady uniform flow of constant velocity, in which the net force on any fluid element is zero. For unconfined saturated flow the only two forces involved are gravity and friction, but for unsaturated flow the \emph{suction force} binding water to soil particles through surface tension must also be included.
+
+The porous medium is made up of a matrix of particles, as shown in Fig.~4.1.2. When the void spaces are only partially filled with water, the water is attracted to the particle surfaces through electrostatic forces between the water molecules' polar bonds and the particle surfaces. This surface adhesion draws the water up around the particle surfaces, leaving the air in the center of the voids. As more water is added to the porous medium, the air exits upwards and the area
+% Source PDF 115
+\origpage{103}%
+of free surfaces diminishes within the medium, until the medium is saturated and there are no free surfaces within the voids and, therefore, no soil suction force. The effect of soil suction can be seen if a column of dry soil is placed vertically with its bottom in a container of water---moisture will be drawn up into the dry soil to a height above the water surface at which the soil suction and gravity forces are just equal. This height ranges from a few millimeters for a coarse sand to several meters for a clay soil.
+
+The head $h$ of the water is measured in dimensions of height but can also be thought of as the energy per unit weight of the fluid. In an unsaturated porous medium, the part of the total energy possessed by the fluid due to the soil suction forces is referred to as the \emph{suction head} $\psi$. From the preceding discussion, it is evident that the suction head will vary with the moisture content of the medium, as illustrated in Fig.~4.1.4, which shows that for this clay soil, the suction head and hydraulic conductivity can range over several orders of magnitude as the moisture content changes. The total head $h$ is the sum of the suction and gravity heads
+\[h = \psi+z \tag{4.1.9}\]
+No term is included for the velocity head of the flow because the velocity is so small that its head is negligible.
+
+\bookfig{4.1.4}{Variation of soil suction head $\psi$ and hydraulic conductivity $K$ with moisture content $\theta$ for Yolo light clay. (Reprinted with permission from A. J. Raudkivi, \emph{Hydrology}, Copyright 1979, Pergamon Books Ltd.)}
+
+Substituting for $h$ in (4.1.8)
+\[q = -K\pd{(\psi+z)}{z} \tag{4.1.10}\]
+% Source PDF 116
+\origpage{104}%
+\[\begin{aligned}
+&= -\left(K\od{\psi}{\theta}\pd{\theta}{z}+K\right)\\
+&= -\left(D\pd{\theta}{z}+K\right)
+\end{aligned} \tag{4.1.11}\]
+where $D$ is the \emph{soil water diffusivity} $K(d\psi/d\theta)$ which has dimensions [L$^2$/T]. Substituting this result into the continuity equation (4.1.6) gives
+\[\pd{\theta}{t} = \pd{}{z}\left(D\pd{\theta}{z}+K\right) \tag{4.1.12}\]
+which is a one-dimensional form of \emph{Richard's equation}, the governing equation for unsteady unsaturated flow in a porous medium, first presented by Richards (1931).
+
+\subsection{Computation of Soil Moisture Flux}
+
+The flow of moisture through the soil can be calculated by Eq.~(4.1.8) given measurements of soil suction head $\psi$ at different depths $z$ in the soil and knowledge
+% Source PDF 117
+\origpage{105}%
+of the relationship between hydraulic conductivity $K$ and $\psi$. Figure 4.1.5(\emph{a}) shows profiles through time of soil moisture head measured by tensiometers located at depths 0.8~m and 1.8~m in a soil at Deep Dean, Sussex, England. The total head $h$ is found by adding the measured suction head $\psi$ to the depth $z$ at which it was measured. These are both negative: $z$ because it is taken as positive upward with 0 at the soil surface, and $\psi$ because it is a suction force which resists flow of moisture away from the location.
+
+\bookfigpart{4.1.5}{a}{Profiles of total soil moisture head through time at Deep Dean in Sussex, England. (\emph{Source:} Research Report 1981--84, Institute of Hydrology, Wallingford, England, Fig.\ 36, p.\ 33, 1984. Used with permission.)}
+
+\bookfigpart{4.1.5}{b}{Variation through time of total soil water head h at various depths in a loam soil at Deep Dean, Sussex, England. The infiltration of rainfall reduces soil suction which increases again an evapotranspiration dries out the soil. Soil suction head is the difference betwen the total head and the value for evaluation shown on each line. (\emph{Source:} Research Report 1981--84, Institute of Hydrology, Wallingford, England, Fig.\ 36, p.\ 33, 1984. Used with permission.)}
+
+\begin{example}{4.1.1}
+Calculate the soil moisture flux $q$ (cm/day) between depths 0.8~m and 1.8~m in the soil at Deep Dean. The data for total head at these depths
+% Source PDF 118
+\origpage{106}%
+are given at weekly time intervals in columns 2 and 3 of Table~4.1.1. For this soil the relationship between hydraulic conductivity and soil suction head is $K = 250(-\psi)^{-2.11}$, where $K$ is in centimeters per day and $\psi$ is in centimeters.
+
+\solution Equation (4.1.8) is rewritten for an average flux $q_{12}$ between measurement points 1 and 2 as
+\[q_{12} = -K\frac{h_1-h_2}{z_1-z_2}\]
+In this case, measurement point 1 is at 0.8~m and point 2 at 1.8~m, so $z_1 = -80$~cm, $z_2 = -180$~cm, and $z_1-z_2 = -80-(-180) = 100$~cm. The suction head at each depth is $\psi = h-z$. For example, for week 1 at 0.8~m, $h_1 = -145$, so $\psi_1 = h_1-z_1 = -145-(-80) = -65$~cm, and $\psi_2 = -230-(-180) = -50$~cm, as shown in columns 4 and 5 of the table. The hydraulic conductivity $K$ varies with $\psi$, so the value corresponding to the average of the $\psi$ values at 0.8 and 1.8~m is used. For week 1, the average suction head is $\psi_{\mathrm{av}} = [(-50)+(-65)]/2 = -57.5$~cm; and the corresponding hydraulic conductivity is $K = 250(-\psi_{\mathrm{av}})^{-2.11} = 250(57.5)^{-2.11} = 0.0484$~cm/day, as shown in column 6. The head difference $h_1-h_2 = (-145)-(-230) = 85$~cm. The soil moisture flux between 0.8 and 1.8~m for week 1 is
+\[\begin{aligned}
+q &= -K\frac{h_1-h_2}{z_1-z_2}\\
+&= -0.0484\,\frac{85}{100}\\
+&= -0.0412\ \text{cm/day}
+\end{aligned}\]
+% Source PDF 119
+\origpage{107}%
+as shown in column 8. The flux is negative because the moisture is flowing downward.
+
+The Darcy flux has dimensions [L/T] because it is a flow per unit area of porous medium. If the flux is passing through a horizontal plane of area $A = 1$~m$^2$, then the volumetric flow rate in week 1 is
+\[\begin{aligned}
+Q &= qA\\
+&= -0.0412\ \text{cm/day}\times1\ \text{m}^2\\
+&= -4.12\times10^{-4}\ \text{m}^3\text{/day}\\
+&= -0.412\ \text{liters/day}\ (-0.11\ \text{gal/day})
+\end{aligned}\]
+
+Table~4.1.1 shows the flux $q$ calculated for all time periods, and the computed values of $q$, $K$, and $h_1-h_2$ are plotted in Fig.~4.1.6. In all cases the head at 0.8~m is greater than that at 1.8~m so moisture is always being driven downward between these two depths in this example. It can be seen that the flux reaches a maximum in week 6 and diminishes thereafter, because both the head difference and the hydraulic conductivity diminish as the soil dries out. The figure shows the importance of the variability of the unsaturated hydraulic conductivity $K$ in affecting the moisture flux $q$. As the soil becomes wetter, its hydraulic conductivity increases, because there are more continuous fluid-filled pathways through which the flow can move.
+\end{example}
+
+\begin{table}[htbp]
+\tabcap{4.1.1}{Computation of soil moisture flux between 0.8~m and 1.8~m depth at Deep Dean (Example 4.1.1)}
+\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+\multicolumn{1}{@{}l}{\textbf{Column: 1}} & \multicolumn{1}{l}{\textbf{2}} & \multicolumn{1}{l}{\textbf{3}} & \multicolumn{1}{l}{\textbf{4}} & \multicolumn{1}{l}{\textbf{5}} & \multicolumn{1}{l}{\textbf{6}} & \multicolumn{1}{l}{\textbf{7}} & \multicolumn{1}{l@{}}{\textbf{8}}\\
+& \multicolumn{1}{l}{\textbf{Total}} & \multicolumn{1}{l}{\textbf{Total}} & \multicolumn{1}{l}{\textbf{Suction}} & \multicolumn{1}{l}{\textbf{Suction}} & \multicolumn{1}{l}{\textbf{Unsaturated}} & \multicolumn{1}{l}{\textbf{Head}} & \multicolumn{1}{l@{}}{\textbf{Moisture}}\\
+& \multicolumn{1}{l}{\textbf{head} $h_1$} & \multicolumn{1}{l}{\textbf{head} $h_2$} & \multicolumn{1}{l}{\textbf{head} $\psi_1$} & \multicolumn{1}{l}{$\psi_2$} & \multicolumn{1}{l}{\textbf{hydraulic}} & \multicolumn{1}{l}{\textbf{difference}} & \multicolumn{1}{l@{}}{\textbf{flux} $q$}\\
+& \multicolumn{1}{l}{\textbf{at 0.8 m}} & \multicolumn{1}{l}{\textbf{at 1.8 m}} & \multicolumn{1}{l}{\textbf{at 0.8 m}} & \multicolumn{1}{l}{\textbf{at 1.8 m}} & \multicolumn{1}{l}{\textbf{conductivity} $K$} & \multicolumn{1}{l}{$h_1-h_2$} &\\
+\textbf{Week} & \multicolumn{1}{l}{\textbf{(cm)}} & \multicolumn{1}{l}{\textbf{(cm)}} & \multicolumn{1}{l}{\textbf{(cm)}} & \multicolumn{1}{l}{\textbf{(cm)}} & \multicolumn{1}{l}{\textbf{(cm/day)}} & \multicolumn{1}{l}{\textbf{(cm)}} & \multicolumn{1}{l@{}}{\textbf{(cm/day)}}\\
+\midrule
+1 & $-145$ & $-230$ & $-65$ & $-50$ & 0.0484 & 85 & $-0.0412$\\
+2 & $-165$ & $-235$ & $-85$ & $-55$ & 0.0320 & 70 & $-0.0224$\\
+3 & $-130$ & $-240$ & $-50$ & $-60$ & 0.0532 & 110 & $-0.0585$\\
+4 & $-140$ & $-240$ & $-60$ & $-60$ & 0.0443 & 100 & $-0.0443$\\
+5 & $-125$ & $-240$ & $-45$ & $-60$ & 0.0587 & 115 & $-0.0675$\\
+6 & $-105$ & $-230$ & $-25$ & $-50$ & 0.1193 & 125 & $-0.1492$\\
+7 & $-135$ & $-215$ & $-55$ & $-35$ & 0.0812 & 80 & $-0.0650$\\
+8 & $-150$ & $-230$ & $-70$ & $-50$ & 0.0443 & 80 & $-0.0354$\\
+9 & $-165$ & $-240$ & $-85$ & $-60$ & 0.0297 & 75 & $-0.0223$\\
+10 & $-190$ & $-245$ & $-110$ & $-65$ & 0.0200 & 55 & $-0.0110$\\
+11 & $-220$ & $-255$ & $-140$ & $-75$ & 0.0129 & 35 & $-0.0045$\\
+12 & $-230$ & $-265$ & $-150$ & $-85$ & 0.0107 & 35 & $-0.0038$\\
+13 & $-255$ & $-275$ & $-175$ & $-95$ & 0.0080 & 20 & $-0.0016$\\
+14 & $-280$ & $-285$ & $-200$ & $-105$ & 0.0062 & 5 & $-0.0003$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The complete picture of rainfall on the soil at Deep Dean and the soil moisture head at various depths is presented in Fig.~4.1.5(\emph{b}). Rainfall during April and May flows down into the soil, reducing the soil suction head, but later the soil dries out by evapotranspiration, causing the soil suction head to increase again. The head profile at the shallowest depth (0.4~m) shows the greatest variability and the fact that it falls below the profile at 0.8~m from the beginning of June onwards shows that during this period, soil moisture flows upwards between these two depths to supply moisture for evapotranspiration (Wellings, 1984).
+
+\bookfig{4.1.6}{Computation of the soil moisture flux at Deep Dean (Example 4.1.1).}
+
+% Source PDF 120
+\origpage{108}%
+\section{Infiltration}
+
+Infiltration is the process of water penetrating from the ground surface into the soil. Many factors influence the infiltration rate, including the condition of the soil surface and its vegetative cover, the properties of the soil, such as its porosity and hydraulic conductivity, and the current moisture content of the soil. Soil strata with different physical properties may overlay each other, forming \emph{horizons}; for example, a silt soil with relatively high hydraulic conductivity may overlay a clay zone of low conductivity. Also, soils exhibit great spatial variability even within relatively small areas such as a field. As a result of these great spatial variations and the time variations in soil properties that occur as the soil moisture content changes, infiltration is a very complex process that can be described only approximately with mathematical equations.
+
+The distribution of soil moisture within the soil profile during the downward movement of water is illustrated in Fig.~4.2.1. There are four moisture zones: a \emph{saturated zone} near the surface, a \emph{tranmission zone} of unsaturated flow and fairly uniform moisture content, a \emph{wetting zone} in which moisture decreases with depth, and a \emph{wetting front} where the change of moisture content with depth is so great as to give the appearance of a sharp discontinuity between the wet soil above and the dry soil below. Depending on the amount of infiltration and the physical properties of the soil, the wetting front may penetrate from a few inches to several feet into a soil (Hillel, 1980).
+
+\bookfig{4.2.1}{Moisture zones during infiltration.}
+
+The \emph{infiltration rate} $f$, expressed in inches per hour or centimeters per hour, is the rate at which water enters the soil at the surface. If water is ponded on the surface, the infiltration occurs at the \emph{potential infiltration rate}. If the rate of supply of water at the surface, for example by rainfall, is less than the potential infiltration rate then the actual infiltration rate will also be less than the potential rate. Most infiltration equations describe the potential rate. The \emph{cumulative infiltration} $F$ is the accumulated depth of water infiltrated during a given time period and is equal to the integral of the infiltration rate over that period:
+\[F(t) = \int_0^t f(\tau)\,d\tau \tag{4.2.1}\]
+% Source PDF 121
+\origpage{109}%
+where $\tau$ is a dummy variable of time in the integration. Conversely, the infiltration rate is the time derivative of the cumulative infiltration:
+\[f(t) = \od{F(t)}{t} \tag{4.2.2}\]
+
+\subsection{Horton's Equation}
+
+One of the earliest infiltration equations was developed by Horton (1933, 1939), who observed that infiltration begins at some rate $f_0$ and exponentially decreases until it reaches a constant rate $f_c$ (Fig.~4.2.2):
+\[f(t) = f_c+(f_0-f_c)e^{-kt} \tag{4.2.3}\]
+where $k$ is a decay constant having dimensions [T$^{-1}$]. Eagleson (1970) and Raudkivi (1979) have shown that Horton's equation can be derived from Richard's equation (4.1.12) by assuming that $K$ and $D$ are constants independent of the moisture content of the soil. Under these conditions (4.1.12) reduces to
+\[\pd{\theta}{t} = D\pdd{\theta}{z} \tag{4.2.4}\]
+which is the standard form of a diffusion equation and may be solved to yield the moisture content $\theta$ as a function of time and depth. Horton's equation results from solving for the rate of moisture diffusion $D(\partial\theta/\partial z)$ at the soil surface.
+
+\bookfig{4.2.2}{Infiltration by Horton's equation.}
+
+\subsection{Philip's Equation}
+
+Philip (1957, 1969) solved Richard's equation under less restrictive conditions by assuming that $K$ and $D$ can vary with the mositure content $\theta$. Philip employed the Boltzmann transformation $B(\theta) = zt^{-1/2}$ to convert (4.1.12) into an ordinary differential equation in $B$, and solved this equation to yield an infinite series for
+% Source PDF 122
+\origpage{110}%
+cumulative infiltration $F(t)$, which is approximated by
+\[F(t) = St^{1/2}+Kt \tag{4.2.5}\]
+where $S$ is a parameter called \emph{sorptivity}, which is a function of the soil suction potential, and $K$ is the hydraulic conductivity.
+
+By differentiation
+\[f(t) = \frac12St^{-1/2}+K \tag{4.2.6}\]
+As $t\to\infty$, $f(t)$ tends to $K$. The two terms in Philip's equation represent the effects of soil suction head and gravity head, respectively. For a horizontal column of soil, soil suction is the only force drawing water into the column, and Philip's equation reduces to $F(t) = St^{1/2}$.
+
+\begin{example}{4.2.1}
+A small tube with a cross-sectional area of 40~cm$^2$ is filled with soil and laid horizontally. The open end of the tube is saturated, and after 15 minutes, 100~cm$^3$ of water have infiltrated into the tube. If the saturated hydraulic conductivity of the soil is 0.4~cm/h, determine how much infiltration would have taken place in 30 minutes if the soil column had initially been placed upright with its upper surface saturated.
+
+\solution The cumulative infiltration depth in the horizontal column is $F = 100\ \text{cm}^3/40\ \text{cm}^2 = 2.5$~cm. For horizontal infiltration, cumulative infiltration is a function of soil suction alone so that after $t = 15$~min $= 0.25$~h,
+\[F(t) = St^{1/2}\]
+and
+\[\begin{aligned}
+2.5 &= S(0.25)^{1/2}\\
+S &= 5\ \text{cm}\cdot\text{h}^{-1/2}
+\end{aligned}\]
+
+For infiltration down a vertical column, (4.2.5) applies with $K = 0.4$~cm/h. Hence, with $t = 30$~min $= 0.5$~h
+\[\begin{aligned}
+F(t) &= St^{1/2}+Kt\\
+&= 5(0.5)^{1/2}+0.4(0.5)\\
+&= 3.74\ \text{cm}
+\end{aligned}\]
+\end{example}
+
+\section{Green-Ampt Method}
+
+In the previous section, infiltration equations were developed from approximate solutions of Richard's equation. An alternative approach is to develop a more approximate physical theory that has an exact analytical solution. Green and Ampt (1911) proposed the simplified picture of infiltration shown in Fig.~4.3.1. The wetting front is a sharp boundary dividing soil of moisture content $\theta_i$ below from saturated soil with moisture content $\eta$ above. The wetting front has penetrated to a depth $L$ in time $t$ since infiltration began. Water is ponded to a small depth $h_0$ on the soil surface.
+
+% Source PDF 123
+\origpage{111}%
+\bookfig{4.3.1}{Variables in the Green-Ampt infiltration model. The vertical axis is the distance from the soil surface, the horizontal axis is the moisture content of the soil.}
+
+\subsection{Continuity}
+
+Consider a vertical column of soil of unit horizontal cross-sectional area (Fig.~4.3.2) and let a control volume be defined around the wet soil between the surface and depth $L$. If the soil was initially of moisture content $\theta_i$ throughout its entire depth, the moisture content will increase from $\theta_i$ to $\eta$ (the porosity) as the wetting front passes. The moisture content $\theta$ is the ratio of the volume of water to the total volume within the control surface, so the increase in the water stored within the control volume as a result of infiltration is $L(\eta-\theta_i)$ for a unit cross section. By definition this quantity is equal to $F$, the cumulative depth of water infiltrated into the soil. Hence
+\[\begin{aligned}
+F(t) &= L(\eta-\theta_i)\\
+&= L\Delta\theta
+\end{aligned} \tag{4.3.1}\]
+where $\Delta\theta = \eta-\theta_i$.
+
+\bookfig{4.3.2}{Infiltration into a column of soil of unit cross-sectional area for the Green-Ampt model.}
+
+\subsection{Momentum}
+
+Darcy's law may be expressed
+\[q = -K\pd{h}{z} \tag{4.3.2}\]
+In this case the Darcy flux $q$ is constant throughout the depth and is equal to $-f$, because $q$ is positive upward while $f$ is positive downward. If points 1 and 2 are
+% Source PDF 124
+\origpage{112}%
+located respectively at the ground surface and just on the dry side of the wetting front, (4.3.2) can be approximated by
+\[f = K\left[\frac{h_1-h_2}{z_1-z_2}\right] \tag{4.3.3}\]
+The head $h_1$ at the surface is equal to the ponded depth $h_0$. The head $h_2$, in the dry soil below the wetting front, equals $-\psi-L$. Darcy's law for this system is written
+\[\begin{aligned}
+f &= K\left[\frac{h_0-(-\psi-L)}{L}\right]\\
+&\approx K\left[\frac{\psi+L}{L}\right]
+\end{aligned} \tag{4.3.4}\]
+if the ponded depth $h_0$, is negligible compared to $\psi$ and $L$. This assumption is usually appropriate for surface water hydrology problems because it is assumed that ponded water becomes surface runoff. Later, it will be shown how to account for $h_0$ if it is not negligible.
+
+From (4.3.1) the wetting front depth is $L = F/\Delta\theta$, and assuming $h_0 = 0$, substitution into (4.3.4) gives
+\[f = K\left[\frac{\psi\Delta\theta+F}{F}\right] \tag{4.3.5}\]
+Since $f = dF/dt$, (4.3.5) can be expressed as a differential equation in the one unknown $F$:
+\[\od{F}{t} = K\left[\frac{\psi\Delta\theta+F}{F}\right]\]
+To solve for $F$, cross-multiply to obtain
+% Source PDF 125
+\origpage{113}%
+\[\left[\frac{F}{F+\psi\Delta\theta}\right]dF = K\,dt\]
+then split the left-hand side into two parts
+\[\left[\left(\frac{F+\psi\Delta\theta}{F+\psi\Delta\theta}\right)-\left(\frac{\psi\Delta\theta}{F+\psi\Delta\theta}\right)\right]dF = K\,dt\]
+and integrate
+\[\int_0^{F(t)}\left(1-\frac{\psi\Delta\theta}{F+\psi\Delta\theta}\right)dF = \int_0^t K\,dt\]
+to obtain
+\[F(t)-\psi\Delta\theta\left\{\ln\left[F(t)+\psi\Delta\theta\right]-\ln(\psi\Delta\theta)\right\} = Kt\]
+or
+\[F(t)-\psi\Delta\theta\ln\left(1+\frac{F(t)}{\psi\Delta\theta}\right) = Kt \tag{4.3.6}\]
+This is the \emph{Green-Ampt equation} for cumulative infiltration. Once $F$ is found from Eq.~(4.3.6), the infiltration rate $f$ can be obtained from (4.3.5) or
+\[f(t) = K\left(\frac{\psi\Delta\theta}{F(t)}+1\right) \tag{4.3.7}\]
+In the case when the ponded depth $h_0$ is not negligible, the value of $\psi-h_0$ is substituted for $\psi$ in (4.3.6) and (4.3.7).
+
+Equation (4.3.6) is a nonlinear equation in F. It may be solved by the \emph{method of successive substitution} by rearranging (4.3.6) to read
+\[F(t) = Kt+\psi\Delta\theta\ln\left(1+\frac{F(t)}{\psi\Delta\theta}\right) \tag{4.3.8}\]
+Given $K$, $t$, $\psi$ and $\Delta\theta$, a trial value $F$ is substituted on the right-hand side (a good trial value is $F = Kt$), and a new value of $F$ calculated on the left-hand side, which is substituted as a trial value on the right-hand side, and so on, until the calculated values of $F$ converge to a constant. The final value of cumulative infiltration $F$ is substituted into (4.3.7) to determine the corresponding potential infiltration rate $f$.
+
+Equation (4.3.6) can also be solved by \emph{Newton's iteration method}, which is more complicated than the method of successive substitution but converges in fewer iterations. Newton's iteration method is explained in Sec.~5.6.
+
+\subsection{Green-Ampt Parameters}
+
+Application of the Green-Ampt model requires estimates of the hydraulic conductivity $K$, the porosity $\eta$, and the wetting front soil suction head $\psi$. The variation
+% Source PDF 126
+\origpage{114}%
+with moisture content $\theta$ of the suction head and hydraulic conductivity was studied by Brooks and Corey (1964). They concluded, after laboratory tests of many soils, that $\psi$ can be expressed as a logarithmic function of an \emph{effective saturation} $s_e$ (see Fig.~4.3.3). If the residual moisture content of the soil after it has been thoroughly drained is denoted by $\theta_r$, the effective saturation is the ratio of the available moisture $\theta-\theta_r$ to the maximum possible available moisture content $\eta-\theta_r$:
+\[s_e = \frac{\theta-\theta_r}{\eta-\theta_r} \tag{4.3.9}\]
+where $\eta-\theta_r$ is called the \emph{effective porosity} $\theta_e$.
+
+The effective saturation has the range $0\le s_e\le1.0$, provided $\theta_r\le\theta\le\eta$. For the initial condition, when $\theta = \theta_i$, cross-multiplying (4.3.9) gives $\theta_i-\theta_r = s_e\theta_e$, and the change in the moisture content when the wetting front passes is $\Delta\theta = \eta-\theta_i = \eta-(s_e\theta_e+\theta_r)$; therefore
+\[\Delta\theta = (1-s_e)\theta_e \tag{4.3.10}\]
+The logarithmic relationship shown in Fig.~4.3.3 can be expressed by the \emph{Brooks-Corey equation}
+\[s_e = \left[\frac{\psi_b}{\psi}\right]^\lambda \tag{4.3.11}\]
+in which $\psi_b$ and $\lambda$ are constants obtained by draining a soil in stages, measuring the values of $s_e$ and $\psi$ at each stage, and fitting (4.3.11) to the resulting data.
+
+\bookfig{4.3.3}{The Brooks-Corey relationship between soil suction head and effective saturation. (\emph{Source:} Brooks and Corey, 1964, Fig.\ 2, p.\ 5. Used with permission.)}
+
+% Source PDF 127
+\origpage{115}%
+Bouwer (1966) also studied the variation of hydraulic conductivity with moisture content and concluded that the effective hydraulic conductivity for an unsaturated flow is approximately half the corresponding value for saturated flow.
+
+Brakensiek, Engleman, and Rawls (1981) presented a method for determining the Green-Ampt parameters using the Brooks-Corey equation. Rawls, Brakensiek, and Miller (1983) used this method to analyze approximately 5000 soil horizons across the United States and determined average values of the Green-Ampt parameters $\eta$, $\theta_e$, $\psi$, and $K$ for different soil classes, as shown in Table~4.3.1. As the soil becomes finer moving from sand to clay the wetting front soil suction head increases while the hydraulic conductivity decreases. Table~4.3.1 also shows typical ranges for $\eta$, $\theta_e$, and $\psi$. The ranges are not large for $\eta$ and $\theta_e$, but $\psi$ can vary over a wide range for a given soil. As was shown in Example~4.1.1, $K$ varies along with $\psi$, so the values given in Table~4.3.1 for both $\psi$ and $K$ should be considered typical values that may show a considerable degree of variability in application (American Society of Agricultural Engineers, 1983; Devaurs and Gifford, 1986).
+
+\begin{table}[htbp]\centering
+\begin{minipage}{.9\textwidth}
+\tabcap{4.3.1}{Green-Ampt infiltration parameters for various soil classes}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Soil class} & \multicolumn{1}{l}{\textbf{Porosity}} & \multicolumn{1}{l}{\textbf{Effective}} & \multicolumn{1}{l}{\textbf{Wetting front}} & \multicolumn{1}{l@{}}{\textbf{Hydraulic}}\\
+& & \multicolumn{1}{l}{\textbf{porosity}} & \multicolumn{1}{l}{\textbf{soil suction}} & \multicolumn{1}{l@{}}{\textbf{conductivity}}\\
+& & & \multicolumn{1}{l}{\textbf{head}} &\\
+& \multicolumn{1}{l}{$\eta$} & \multicolumn{1}{l}{$\theta_e$} & \multicolumn{1}{l}{$\psi$} & \multicolumn{1}{l@{}}{$K$}\\
+& & & \multicolumn{1}{l}{\textbf{(cm)}} & \multicolumn{1}{l@{}}{\textbf{(cm/h)}}\\
+\midrule
+Sand & 0.437 & 0.417 & 4.95 & 11.78\\
+& (0.374--0.500) & (0.354--0.480) & (0.97--25.36)\\
+Loamy sand & 0.437 & 0.401 & 6.13 & 2.99\\
+& (0.363--0.506) & (0.329--0.473) & (1.35--27.94)\\
+Sandy loam & 0.453 & 0.412 & 11.01 & 1.09\\
+& (0.351--0.555) & (0.283--0.541) & (2.67--45.47)\\
+Loam & 0.463 & 0.434 & 8.89 & 0.34\\
+& (0.375--0.551) & (0.334--0.534) & (1.33--59.38)\\
+Silt loam & 0.501 & 0.486 & 16.68 & 0.65\\
+& (0.420--0.582) & (0.394--0.578) & (2.92--95.39)\\
+Sandy clay & 0.398 & 0.330 & 21.85 & 0.15\\
+\quad loam & (0.332--0.464) & (0.235--0.425) & (4.42--108.0)\\
+Clay loam & 0.464 & 0.309 & 20.88 & 0.10\\
+& (0.409--0.519) & (0.279--0.501) & (4.79--91.10)\\
+Silty clay & 0.471 & 0.432 & 27.30 & 0.10\\
+\quad loam & (0.418--0.524) & (0.347--0.517) & (5.67--131.50)\\
+Sandy clay & 0.430 & 0.321 & 23.90 & 0.06\\
+& (0.370--0.490) & (0.207--0.435) & (4.08--140.2)\\
+Silty clay & 0.479 & 0.423 & 29.22 & 0.05\\
+& (0.425--0.533) & (0.334--0.512) & (6.13--139.4)\\
+Clay & 0.475 & 0.385 & 31.63 & 0.03\\
+& (0.427--0.523) & (0.269--0.501) & (6.39--156.5)\\
+\bottomrule
+\end{tabular*}
+\tabsource{The numbers in parentheses below each parameter are one standard deviation around the parameter value given. \emph{Source:} Rawls, Brakensiek, and Miller, 1983.}
+\end{minipage}
+\end{table}
+
+% Source PDF 128
+\origpage{116}%
+\subsection{Two-layer Green-Ampt Model}
+
+Consider a soil with two layers, as shown in Fig.~4.3.4. The upper layer has thickness $H_1$ and Green-Ampt parameters $K_1$, $\psi_1$, and $\Delta\theta_1$, and the lower layer has thickness $H_2$ and parameters $K_2$, $\psi_2$, and $\Delta\theta_2$. Water is ponded on the surface and the wetting front has penetrated through the upper layer and a distance $L_2$ into the lower layer ($L_2<H_2$). It is required that $K_1>K_2$ for the upper layer to remain saturated while water infiltrates into the lower layer. By a method similar to that described previously for one layer of soil, it can be shown that the infiltration rate is given by
+\[f = \frac{K_1K_2}{H_1K_2+L_2K_1}(\psi_2+H_1+L_2) \tag{4.3.12}\]
+and that the cumulative infiltration is given by
+\[F = H_1\Delta\theta_1+L_2\Delta\theta_2 \tag{4.3.13}\]
+By combining Eqs.\ (4.3.12) and (4.3.13) into a differential equation for $L_2$ and integrating, one arrives at
+\[L_2\frac{\Delta\theta_2}{K_2}+\frac{1}{K_1K_2}\left[\Delta\theta_2H_1K_2-\Delta\theta_2K_1(\psi_2+H_1)\right]\ln\left[1+\frac{L_2}{\psi_2+H_1}\right] = t \tag{4.3.14}\]
+from which the cumulative infiltration and infiltration rate can be determined. This approach can be employed when a more permeable upper soil layer overlies a less permeable lower layer. The normal Green-Ampt equations are used while the wetting front is in the upper layer; (4.3.12) to (4.3.14) are used once the wetting front enters the lower layer.
+
+\bookfig{4.3.4}{Parameters in a two-layer Green-Ampt model.}
+
+\begin{example}{4.3.1}
+Compute the infiltration rate $f$ and cumulative infiltration $F$ after one hour of infiltration into a silt loam soil that initially had an effective saturation of 30 percent. Assume water is ponded to a small but negligible depth on the surface.
+
+\solution From Table~4.3.1, for a silt loam soil $\theta_e = 0.486$, $\psi = 16.7$~cm, and $K = 0.65$~cm/h. The initial effective saturation is $s_e = 0.3$, so in (4.3.10)
+% Source PDF 129
+\origpage{117}%
+\[\begin{aligned}
+\Delta\theta &= (1-s_e)\theta_e\\
+&= (1-0.3)(0.486)\\
+&= 0.340
+\end{aligned}\]
+and
+\[\begin{aligned}
+\psi\Delta\theta &= 16.7\times0.340\\
+&= 5.68\ \text{cm}
+\end{aligned}\]
+The cumulative infiltration at $t = 1$~h is calculated employing the method of successive substitution in Eq.~(4.3.8). Take a trial value of $F(t) = Kt = 0.65$~cm, then calculate
+\[\begin{aligned}
+F(t) &= Kt+\psi\Delta\theta\ln\left(1+\frac{F(t)}{\psi\Delta\theta}\right)\\
+&= 0.65\times1+5.68\ln\left(1+\frac{0.65}{5.68}\right)\\
+&= 1.27\ \text{cm}
+\end{aligned}\]
+Substituting $F = 1.27$ into the right-hand side of (4.3.8) gives $F = 1.79$~cm, and after a number of iterations $F$ converges to a constant value of 3.17~cm. The infiltration rate after one hour is found from Eq.~(4.3.7):
+\[\begin{aligned}
+f &= K\left(\frac{\psi\Delta\theta}{F}+1\right)\\
+&= 0.65\left(\frac{5.68}{3.17}+1\right)\\
+&= 1.81\ \text{cm/h}
+\end{aligned}\]
+\end{example}
+
+\section{Ponding Time}
+
+In the preceding sections several methods for computing the rate of infiltration into the soil were presented. All of these methods used the assumption that water is ponded to a small depth on the soil surface so all the water the soil can infiltrate is available at the surface. However, during a rainfall, water will pond on the surface only if the rainfall intensity is greater than the infiltration capacity of the soil. The \emph{ponding time} $t_p$ is the elapsed time between the time rainfall begins and the time water begins to pond on the soil surface.
+
+If rainfall begins on dry soil, the vertical moisture profile in the soil may appear as in Fig.~4.4.1. Prior to the ponding time ($t<t_p$), the rainfall intensity is less than the potential infiltration rate and the soil surface is unsaturated. Ponding begins when the rainfall intensity exceeds the potential infiltration rate. At this time ($t = t_p$), the soil surface is saturated. As rainfall continues ($t>t_p$), the saturated zone extends deeper into the soil and overland flow occurs from the ponded water. How can the infiltration equations developed previously be used to describe this situation?
+
+% Source PDF 130
+\origpage{118}%
+\bookfig{4.4.1}{Soil moisture profiles before, during, and after ponding occurs.}
+
+Mein and Larson (1973) presented a method for determining the ponding time with infiltration into the soil described by the Green-Ampt equation for rainfall of intensity $i$ starting instantaneously and continuing indefinitely. There are three principles involved: (1) prior to the time ponding occurs, all the rainfall is infiltrated; (2) the potential infiltration rate $f$ is a function of the cumulative infiltration $F$; and (3) ponding occurs when the potential infiltration rate is less than or equal to the rainfall intensity.
+
+In the Green-Ampt equation, the infiltration rate $f$ and cumulative infiltration $F$ are related by
+\[f = K\left(\frac{\psi\Delta\theta}{F}+1\right) \tag{4.4.1}\]
+where $K$ is the hydraulic conductivity of the soil, $\psi$ is the wetting front capillary pressure head, and $\Delta\theta$ is the difference between the initial and final moisture contents of the soil. As shown in Fig.~4.4.2, the cumulative infiltration at the ponding time $t_p$ is given by $F_p = it_p$ and the infiltration rate by $f = i$; substituting into Eq.~(4.4.1),
+\[i = K\left(\frac{\psi\Delta\theta}{it_p}+1\right)\]
+solving,
+\[t_p = \frac{K\psi\Delta\theta}{i(i-K)} \tag{4.4.2}\]
+gives the ponding time under constant rainfall intensity using the Green-Ampt infiltration equation.
+
+\bookfig{4.4.2}{Infiltration rate and cumulative infiltration for ponding under constant intensity rainfall.}
+
+\begin{example}{4.4.1}
+Compute the ponding time and the depth of water infiltrated at ponding for a silt loam soil of 30 percent initial effective saturation, subject to rainfall intensities of (a) 1~cm/h and (b) 5~cm/h.
+
+% Source PDF 131
+\origpage{119}%
+\solution From Example~4.3.1, for a silt loam soil $\psi\Delta\theta = 5.68$~cm and $K = 0.65$~cm/h. The ponding time is given by (4.4.2):
+\[t_p = \frac{K\psi\Delta\theta}{i(i-K)}\]
+\noindent(\emph{a}) For $i = 1$~cm/h,
+\[\begin{aligned}
+t_p &= \frac{0.65\times5.68}{1.0(1.0-0.65)}\\
+&= 10.5\ \text{h}
+\end{aligned}\]
+and
+\[\begin{aligned}
+F_p &= it_p\\
+&= 1.0\times10.5\\
+&= 10.5\ \text{cm}
+\end{aligned}\]
+\noindent(\emph{b}) For $i = 5$~cm/h,
+\[\begin{aligned}
+t_p &= \frac{0.65\times5.68}{5(5-0.65)}\\
+&= 0.17\ \text{h (10 min)}
+\end{aligned}\]
+% Source PDF 132
+\origpage{120}%
+and
+\[\begin{aligned}
+F_p &= it_p\\
+&= 5.0\times0.17\\
+&= 0.85\ \text{cm}
+\end{aligned}\]
+In each case the infiltration rate $f$ equals the rainfall intensity $i$ at ponding.
+\end{example}
+
+To obtain the actual infiltration rate after ponding, a curve of potential infiltration is constructed beginning at a time $t_0$ such that the cumulative infiltration and the infiltration rate at $t_p$ are equal to those observed under rainfall beginning at time 0 (see dashed line in Fig.~4.4.2). Substituting $t = t_p-t_0$ and $F = F_p$ into Eq.~(4.3.6) gives
+\[F_p-\psi\Delta\theta\ln\left(1+\frac{F_p}{\psi\Delta\theta}\right) = K(t_p-t_0) \tag{4.4.3}\]
+For $t>t_p$,
+\[F-\psi\Delta\theta\ln\left(1+\frac{F}{\psi\Delta\theta}\right) = K(t-t_0) \tag{4.4.4}\]
+and subtracting (4.4.3) from (4.4.4),
+\[F-F_p-\psi\Delta\theta\left[\ln\left(\frac{\psi\Delta\theta+F}{\psi\Delta\theta}\right)-\ln\left(\frac{\psi\Delta\theta+F_p}{\psi\Delta\theta}\right)\right] = K(t-t_p)\]
+or
+\[F-F_p-\psi\Delta\theta\ln\left[\frac{\psi\Delta\theta+F}{\psi\Delta\theta+F_p}\right] = K(t-t_p) \tag{4.4.5}\]
+
+Equation (4.4.5) can be used to calculate the depth of infiltration after ponding, and then (4.3.7) can be used to obtain the infiltration rate $f$.
+
+\begin{example}{4.4.2}
+Calculate the cumulative infiltration and the infiltration rate after one hour of rainfall of intensity 5~cm/h on a silt loam soil with an initial effective saturation of 30 percent.
+
+\solution From Example~4.3.1, $\psi\Delta\theta = 5.68$~cm and $K = 0.65$~cm/h for this soil, and from Example~4.4.1, $t_p = 0.17$~h and $F_p = 0.85$~cm under rainfall intensity 5~cm/h. For $t = 1.0$~h, the infiltration depth is given by (4.4.5):
+\[\begin{aligned}
+F-F_p-\psi\Delta\theta\ln\left(\frac{\psi\Delta\theta+F}{\psi\Delta\theta+F_p}\right) &= K(t-t_p)\\
+F-0.85-5.68\ln\left(\frac{5.68+F}{5.68+0.85}\right) &= 0.65(1.0-0.17)\\
+&= 0.54
+\end{aligned}\]
+% Source PDF 133
+\origpage{121}%
+$F$ is obtained by the method of successive substitution in the manner used in Example~4.3.1. The solution converges to $F = 3.02$~cm. The corresponding rate is given by (4.3.7):
+\[\begin{aligned}
+f &= K\left(\frac{\psi\Delta\theta}{F}+1\right)\\
+&= 0.65\left(\frac{5.68}{3.02}+1\right)\\
+&= 1.87\ \text{cm/h}
+\end{aligned}\]
+These results may be compared with the cumulative infiltration of 3.17~cm obtained in Example~4.3.1 for infiltration under continuous ponding. Less water is infiltrated after one hour under the 5~cm/h rainfall because it took 10 minutes for ponding to occur, and the infiltration rate during this period was less than its potential value.
+\end{example}
+
+Table~4.4.1 summarizes the equations needed for computing various quantities for constant rainfall intensity; a set of equations is given for each of three approaches, based respectively on the Green-Ampt, Horton, and Philip infiltration equations. Equations (1) and (2) are the methods for computing infiltration under ponded conditions. Equation (3) gives the ponding time under constant rainfall intensity, and Equation (4) gives the equivalent time origin $t_o$, from which the same infiltration rate and cumulative infiltration as those observed at ponding time would be produced under continuously ponded conditions. After ponding has occurred, the infiltration functions can be found for Horton's and Philip's equations by substituting $t-t_0$ into Eqs.\ (1) and (2). For the Green-Ampt equation, the method illustrated in Ex.~4.4.2 can be used. In Eq.~(4.4.2) under the Green-Ampt method, ponding time $t_p$ is positive and finite only if $i>K$; ponding will never occur if the rainfall intensity is less than or equal to the hydraulic conductivity of the soil. Table~4.4.1 indicates that the same condition holds for Philip's equation, while Horton's equation requires $i>f_c$ to achieve ponding. If, in the Horton equation, $i>f_0$, ponding will occur immediately and $t_p = 0$.
+
+The condition $i<K$ holds for most rainfalls on very permeable soils and for light rainfall on less permeable soils. In such cases, streamflow results from subsurface flow, especially from areas near the stream channel.
+
+Determination of ponding times under rainfall of variable intensity can be done by an approach similar to that for constant intensity. Cumulative infiltration is calculated from rainfall as a function of time. A potential infiltration rate can be calculated from the cumulative infiltration using the Green-Ampt or other infiltration formulas. Whenever rainfall intensity is greater than the potential infiltration rate, ponding is occurring (Bouwer, 1978; Morel-Seytoux, 1981). For sites where estimates of a constant infiltration rate are available, the estimates can be used as a guide to decide whether surface or subsurface flow is the primary mechanism producing flood flows (Pearce and McKerchar, 1979). This subject is developed further in Chap.~5.
+
+% Source PDF 134
+\begin{landscape}
+\origpage{122}%
+\begin{table}[p]
+\tabcap{4.4.1}{Equations for calculating ponding time and infiltration after ponding occurs}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l>{\raggedright}p{3.1cm}lll@{}}
+\toprule
+\textbf{Equation} & \textbf{Variable calculated} & \textbf{Green-Ampt equation} & \textbf{Horton's equation} & \textbf{Philip's equation}\\
+\midrule
+(1) & Potential infiltration rate as a function of time & \begin{tabular}[t]{@{}l@{}}Solve for $F$ from (2)\\then use (6).\end{tabular} & $f = f_c+(f_0-f_c)e^{-kt}$ & $f = \frac12St^{-1/2}+K$\\[8ex]
+(2) & Potential cumulative infiltration as a function of time & $F-\psi\Delta\theta\ln\left(1+\dfrac{F}{\psi\Delta\theta}\right) = Kt$ & $F = f_ct+\dfrac{f_0-f_c}{k}\left(1-e^{-kt}\right)$ & $F = St^{1/2}+Kt$\\[8ex]
+(3) & Ponding time under constant rainfall intensity $i$ & \begin{tabular}[t]{@{}l@{}}$t_p = \dfrac{K\psi\Delta\theta}{i(i-K)}$\\[2.5ex]\quad$(i>K)$\end{tabular} & \begin{tabular}[t]{@{}l@{}}$t_p = \dfrac{1}{ik}\left[f_0-i+f_c\ln\left(\dfrac{f_0-f_c}{i-f_c}\right)\right]$\\[2.5ex]\quad$(f_c<i<f_0)$\end{tabular} & \begin{tabular}[t]{@{}l@{}}$t_p = \dfrac{S^2(i-K/2)}{2i(i-K)^2}$\\[2.5ex]\quad$(i>K)$\end{tabular}\\[9ex]
+(4) & Equivalent time origin for potential infiltration after ponding & $t_0 = t_p-\dfrac1K\left[F_p-\psi\Delta\theta\ln\left(1+\dfrac{\psi\Delta\theta}{F_p}\right)\right]$ & $t_0 = t_p-\dfrac1k\ln\left(\dfrac{f_0-f_c}{i-f_c}\right)$ & $t_0 = t_p-\dfrac{1}{4K^2}\left(\sqrt{S^2+4KF_p}-S\right)^2$\\[9ex]
+(5) & Cumulative infiltration after ponding & $F-F_p-\psi\Delta\theta\ln\left(\dfrac{\psi\Delta\theta+F}{\psi\Delta\theta+F_p}\right) = K(t-t_p)$ & \begin{tabular}[t]{@{}l@{}}Substitute $(t-t_0)$ for\\$t$ in (2).\end{tabular} & \begin{tabular}[t]{@{}l@{}}Substitute $(t-t_0)$ for\\$t$ in (2).\end{tabular}\\[6ex]
+(6) & Infiltration rate after ponding & $f = K\left(\dfrac{\psi\Delta\theta}{F}+1\right)$ & \begin{tabular}[t]{@{}l@{}}Substitute $(t-t_0)$ for\\$t$ in (1).\end{tabular} & \begin{tabular}[t]{@{}l@{}}Substitute $(t-t_0)$ for\\$t$ in (1).\end{tabular}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\end{landscape}
+
+% Source PDF 135
+\origpage{123}%
+\backsection{References}
+\begin{references}
+\item American Society of Agricultural Engineers, Advances in infiltration, \emph{Proc.\ Nat.\ Conf.\ on Advances in Infiltration, Chicago, Ill.}, ASAE Publ.\ 11-83, St.\ Joseph, Mich., 1983.
+\item Bouwer, H., Rapid field measurement of air entry value and hydraulic conductivity of soil as significant parameters in flow system analysis, \emph{Water Resour.\ Res.}, vol.\ 2, 729--738, 1966.
+\item Bouwer, H., Surface-subsurface water relations, Chap.\ 8 in \emph{Groundwater Hydrology}, McGraw-Hill, New York, 1978.
+\item Brakensiek, D. L., R. L. Engleman, and W. J. Rawls, Variation within texture classes of soil water parameters, \emph{Trans.\ Am.\ Soc.\ Agric.\ Eng.}, vol.\ 24, no.\ 2, pp.\ 335--339, 1981.
+\item Brooks, R. H., and A. T. Corey, Hydraulic properties of porous media, \emph{Hydrology Papers}, no.\ 3, Colorado State Univ., Fort Collins, Colo., 1964.
+\item de Marsily, G., \emph{Quantitative Hydrogeology}, Academic Press, Orlando, Fla., 1986.
+\item Devaurs, M., and G. F. Gifford, Applicability of the Green and Ampt infiltration equation to rangelands, \emph{Water Resour.\ Bull.}, vol.\ 22, no.\ 1, pp.\ 19--27, 1986.
+\item Eagleson, P. S., \emph{Dynamic Hydrology}, McGraw-Hill, New York, 1970.
+\item Freeze, R. A. and J. A. Cherry, \emph{Groundwater}, Prentice-Hall, Englewood Cliffs, N.J., 1979.
+\item Green, W. H., and G. A. Ampt, Studies on soil physics, part I, the flow of air and water through soils, \emph{J. Agric.\ Sci.}, vol.\ 4, no.\ 1, pp.\ 1--24, 1911.
+\item Hillel, D., \emph{Applications of Soil Physics}, Academic Press, Orlando, Fla., 1980.
+\item Horton, R. E., The role of infiltration in the hydrologic cycle, \emph{Trans.\ Am.\ Geophys.\ Union}, vol.\ 14, pp.\ 446--460, 1933.
+\item Horton, R. E., Analysis of runoff plat experiments with varying infiltration capacity, \emph{Trans.\ Am.\ Geophys.\ Union}, Vol.\ 20, pp.\ 693--711, 1939.
+\item Mein, R. G., and C. L. Larson, Modeling infiltration during a steady rain, \emph{Water Resour.\ Res.}, vol.\ 9, no.\ 2, pp.\ 384--394, 1973.
+\item Morel-Seytoux, H. J., Application of infiltration theory for the determination of the excess rainfall hyetograph, \emph{Water Resour.\ Bull.}, vol.\ 17, no.\ 6, pp.\ 1012--1022, 1981.
+\item Pearce, A. J., and A. I. McKerchar, Upstream generation of storm runoff, \emph{Physical Hydrology, New Zealand Experience}, ed.\ by D. L. Murray and P. Ackroyd, New Zealand Hydrological Society, Wellington, New Zealand, pp.\ 165--192, 1979.
+\item Philip, J. R., The theory of infiltration: 1. The infiltration equation and its solution, \emph{Soil Sci.}, vol.\ 83, no.\ 5, pp.\ 345--357, 1957.
+\item Philip, J. R., Theory of infiltration, in \emph{Advances in Hydroscience}, ed.\ by V. T. Chow, vol.\ 5, pp.\ 215--296, 1969.
+\item Raudkivi, A. J., \emph{Hydrology}, Pergamon Press, Oxford, 1979.
+\item Rawls, W. J., D. L. Brakensiek, and N. Miller, Green-Ampt infiltration parameters from soils data, \emph{J. Hydraul.\ Div., Am.\ Soc.\ Civ.\ Eng.}, vol.\ 109, no.\ 1, pp.\ 62--70, 1983.
+\item Richards, L. A., Capillary conduction of liquids through porous mediums, \emph{Physics}, vol.\ 1, pp.\ 318--333, 1931.
+\item Skaggs, R. W., Infiltration, Chap.\ 4 in \emph{Hydrologic Modelling of Small Watersheds}, ed.\ by C. T. Haan, H. P. Johnson, and D. L. Brakensiek, Am.\ Soc.\ Agric.\ Eng.\ Mon.\ no.\ 5, St.\ Joseph, Mich., 1982.
+\item Terstriep, M. L., and J. B. Stall, The Illinois urban drainage area simulator, \emph{ILLUDAS, Bull.\ 58}, Ill.\ State Water Survey, Urbana, Ill., 1974.
+\item Wellings, S. R., Recharge of the Upper Chalk Aquifer at a site in Hampshire, England: 1. Water balance and unsaturated flow, \emph{J. Hydrol.}, vol.\ 69, pp.\ 259--273, 1984.
+\end{references}
+
+\begin{problems}
+\prob{4.1.1} Figure 4.1.5(\emph{b}) shows the profiles through time of soil moisture head $h$, with vertical lines at weekly intervals. Calculate the soil moisture flux $q$ between 0.8
+% Source PDF 136
+\origpage{124}%
+m and 1.0~m at weekly intervals using the relationship $K = 250(-\psi)^{-2.11}$, where $K$ is hydraulic conductivity (cm/day) and $\psi$ is soil suction head (cm).
+\prob{4.1.2} Solve Prob.~4.1.1 for the soil moisture flux between 1.0~m and 1.2~m.
+\prob{4.1.3} Take each pair of successive soil moisture head profiles in Fig.~4.1.5(\emph{b}) (i.e., the profiles at 0.4~m and 0.8~m, 0.8~m and 1.0~m, \ldots, 2.40~m and 3.0~m). Use the relationship $K = 250(-\psi)^{-2.11}$ with $K$ in centimeters per day and $\psi$ in centimeters to calculate the soil moisture flux between each pair of levels. Plot the soil moisture flux profiles and discuss how the moisture flows in the soil in relation to the rainfall and evapotranspiration at the surface.
+\prob{4.1.4} Using the Yolo light clay data shown in Fig.~4.1.4, calculate values of the soil water diffusivity $D = K(d\psi/d\theta)$, for $\theta = 0.1$, 0.2, 0.3, and 0.4. Plot a graph of $D$ vs $\theta$.
+\prob{4.2.1} Suppose that the parameters for Horton's equation are $f_0 = 3.0$~in/h, $f_c = 0.53$~in/h, and $k = 4.182$~h$^{-1}$. Determine the infiltration rate and cumulative infiltration after 0, 0.5, 1.0, 1.5, and 2~h. Plot both as functions of time. Plot the infiltration rate as a function of cumulative infiltration. Assume continuously ponded conditions.
+\prob{4.2.2} For the same conditions as in Prob.~4.2.1, determine the incremental depth of infiltration between 0.75 and 2.0~h.
+\prob{4.2.3} For Horton's equation suppose $f_0 = 5$~cm/h, $f = 1$~cm/h, and $k = 2$~h$^{-1}$. Determine the cumulative infiltration after 0, 0.5, 1.0, 1.5, and 2.0~h. Plot the infiltration rate and cumulative infiltration as functions of time. Plot the infiltration rate as a function of the cumulative infiltration. Assume continuously ponded conditions.
+\prob{4.2.4} The infiltration rate at the beginning of a storm was $f_0 = 4.0$~in/h and it decreased to 0.5~in/h after two hours. A total of 1.7~in infiltrated during these two hours. Determine the value of $k$ for Horton's equation. Assume continuously ponded conditions.
+\prob{4.2.5} For the same conditions as in Prob.~4.2.4, determine the value of $k$ for Horton's equation if a total of 1.2~in infiltrated during the two-hour period.
+\prob{4.2.6} Suppose the parameters for Philip's equation are sorptivity $S = 5$~cm$\cdot$h$^{-1/2}$ and $K = 0.4$~cm/h. Determine the cumulative infiltration after 0, 0.5, 1.0, 1.5, and 2.0~h. Plot the infiltration rate and the cumulative infiltration as functions of time. Plot the infiltration rate as a function of the cumulative infiltration. Assume continuously ponded conditions.
+\prob{4.2.7} The infiltration rate as a function of time for an Alexis silt loam is as follows (Terstriep and Stall, 1974):
+\par\smallskip
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Time (h)} & 0 & 0.07 & 0.16 & 0.27 & 0.43 & 0.67 & 1.10 & 2.53\\
+\textbf{Infiltration rate} (in/h) & 0.26 & 0.21 & 0.17 & 0.13 & 0.09 & 0.05 & 0.03 & 0.01\\
+\bottomrule
+\end{tabular}\par\smallskip
+Determine the best values for the parameters $f_0$, $f_c$, and $k$ for Horton's equation to describe the infiltration for Alexis silt loam.
+\prob{4.2.8} The infiltration into a Yolo light clay as a function of time for a steady rainfall rate of 0.5~cm/h is as follows (Skaggs, 1982):
+\par\smallskip
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Time (h)} & 0 & 1.07 & 1.53 & 2.30 & 3.04 & 3.89 & 4.85 & 7.06\\
+\textbf{Cumulative infiltration (cm)} & 0 & 0.54 & 0.75 & 1.0 & 1.2 & 1.4 & 1.6 & 2.0\\
+\textbf{Infiltration rate (cm/h)} & 0.5 & 0.5 & 0.37 & 0.29 & 0.25 & 0.22 & 0.20 & 0.17\\
+\bottomrule
+\end{tabular}\par\smallskip
+% Source PDF 137
+\origpage{125}%
+Determine the parameters $f_0$, $f_c$, and $k$ for Horton's equation. Assume that ponding occurs at $t = 1.07$~h.
+\prob{4.2.9} Determine the parameters for Philip's equation for the infiltration data given in Prob.~4.2.8.
+\prob{4.2.10} Parameters in Philip's equation for a clay soil are $S = 45$~cm$\cdot$h$^{-1/2}$ and $K = 10$~cm/h. Determine the cumulative infiltration and the infiltration rate at 0.5-hour increments for a 3-hour period. Plot both as functions of time. Plot the infiltration rate as a function of the cumulative infiltration. Assume continuously ponded conditions.
+\prob{4.2.11} Solve Prob.~4.2.10 for a sandy soil with parameters $S = 9.0$~cm$\cdot$h$^{-1/2}$ and $K = 10$~cm/h. Assume continuously ponded conditions.
+\prob{4.3.1} For a sandy loam soil, calculate the infiltration rate (cm/h) and depth of infiltration (cm) after one hour if the effective saturation is initially 40 percent, using the Green-Ampt method. Assume continuously ponded conditions.
+\prob{4.3.2} For the same conditions as in Prob.~4.3.1, plot curves of cumulative infiltration depth $F$ and infiltration rate $f$ vs.\ time $t$ for the first three hours of infiltration using 0.5-h increments. Plot the infiltration rate as a function of the cumulative infiltration for the same period.
+\prob{4.3.3} Use the Green-Ampt method to evaluate the infiltration rate and cumulative infiltration depth for a silty clay soil at 0.1-hour increments up to 6 hours from the beginning of infiltration. Assume initial effective saturation 20 percent and continous ponding.
+\prob{4.3.4} For the soil of Prob.~4.3.3, compute the cumulative infiltration after one hour for initial effective saturations of 0, 20, 40, 60, 80, and 100 percent. Draw a graph of cumulative infiltration vs.\ initial effective saturation.
+\prob{4.3.5} Show that the depth $L_2$ to the wetting front in the lower layer of the two-layer Green-Ampt model satisfies
+\[L_2\frac{\Delta\theta_2}{K_2}+\frac{1}{K_1K_2}[\Delta\theta_2H_1K_2-\Delta\theta_2K_1(\psi_2+H_1)]\ln\left[1+\frac{L_2}{\psi_2+H_1}\right] = t\]
+\prob{4.3.6} A soil comprises two layers, an upper layer six centimeters thick of silt loam overlying a very deep layer of clay. The initial effective saturation in each layer is 10 percent. As the wetting front penetrates into the soil, calculate, at 1-cm increments of wetting front depth, the values of $f$, $F$, and $t$. For the clay layer use the relationships given in Eqs.\ (4.3.12) to (4.3.14). Stop the calculations once the wetting front reaches 10~cm. Plot graphs of the infiltration rate and cumulative infiltration as functions of time.
+\prob{4.3.7} Using the parameter values in Table~4.3.1, determine points on the infiltration rate curves for sand, loam, clay loam, and clay from time 0 to 4~h, at 0.5-h increments. Plot and compare these curves. Assume an initial effective saturation of 30 percent in each soil and continuous ponding.
+\prob{4.3.8} Solve Prob.~4.3.7 for cumulative infiltration curves.
+\prob{4.3.9} Solve Prob.~4.3.7 using an initial effective saturation of 15 percent in each soil.
+\prob{4.3.10} Solve Prob.~4.3.8 using an initial effective saturation of 15 percent in each soil.
+\prob{4.4.1} Solve Example~4.4.1 in the text with an initial effective saturation of 20 percent.
+\prob{4.4.2} Solve Example~4.4.2 in the text with an initial effective saturation of 20 percent.
+\prob{4.4.3} Compute the ponding time and cumulative infiltration at ponding for a clay loam soil with a 25 percent initial effective saturation subject to a rainfall intensity of (a) 1~cm/h (b) 3~cm/h.
+% Source PDF 138
+\origpage{126}%
+\prob{4.4.4} Calculate the cumulative infiltration and the infiltration rate after one hour of rainfall at 3~cm/h on a clay loam with a 25 percent initial effective saturation.
+\prob{4.4.5} Compute the ponding time and depth of water infiltrated at ponding for a silty clay soil with a 20 percent initial effective saturation subject to a rainfall intensity of (a) 1~cm/h (b) 3~cm/h.
+\prob{4.4.6} Calculate the cumulative infiltration and the infiltration rate on a silty clay soil after one hour of rainfall at 1~cm/h if the initial effective saturation is 20 percent. Assume ponding depth $h_0$ is negligible in the calculations.
+\prob{4.4.7} Solve Prob.~4.4.6 assuming that any ponded water remains stationary over the soil so that $h_0$ must be accounted for in the calculations.
+\prob{4.4.8} Rainfall of intensity 2~cm/h falls on a clay loam soil, and ponding occurs after five minutes. Calculate the ponding time on a nearby sandy loam soil if both soils initially had the same effective saturation $s_e$.
+\prob{4.4.9} A soil has sorptivity $S = 5$~cm$\cdot$h$^{-1/2}$ and conductivity $K = 0.4$~cm/h. Calculate the ponding time and cumulative infiltration at ponding under a rainfall of 6~cm/h.
+\prob{4.4.10} A soil has Horton's equation parameters $f_0 = 10$~cm/h, $f = 4$~cm/h and $k = 2$~h$^{-1}$. Calculate the ponding time and cumulative infiltration at ponding under a rainfall of 6~cm/h.
+\prob{4.4.11} Show that the ponding time under rainfall of constant intensity $i$ for a soil described by Philip's equation with parameters $S$ and $K$ is given by
+\[t_p = \frac{S^2(i-K/2)}{2i(i-K)^2}\]
+\prob{4.4.12} Show that the ponding time under rainfall of intensity $i$ for a soil described by Horton's equation with parameters $f_0$, $f_c$, and $k$ is given by
+\[t_p = \frac{1}{ik}\left[f_0-i+f_c\ln\left(\frac{f_0-f_c}{i-f_c}\right)\right]\]
+Indicate the range of values of rainfall intensity for which this equation is valid and explain what happens if $i$ is outside this range.
+\end{problems}
