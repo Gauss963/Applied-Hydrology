@@ -1,0 +1,17 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\scriptsize,align=center},b/.style={draw=BodyBlue,line width=1.1pt,fill=BodyBlue!6}]
+\foreach \a/\b/\c/\d in {1107/87/1265/144,1107/201/1265/259,1105/318/1262/375,961/519/1143/650,1241/519/1401/650,1401/315/1566/434,1091/785/1299/936} \draw[b] (\a,\b) rectangle (\c,\d);
+\draw[b] (1187,427)--(1244,467)--(1187,508)--(1130,467)--cycle; \draw[b] (1325,691)--(1382,733)--(1325,773)--(1268,733)--cycle;
+\draw[->] (1187,144)--(1187,200); \draw[->] (1187,259)--(1187,317); \draw[->] (1187,375)--(1187,426); \draw[->] (1130,467)--(1053,467)--(1053,518); \draw[->] (1244,467)--(1323,467)--(1323,518); \draw (1325,650)--(1325,691);
+\draw[->] (1382,733)--(1484,733)--(1484,436); \draw[->] (1484,315)--(1484,180)--(1189,180); \draw[->] (1047,650)--(1047,676)--(888,676); \draw[->] (1268,733)--(1197,733)--(1197,784); \draw (1197,936)--(1197,969)--(887,969)--(887,180); \draw[->] (887,180)--(1185,180);
+\node at (1186,115) {At $t=0$, $F=0$.}; \node at (1186,231) {At time $t$, cumulative\\infiltration, $F_t$ is\\known.}; \node at (1184,346) {Calculate $f_t$ from $F_t$.}; \node at (1187,467) {$f_t\le i_t$ ?}; \node at (1325,733) {$f'_{t+\Delta t}\le i_t$?};
+\node at (1052,585) {(1) \textbf{Ponding occurs}\\\textbf{throughout interval:}\\$F_{t+\Delta t}$ calculated\\by infiltration\\equation.};
+\node at (1321,585) {No ponding at the\\beginning of the\\interval. Calculate\\tentative values\\$F'_{t+\Delta t}=F_t+i_t\Delta t$\\and $f'_{t+\Delta t}$ from $F'_{t+\Delta t}$};
+\node at (1484,375) {(2) \textbf{No ponding}\\\textbf{throughout}\\\textbf{interval:}\\$F_{t+\Delta t}=F'_{t+\Delta t}$\\calculated from\\rainfall.};
+\node at (1195,861) {(3) \textbf{Ponding occurs during}\\\textbf{interval:}\\Calculate $F_p$ from $i_t$, find\\$\Delta t'=(F_p-F_t)/i_t$\\and calculate $F_{t+\Delta t}$ from\\$F_p$ and $\Delta t'$\\by infiltration equation.};
+\node at (1078,169) {$t=t+\Delta t$}; \node at (1286,169) {$t=t+\Delta t$}; \node[above] at (1088,466) {$f_t\le i_t$}; \node[above] at (1284,466) {$f_t>i_t$}; \node[above] at (1229,731) {$f'_{t+\Delta t}\le i_t$}; \node[above] at (1428,731) {$f'_{t+\Delta t}>i_t$};
+% small hyetographs
+\foreach \x/\y/\n in {1279/361/2,1066/738/1,965/873/3} {\begin{scope}[shift={(\x,\y)}] \draw[->] (0,0)--(0,-84); \draw[->] (0,0)--(114,0); \draw[ForceRed] (0,-10)--(18,-10)--(18,-22)--(36,-22)--(36,-33)--(55,-33)--(55,-22)--(73,-22)--(73,-10)--(91,-10)--(91,0); \draw (18,0)--(18,5) (36,0)--(36,5); \node[right] at (1,-78) {(\n)};\end{scope}}
+\node at (1297,373) {$t$}; \node at (1330,373) {$t{+}\Delta t$}; \node at (1297,331) {$i$}; \draw[BodyBlue,dashed] (1295,292) .. controls (1305,315) and (1325,322) .. (1350,331); \node at (1319,303) {$f$};
+\node at (1084,749) {$t$}; \node at (1118,749) {$t{+}\Delta t$}; \node at (1127,700) {$i$}; \draw[BodyBlue] (1070,717) .. controls (1080,725) and (1095,729) .. (1110,731); \node at (1076,709) {$f$};
+\node at (984,884) {$t$}; \node at (1018,884) {$t{+}\Delta t$}; \node at (1022,832) {$i$}; \draw[BodyBlue,dashed] (972,820) .. controls (982,840) and (988,846) .. (995,851); \draw[BodyBlue] (995,851)--(1014,868); \node at (986,831) {$f$}; \draw[->] (969,858)--(982,858); \draw[->] (1008,858)--(993,858); \draw[->] (991,906)--(991,860); \node at (1003,920) {$\Delta t'$};
+\end{tikzpicture}

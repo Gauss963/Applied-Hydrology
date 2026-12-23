@@ -1,0 +1,54 @@
+% Traced from the scan.  (In part (g) the book prints t_0 = 277; the text calls this time t_5.)
+\begin{tikzpicture}[px=.0103,every node/.style={font=\footnotesize},el/.style={dashed,FieldTeal,thin},sl/.style={BodyBlue,line width=1pt,->}]
+\draw[profile] (432,248)--(518,248)--(622,140)--(746,79)--(1028,79)--(1028,383)--(432,383)--cycle; \draw[densely dotted,line width=1.4pt] (512,244)--(620,134)--(745,74)--(812,74);
+\fill[section hatch] (418,248) rectangle (432,397) (432,383) rectangle (1042,397) (1028,79) rectangle (1042,383);
+\draw[BodyBlue,semithick] (518,248)--(742,248); \pic at (718,248) {water level}; \draw[BodyBlue,line width=1.4pt] (432,245)--(505,245);
+\foreach \x in {817,838,...,1027} \draw[load arrow,thin] (\x,52)--(\x,74);
+\node at (925,28) {$I=0.005$ cm/sec}; \foreach \x/\y/\t in {388/250/A,390/391/B,1066/391/C,1065/47/D,776/50/E,468/215/F} \node at (\x,\y) {\t};
+\node[align=left] (im) at (405,120) {Impermeable, but\\allowing seepage\\face development\\from base with\\time}; \draw[->] (530,118)--(636,118);
+\node[right] at (462,284) {Specified head}; \draw[->] (463,276)--(453,248); \node[right] at (470,349) {Impermeable}; \draw[->] (470,352)--(450,381); \node at (853,352) {Initial conditions: static};
+\node[align=left,anchor=west] at (748,218) {\scriptsize Constant flux until\\[-.5ex]\scriptsize surface saturation;\\[-.5ex]\scriptsize constant head there-\\[-.5ex]\scriptsize after until specified\\[-.5ex]\scriptsize end of inflow; no in-\\[-.5ex]\scriptsize flow or outflow\\[-.5ex]\scriptsize thereafter};
+\node at (688,453) {(\emph{a})};
+\foreach \s/\t/\l in {0/44/b,385/77/c,771/211/d} {\begin{scope}[shift={(\s,0)}]
+\draw[semithick] (149,614)--(201,614)--(273,548)--(371,514)--(488,514)--(488,693)--(149,693)--cycle; \node at (320,731) {$t=\t$ min}; \node at (320,768) {(\emph{\l})};\end{scope}}
+% (b)
+\draw[BodyBlue] (201,614)--(488,614); \pic at (368,614) {water level};
+\draw[el] (369,516) .. controls (385,527) and (420,524) .. (487,524) (360,518) .. controls (376,537) and (420,533) .. (487,533) (353,521) .. controls (370,550) and (420,545) .. (487,542) (346,524) .. controls (362,566) and (420,560) .. (487,554) (338,527) .. controls (352,582) and (400,580) .. (487,572);
+\draw[sl] (393,515) .. controls (380,535) and (365,547) .. (342,561); \draw[sl] (413,515) .. controls (408,545) and (402,565) .. (395,583); \draw[sl] (443,515)--(441,584);
+% (c)
+\draw[BodyBlue] (586,614) .. controls (680,602) and (740,600) .. (790,587) .. controls (820,580) and (850,576) .. (873,574); \pic at (756,597) {water level};
+\draw[el] (709,532) .. controls (738,565) and (735,610) .. (715,625) .. controls (695,650) and (697,675) .. (696,692) (740,520) .. controls (765,570) and (790,600) .. (788,635)--(797,692) (752,516) .. controls (780,575) and (830,592) .. (872,590) (757,515) .. controls (780,555) and (830,562) .. (872,559) (764,515) .. controls (785,545) and (830,547) .. (872,544) (771,515) .. controls (795,533) and (830,533) .. (872,530) (780,515) .. controls (800,523) and (830,522) .. (872,521);
+\draw[sl] (786,515) .. controls (770,532) and (745,543) .. (717,552); \draw[sl] (819,515) .. controls (815,580) and (800,602) .. (716,596); \draw[sl] (853,515) .. controls (850,620) and (840,650) .. (815,656) .. controls (790,664) and (740,666) .. (686,667);
+% (d)
+\draw[BodyBlue] (1010,582) .. controls (1050,555) and (1100,545) .. (1130,534) .. controls (1155,526) and (1163,520) .. (1165,515); \pic at (1090,549) {water level};
+\draw[el] (921,644) .. controls (950,640) and (962,632) .. (976,617) (976,617) .. controls (988,635) and (992,660) .. (986,692) (1006,585) .. controls (1024,620) and (1020,660) .. (1021,692) (1040,567) .. controls (1062,610) and (1070,650) .. (1072,692) (1070,555) .. controls (1100,600) and (1115,650) .. (1115,692) (1100,545) .. controls (1130,590) and (1162,640) .. (1163,692) (1130,535) .. controls (1165,600) and (1200,650) .. (1258,656) (1155,522) .. controls (1190,548) and (1220,550) .. (1258,551);
+\draw[sl] (1201,515) .. controls (1175,575) and (1110,595) .. (977,611); \draw[sl] (1227,515) .. controls (1210,630) and (1110,650) .. (1050,650) .. controls (985,652) and (965,640) .. (946,617); \draw[sl] (1245,515) .. controls (1242,640) and (1220,672) .. (1100,675) .. controls (980,680) and (935,680) .. (931,617);
+\end{tikzpicture}\par\medskip
+\begin{tikzpicture}[px=.0087,every node/.style={font=\scriptsize},lb/.style={fill=white,inner sep=1pt}]
+\node at (435,30) {Water table rise}; \node at (1110,28) {Water table decline};
+\draw[semithick] (122,236)--(228,236)--(337,122)--(480,65)--(748,65)--(748,370)--(122,370)--cycle; \draw[semithick] (796,236)--(903,236)--(1013,121)--(1156,65)--(1423,65)--(1423,370)--(796,370)--cycle;
+\begin{scope}[BodyBlue,semithick]
+\draw (302,160) .. controls (350,140) and (400,128) .. (441,117) .. controls (500,100) and (520,88) .. (536,66); \draw (270,194) .. controls (330,175) and (380,158) .. (440,137) .. controls (510,115) and (535,98) .. (552,66); \draw (246,216) .. controls (380,212) and (480,175) .. (530,140) .. controls (570,110) and (580,90) .. (594,66); \draw (228,236) .. controls (400,222) and (500,190) .. (570,155) .. controls (650,110) and (690,92) .. (747,78); \draw (228,236) .. controls (400,222) and (500,205) .. (620,191)--(747,177); \draw (228,236)--(747,236);
+\draw (947,190) .. controls (1000,168) and (1060,150) .. (1110,137) .. controls (1180,120) and (1200,98) .. (1203,66); \draw (937,201) .. controls (1030,170) and (1130,152) .. (1200,144)--(1422,130); \draw (927,211) .. controls (1050,178) and (1180,166) .. (1280,161)--(1422,154); \draw (917,220) .. controls (1050,197) and (1180,192) .. (1300,188)--(1422,184); \draw (910,227) .. controls (1050,213) and (1200,210) .. (1370,204)--(1422,203);
+\end{scope}
+\fill (442,117) circle[radius=5]; \draw[thin] (280,92)--(441,117); \node[above] at (272,97) {218--277}; \foreach \x/\y/\t in {473/131/177,552/129/111,614/138/84,664/187/77,680/237/0--40,1132/127/277,1215/143/288,1279/160/354,1326/187/421,1382/206/554} \node[lb] at (\x,\y) {\t};
+\node at (684,287) {$t$, min}; \node at (1367,287) {$t$, min}; \node at (421,430) {(\emph{e})}; \node at (1095,430) {(\emph{f})};
+% (g)
+\node at (400,553) {Inflow}; \draw (90,630)--(90,882)--(369,882); \foreach \x/\t in {90/0,184/100,277/200,369/300} \draw (\x,882)--(\x,874) node[below=5pt] {\t}; \foreach \y/\t in {646/1.0,770/0.5,882/0} \draw (90,\y)--(98,\y) node[left=5pt] {\t};
+\draw[BodyBlue,semithick] (90,646)--(162,646) .. controls (170,770) and (225,828) .. (300,826)--(345,827)--(345,882); \node[rotate=90] at (-20,770) {Inflow cm$^3$/sec/cm}; \node at (235,962) {$t$, min}; \node at (228,1020) {(\emph{g})};
+\node at (165,598) {$t_3=84$}; \draw[->] (163,614)--(163,642); \node at (268,740) {$t_4=218$}; \draw[->] (282,757)--(282,788); \node at (345,779) {$t_0=277$}; \draw[->] (346,794)--(346,824);
+\begin{scope}[shift={(55,0)}]
+\draw (521,643) rectangle (674,702); \draw (521,800)--(521,742) (521,800)--(674,800)--(674,777); \draw[BodyBlue,semithick] (521,742)--(577,742) .. controls (590,768) and (620,777) .. (674,777); \draw (521,823)--(521,882)--(669,882)--(669,872); \draw[BodyBlue,semithick] (521,823) .. controls (550,862) and (600,876) .. (669,872);
+\foreach \y in {643,742,823} \draw (694,\y)--(686,\y)--(686,\y+59)--(694,\y+59) node[right] {0} (694,\y) node[right] {0.005} (686,\y+30)--(691,\y+30);
+\node[left,align=right] at (516,674) {$t=0$\\$-84$}; \node[left] at (518,753) {$t=111$}; \node[left,align=right] at (516,847) {$t=218$\\$-277$}; \node at (524,907) {E}; \node at (672,907) {D}; \node[align=center] at (614,960) {Position on\\inflow boundary}; \node[rotate=90] at (805,768) {$I$, cm/sec};
+\end{scope}
+% (h)
+\begin{scope}[shift={(115,0)}]
+\node at (1203,500) {Outflow}; \draw (968,600)--(968,881)--(1524,881); \foreach \i in {0,...,6} \draw (968+\i*92.7,881)--+(0,-8) node[below=5pt] {\ifnum\i=0 0\else\i00\fi}; \foreach \y/\t in {606/0.25,661/0.20,714/0.15,770/0.10,827/0.05,881/0} \draw (968,\y)--(977,\y) node[left=6pt] {\t};
+\draw[BodyBlue,semithick] (1018,881) .. controls (1045,877) and (1060,850) .. (1073,820)--(1160,613) .. controls (1163,605) and (1170,605) .. (1180,605)--(1222,605) .. controls (1245,612) and (1250,640) .. (1267,662) .. controls (1310,725) and (1380,740) .. (1495,748);
+\draw[ForceRed,semithick] (1073,820) .. controls (1100,775) and (1130,728) .. (1160,715) .. controls (1180,711) and (1210,712) .. (1230,712) .. controls (1250,740) and (1290,755) .. (1340,770) .. controls (1400,783) and (1450,785) .. (1495,787);
+\draw[FieldTeal,semithick] (1065,881)--(1118,842) .. controls (1150,810) and (1140,770) .. (1175,770)--(1222,770) .. controls (1270,790) and (1300,825) .. (1380,841) .. controls (1430,850) and (1450,851) .. (1495,854);
+\node[rotate=90] at (855,735) {OUTFLOW cm$^3$/sec/cm}; \node at (1255,962) {$t$, min}; \node at (1245,1020) {(\emph{h})}; \node at (1127,547) {$t_4=218$}; \draw[->] (1169,572)--(1169,601); \node at (1290,547) {$t_5=277$}; \draw[->] (1228,570)--(1228,601); \node at (1022,843) {$t_1=40$}; \draw[->] (1006,858)--(1006,879);
+\node[right] at (1290,641) {Total outflow}; \draw[->] (1293,642)--(1266,660); \node[right] at (1320,680) {Direct into stream}; \draw[->] (1322,684)--(1249,730); \node[right] at (1384,717) {Seepage face}; \draw[->] (1386,718)--(1266,793);
+\end{scope}
+\end{tikzpicture}

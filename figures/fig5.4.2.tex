@@ -1,0 +1,25 @@
+% Plotted from the data of Table 5.4.2.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2,vertical sep=2.6cm},book axis,width=10cm,height=5.4cm,scale only axis,axis lines=left,xmin=0,xmax=188,xtick={0,20,...,180},xlabel={Time (min)},clip=false]
+\nextgroupplot[ymin=0,ymax=20.8,ytick={0,2,...,20},ylabel={Rate (cm/h)},title={\textbf{Rainfall and infiltration rate}},title style={at={(0,1.04)},anchor=south west,font=\footnotesize}]
+\path[pattern=north east lines,pattern color=FieldTeal] (axis cs:0,0)--(axis cs:0,1.08)--(axis cs:10,1.08)--(axis cs:10,1.26)--(axis cs:20,1.26)--(axis cs:20,1.56)--(axis cs:30,1.56)--(axis cs:30,1.92)--(axis cs:40,1.92)--(axis cs:40,2.22)--(axis cs:50,2.22)--(axis cs:50,2.58)--(axis cs:60,2.58)--(axis cs:60,0)--cycle;
+\path[pattern=north west lines,pattern color=BodyBlue] (axis cs:60,0)--(axis cs:60,2.77)--(axis cs:70,2.43)--(axis cs:80,2.23)--(axis cs:90,2.09)--(axis cs:100,1.99)--(axis cs:110,1.91)--(axis cs:120,1.84)--(axis cs:130,1.79)--(axis cs:140,1.74)--(axis cs:140,1.68)--(axis cs:150,1.68)--(axis cs:150,1.44)--(axis cs:160,1.44)--(axis cs:160,1.14)--(axis cs:170,1.14)--(axis cs:170,1.02)--(axis cs:180,1.02)--(axis cs:180,0)--cycle;
+\addplot[ForceRed,line width=1pt,const plot] coordinates {(0,1.08)(10,1.26)(20,1.56)(30,1.92)(40,2.22)(50,2.58)(60,3.84)(70,6.84)(80,19.08)(90,9.90)(100,4.86)(110,3.12)(120,2.52)(130,2.16)(140,1.68)(150,1.44)(160,1.14)(170,1.02)(180,0)};
+\addplot[BodyBlue,line width=1pt,dashed,smooth,mark=*,mark size=1.3pt,mark options={solid}] coordinates {(10,17.57)(20,8.70)(30,5.65)(40,4.15)(50,3.30)(60,2.77)}; \addplot[BodyBlue,line width=1pt,mark=*,mark size=1.3pt] coordinates {(60,2.77)(70,2.43)(80,2.23)(90,2.09)(100,1.99)(110,1.91)(120,1.84)(130,1.79)(140,1.74)(150,1.71)(160,1.68)(170,1.66)(180,1.64)};
+\draw[<->] (axis cs:95,2.1)--(axis cs:95,9.8); \draw[construction,semithick] (axis cs:60,0)--(axis cs:60,-15);
+\begin{scope}[every node/.style={font=\footnotesize}]
+\node[right,align=left] (er) at (axis cs:106,9) {Excess\\rainfall\\rate}; \draw[thin] (er.west)--(axis cs:95,6.3);
+\draw[pattern=north east lines,pattern color=FieldTeal] (axis cs:135,18.4) rectangle (axis cs:143,20.2); \node[right] at (axis cs:144,19.3) {Initial abstraction}; \draw[pattern=north west lines,pattern color=BodyBlue] (axis cs:135,15.6) rectangle (axis cs:143,17.4); \node[right] at (axis cs:144,16.5) {Continuing abstraction};
+\draw[BodyBlue,line width=1pt] (axis cs:135,13.7)--(axis cs:143,13.7); \fill[BodyBlue] (axis cs:139,13.7) circle[radius=1.4pt]; \node[right] at (axis cs:144,13.7) {Potential infiltration}; \draw[ForceRed,line width=1pt] (axis cs:135,11)--(axis cs:143,11); \node[right] at (axis cs:144,11) {Rainfall}; \node at (axis description cs:.5,-.27) {(\emph{a})};
+\end{scope}
+\nextgroupplot[ymin=0,ymax=12.4,ytick={0,2,...,12},ylabel={Cumulative depth (cm)},title={\textbf{Cumulative rainfall and infiltration}},title style={at={(0,1.04)},anchor=south west,font=\footnotesize},legend style={at={(.02,1.02)},anchor=north west,draw=none,font=\footnotesize,cells={anchor=west}}]
+\addplot[ForceRed,line width=1pt,mark=square*,mark size=1.6pt,mark options={fill=white}] coordinates {(0,0)(10,.18)(20,.39)(30,.65)(40,.97)(50,1.34)(60,1.77)(70,2.41)(80,3.55)(90,6.73)(100,8.38)(110,9.19)(120,9.71)(130,10.13)(140,10.49)(150,10.77)(160,11.01)(170,11.20)(180,11.37)};
+\addplot[BodyBlue,line width=1pt,mark=*,mark size=1.3pt] coordinates {(0,0)(10,.18)(20,.39)(30,.65)(40,.97)(50,1.34)(60,1.77)(70,2.21)(80,2.59)(90,2.95)(100,3.29)(110,3.62)(120,3.93)(130,4.24)(140,4.53)(150,4.81)(160,5.05)(170,5.24)(180,5.41)};
+\legend{Rainfall,Infiltration}
+\draw[construction,semithick] (axis cs:60,0)--(axis cs:60,12.4) (axis cs:60,1.77)--(axis cs:186,1.77);
+\begin{scope}[every node/.style={font=\footnotesize,fill=white,inner sep=1.5pt}]
+\node[rotate=90] at (axis cs:55,6.6) {Ponding time}; \draw[<->] (axis cs:135,4.45)--(axis cs:135,10.2) node[midway,align=center] {Excess\\rainfall}; \draw[<->] (axis cs:135,1.77)--(axis cs:135,4.35); \node at (axis cs:135,2.85) {Continuing abstraction}; \draw[<->] (axis cs:135,0)--(axis cs:135,1.7); \node at (axis cs:135,.85) {Initial abstraction};
+\draw[<->] (axis cs:180,5.5)--(axis cs:180,11.2) node[midway] {5.96 cm}; \draw[<->] (axis cs:180,1.8)--(axis cs:180,5.3) node[midway] {3.64 cm}; \draw[<->] (axis cs:180,0)--(axis cs:180,1.74) node[midway] {1.77 cm}; \draw (axis cs:196,0)--(axis cs:206,0) (axis cs:196,11.37)--(axis cs:206,11.37); \draw[<->] (axis cs:201,0)--(axis cs:201,11.37) node[midway] {11.37 cm}; \node at (axis description cs:.5,-.27) {(\emph{b})};
+\end{scope}
+\end{groupplot}
+\end{tikzpicture}

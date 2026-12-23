@@ -1,0 +1,7 @@
+\begin{tikzpicture}[px=.0225,every node/.style={font=\footnotesize}]
+\fill[SoilTan!10] (66,171)--(312,87)--(549,126)--(297,251)--cycle; \fill[BodyBlue!15] (297,265)--(350,270)--(585,152)--(549,152)--cycle; \fill[BodyBlue!25] (297,265)--(350,270)--(350,304)--(297,297)--cycle;
+\draw[profile] (66,171)--(312,87)--(549,126)--(297,251)--cycle; \draw[profile] (297,251)--(297,297)--(350,304)--(350,260)--(586,126)--(586,152)--(350,304) (549,126)--(586,126); \draw[BodyBlue] (297,265)--(350,270); \pic at (320,267) {water level};
+\draw[BodyBlue,dashed] (350,270)--(585,147) (549,126)--(549,152)--(585,152);
+\draw[thin] (229,116)--(456,171) (198,127)--(417,190); \draw[->] (322,119)--(296,130); \draw[->] (224,156)--(250,147); \node at (273,138) {1}; \node at (437,151) {$q_0$}; \draw[load arrow,semithick] (412,172) .. controls (430,172) and (440,178) .. (445,193);
+\draw[load arrow,semithick] (321,285)--(278,306); \fill (321,285) circle[radius=2.5]; \node at (266,313) {$Q$}; \draw[thin] (349,309)--(349,332) (586,156)--(586,168); \draw[<->] (351,323)--(584,162) node[midway,fill=white,inner sep=2pt] {$L_c$};
+\end{tikzpicture}

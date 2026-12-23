@@ -1,0 +1,6 @@
+\begin{tikzpicture}[px=.0235,every node/.style={font=\footnotesize}]
+\draw[->] (90,357)--(90,92); \draw[->] (90,357)--(442,357); \node[rotate=90] at (70,225) {Flow rate}; \node at (265,379) {Time};
+\draw[profile,line width=1.4pt] (90,322) .. controls (110,330) and (128,336) .. (144,335) .. controls (175,325) and (190,220) .. (203,172) .. controls (212,142) and (220,132) .. (229,132) .. controls (250,140) and (265,195) .. (292,240) .. controls (318,285) and (335,302) .. (348,305) .. controls (370,318) and (390,324) .. (412,327);
+\foreach \x/\y/\t/\p in {90/322/A/above right,144/335/B/above,229/132/C/right,348/305/D/right,412/327/E/above} {\fill (\x,\y) circle[radius=3]; \node[\p] at (\x,\y) {\t};} \node at (231,111) {Peak flow};
+\node[right] at (322,116) {\underline{Hydrograph components}}; \foreach \y/\t in {147/AB --- baseflow recession,170/BC --- rising limb,192/CD --- falling limb,215/DE --- baseflow recession} \node[right] at (322,\y) {\t};
+\end{tikzpicture}

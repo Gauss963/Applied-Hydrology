@@ -1,0 +1,5 @@
+\begin{tikzpicture}[px=.022,every node/.style={font=\footnotesize}]
+\draw[->] (966,434)--(966,88); \draw[->] (966,380)--(1278,380); \node at (924,114) {Error}; \node at (920,134) {$f=Q_j-Q$}; \node[left] at (962,380) {0}; \node at (1242,400) {Depth $y$};
+\draw[profile,line width=1.4pt] (981,154) .. controls (990,195) and (1005,220) .. (1021,248) .. controls (1055,305) and (1090,345) .. (1131,380) .. controls (1155,400) and (1175,415) .. (1200,427); \draw[ForceRed,line width=1.3pt] (982,183)--(1097,380); \fill (1021,248) circle[radius=3];
+\draw[dashed] (966,248)--(1021,248); \node[left] at (962,248) {$f(y_j)$}; \draw (1021,248)--(1021,380); \node at (1021,404) {$y_j$}; \node at (1097,404) {$y_{j+1}$}; \node at (1120,208) {$y_{j+1}=y_j-\dfrac{f(y_j)}{(df/dy)_j}$};
+\end{tikzpicture}

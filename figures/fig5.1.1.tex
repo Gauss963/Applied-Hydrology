@@ -1,0 +1,24 @@
+% Regions traced from the scan.
+\begin{tikzpicture}[px=.0145,every node/.style={font=\footnotesize}]
+\def\I{(48,487) .. controls (75,540) and (100,575) .. (145,598) .. controls (190,622) and (260,640) .. (380,641)--(931,642)}
+\def\A{(48,49) .. controls (62,220) and (85,350) .. (110,425) .. controls (140,505) and (180,530) .. (240,558) .. controls (320,592) and (480,606) .. (620,613)--(931,628)}
+\def\C{(150,49) .. controls (200,125) and (222,215) .. (231,310) .. controls (236,420) and (262,452) .. (330,497) .. controls (420,545) and (650,575) .. (931,609)}
+\def\Done{(55,51) .. controls (120,75) and (138,180) .. (158,310) .. controls (166,415) and (205,470) .. (280,518) .. controls (350,556) and (450,568) .. (750,618)}
+\def\Dtwo{(110,425) .. controls (118,520) and (150,560) .. (215,592) .. controls (270,612) and (380,625) .. (500,641)}
+\fill[BodyBlue!50] (48,49)--\C--(931,642)--(48,642)--cycle;
+\begin{scope}\clip (48,49)--\Done--(750,642)--(48,642)--cycle; \fill[BodyBlue!12] (48,49) rectangle (931,642);\end{scope}
+\begin{scope}\clip \A--(931,642)--(110,642)--cycle; \fill[BodyBlue!50] (110,49) rectangle (931,642);\end{scope}
+\begin{scope}\clip (48,49)--\A--(931,642)--(48,642)--cycle; \fill[BodyBlue!12] (48,49) rectangle (110,642); \fill[BodyBlue!12] \Dtwo--(110,642)--cycle;\end{scope}
+\begin{scope}\clip \I--(931,653)--(48,653)--cycle; \fill[white] (48,480) rectangle (931,653);\end{scope}
+\draw[semithick] \I \A \C; \draw[semithick,dashed] \Done \Dtwo;
+\draw[semithick] (150,49) .. controls (225,95) and (255,180) .. (270,280) .. controls (285,400) and (300,430) .. (385,467) .. controls (520,510) and (650,535) .. (931,575);
+\draw[semithick] (150,49) .. controls (250,65) and (260,110) .. (306,215) .. controls (350,320) and (370,390) .. (480,425) .. controls (600,460) and (750,480) .. (931,508) (306,215) .. controls (390,380) and (430,385) .. (560,411)--(931,484);
+\draw (48,13) rectangle (931,689) (48,49)--(931,49) (48,653)--(931,653);
+\node at (487,31) {Channel precipitation}; \node at (675,221) {Channel flow}; \node at (487,671) {Interception and evapotranspiration}; \node at (110,626) {Infiltration};
+\begin{scope}[every node/.style={font=\footnotesize,align=center,fill=white,inner sep=1.5pt}]
+\node at (167,360) {Soil\\moisture\\storage}; \node at (178,571) {Surface\\storage}; \node at (410,510) {Ground water\\flow}; \node at (586,490) {Unsaturated\\flow}; \node at (728,466) {Overland flow};
+\end{scope}
+\node[rotate=90] at (22,43) {100\%}; \node[rotate=90] at (22,676) {0\%}; \node[rotate=90] at (22,352) {Rate relative to precipitation rate};
+\node at (57,712) {0}; \node at (489,712) {Time since precipitation began}; \node at (925,712) {$t$};
+\draw[fill=BodyBlue!50] (314,744) rectangle (350,780); \node[right] at (360,761) {Detention}; \draw[fill=BodyBlue!12] (515,744) rectangle (551,780); \node[right] at (562,761) {Retention};
+\end{tikzpicture}

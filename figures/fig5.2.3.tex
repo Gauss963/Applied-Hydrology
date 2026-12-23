@@ -1,0 +1,10 @@
+\begin{tikzpicture}[px=.0215,every node/.style={font=\footnotesize}]
+\draw[->] (908,393)--(908,88); \draw[->] (908,393)--(1420,393); \node[rotate=90] at (890,245) {Discharge $Q$}; \node at (1163,413) {Time};
+\draw (908,328)--(963,336); \draw[profile,line width=1.4pt] (963,336) .. controls (992,315) and (1000,215) .. (1013,170) .. controls (1020,140) and (1033,142) .. (1040,162) .. controls (1052,200) and (1065,220) .. (1082,235) .. controls (1115,265) and (1150,285) .. (1184,297)--(1312,334)--(1418,352);
+\draw (1029,163)--(1029,353); \draw[dashed] (1043,170)--(1043,353) (1184,204)--(1184,297) (1312,241)--(1312,334); \fill (1312,334) circle[radius=3.5];
+\draw[BodyBlue,semithick] (963,336)--(1312,334); \draw (963,336)--(1029,347); \draw[ForceRed,semithick] (1029,347)--(1184,297); \draw[FieldTeal,semithick] (1029,347)--(1043,310)--(1312,334);
+\node[right,align=center] at (1070,170) {Inflection\\point}; \draw[->] (1075,160)--(1047,171); \draw[<->] (1030,235)--(1183,235) node[midway,fill=white,inner sep=2pt] {$N$};
+\node at (1071,281) {(\emph{c})}; \draw[->] (1073,291)--(1076,311); \node at (1123,285) {(\emph{b})}; \draw[->] (1130,291)--(1146,306); \node at (1121,369) {(\emph{a})}; \draw[->] (1119,360)--(1115,338);
+\draw[->] (1258,240)--(1258,102); \draw[->] (1258,240)--(1420,240); \node[rotate=90] at (1240,175) {$\log Q$}; \node at (1340,259) {Time}; \draw[profile] (1265,168) .. controls (1285,192) and (1295,199) .. (1312,206)--(1382,226); \draw[dashed] (1312,206)--(1266,192);
+\foreach \y/\t in {439/(\emph{a}) Straight line method.,457/(\emph{b}) Fixed base method.,475/(\emph{c}) Variable slope method.} \node[right] at (1066,\y) {\t};
+\end{tikzpicture}

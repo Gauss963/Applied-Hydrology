@@ -1,0 +1,11 @@
+% Computed from Eqs. (5.5.5) and (5.5.6).
+\begin{tikzpicture}
+\begin{axis}[book axis,width=12cm,height=8cm,scale only axis,axis lines=box,xmin=0,xmax=12,ymin=0,ymax=8,xtick={0,...,12},ytick={1,...,8},minor tick num=1,grid=both,major grid style={black!30,very thin},minor grid style={black!20,very thin},xlabel={Cumulative rainfall $P$ in inches},ylabel={Cumulative direct runoff $P_e$ in inches},restrict y to domain=0:9,
+ /tikz/cn/.style={font=\scriptsize,fill=white,inner sep=1pt,text=black}]
+\addplot[BodyBlue,line width=1.4pt,domain=0:8.2,samples=2] {x} node[pos=.55,cn,anchor=south east] {CN = 100};
+\foreach \c/\p in {95/5.4,90/5.35,85/6.1,80/6.0,75/6.75,70/6.6,65/7.4,60/7.2,55/8.05,50/8,45/9,40/8.75,35/9.9,30/9.8,25/11.1,20/10.7} {
+ \pgfmathsetmacro\S{1000/\c-10}\pgfmathsetmacro\a{.2*\S}\pgfmathsetmacro\q{(\p-.2*\S)^2/(\p+.8*\S)}
+ \edef\tmp{\noexpand\addplot[BodyBlue,semithick,domain=\a:12,samples=90] {(x-.2*\S)^2/(x+.8*\S)}; \noexpand\node[cn] at (axis cs:\p,\q) {\c};}\tmp}
+\node[fill=white,font=\footnotesize,align=center,anchor=north west,inner sep=4pt] at (axis cs:.08,7.92) {Graphical solution of SCS runoff equation\\[.6ex]$P_e=\dfrac{(P-0.2S)^2}{P+0.8S}$\\[2ex]Curve Number CN $=\dfrac{1000}{10+S}$};
+\end{axis}
+\end{tikzpicture}

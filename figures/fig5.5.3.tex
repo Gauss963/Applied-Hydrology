@@ -1,0 +1,9 @@
+\begin{tikzpicture}[px=.0225,every node/.style={font=\footnotesize}]
+\path[pattern=north east lines,pattern color=ForceRed] (92,839)--(113,839) .. controls (125,870) and (160,890) .. (218,889)--(218,910) .. controls (150,910) and (108,900) .. (92,880)--cycle;
+\draw[->] (92,930)--(92,802); \draw[->] (92,930)--(246,930); \draw[semithick] (92,839)--(218,839)--(218,930); \draw[profile] (113,839) .. controls (125,870) and (160,890) .. (218,889); \draw[ForceRed,line width=1pt] (92,880) .. controls (108,900) and (150,910) .. (218,910);
+\node[rotate=90] at (71,866) {Rainfall rate}; \node at (170,950) {Time}; \node[right] at (218,804) {Total rainfall}; \draw[->] (221,815)--(206,836); \draw[pattern=north east lines,pattern color=ForceRed] (249,834) rectangle (276,860); \node[right,align=left] at (285,847) {Additional excess rainfall\\caused by urbanization};
+\node[right] at (244,890) {Infiltration before urbanization}; \draw[->] (245,890)--(221,890); \node[right] at (244,911) {Infiltration after urbanization}; \draw[->] (245,911)--(221,911);
+\draw[->] (92,1142)--(92,970); \draw[->] (92,1142)--(496,1142); \node[rotate=90] at (71,1056) {Runoff rate}; \node at (292,1162) {Time};
+\draw[ForceRed,line width=1.2pt] (92,1141) .. controls (130,1125) and (130,990) .. (163,987) .. controls (190,990) and (200,1050) .. (233,1082) .. controls (270,1120) and (320,1140) .. (380,1142); \draw[profile,line width=1.2pt] (92,1141) .. controls (140,1130) and (175,1075) .. (210,1076) .. controls (240,1080) and (260,1100) .. (300,1113) .. controls (350,1130) and (400,1139) .. (470,1142);
+\node[right] at (305,1032) {Runoff}; \node[right] at (305,1054) {After urbanization}; \draw[->] (306,1054)--(215,1054); \node[right] at (305,1077) {Before urbanization}; \draw[->] (306,1078)--(264,1097);
+\end{tikzpicture}

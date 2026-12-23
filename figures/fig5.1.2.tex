@@ -1,0 +1,9 @@
+\begin{tikzpicture}[px=.0235,every node/.style={font=\footnotesize}]
+\begin{scope}\clip (1080,304) rectangle (1135,350); \fill[BodyBlue!18] (1078,262) .. controls (1090,300) and (1092,345) .. (1110,346) .. controls (1128,345) and (1124,300) .. (1141,262)--cycle;\end{scope}
+\draw[profile,line width=1.3pt] (900,129) .. controls (905,160) and (918,158) .. (930,161) .. controls (945,166) and (943,184) .. (958,187) .. controls (978,189) and (976,196) .. (987,209) .. controls (996,220) and (1010,214) .. (1019,220) .. controls (1033,232) and (1030,250) .. (1048,254) .. controls (1062,257) and (1072,252) .. (1078,262) .. controls (1090,300) and (1092,345) .. (1110,346) .. controls (1128,345) and (1124,300) .. (1141,262);
+\draw[ForceRed,semithick,dashed] (900,129)--(1088,262) .. controls (1100,272) and (1099,285) .. (1102,304);
+\draw[BodyBlue,semithick] (1089,304)--(1127,304); \pic at (1110,304) {water level}; \node at (891,125) {0};
+\foreach \x/\a/\b in {952/114/151,989/134/169,1021/150/185} \draw[load arrow,semithick] (\x,\a)--(\x,\b);
+\foreach \x/\a/\b in {922/167/197,948/183/214,977/207/237,1013/230/259,1038/254/284} \draw[direction] (\x,\a)--(\x,\b);
+\node at (990,96) {Rainfall, $i$}; \node at (980,280) {Infiltration, $f$}; \node[right] at (1075,197) {Initial detention}; \draw[->] (1073,198) .. controls (1045,200) and (1035,208) .. (1026,217); \node at (1172,326) {Outlet};
+\end{tikzpicture}

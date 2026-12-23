@@ -1,0 +1,14 @@
+\begin{tikzpicture}[px=.0215,every node/.style={font=\footnotesize},inf/.style={direction,semithick,decorate,decoration={snake,amplitude=.5mm,segment length=1.8mm,post length=1.4mm}}]
+\fill[BodyBlue!12] (106,310)--(442,335)--(442,357)--cycle;
+\fill[section hatch] (65,303)--(490,365)--(490,375)--(65,313)--cycle; \draw[profile,line width=1.3pt] (65,303)--(490,365); \draw[BodyBlue,semithick] (106,310)--(442,335); \pic at (373,330) {water level};
+\draw[ForceRed,semithick,dashed] (106,310)--(106,142)--(442,142)--(442,357); \foreach \x in {108,215,340,439} \draw[load arrow,semithick] (\x,107)--(\x,140);
+\foreach \x/\y in {141/317,180/322,348/347,415/357} \draw[inf] (\x,\y)--(\x,\y+30);
+\node at (279,96) {Rainfall intensity $i$}; \node at (278,260) {$q_0=Vy=(i-f)L_0\cos\theta$}; \fill (442,346) circle[radius=2.5]; \draw[load arrow] (442,346)--(490,351); \node at (472,339) {$V$};
+\draw (236,328)--(236,345)--(340,345); \node at (225,338) {$S_0$}; \node at (258,357) {$\theta$}; \draw[->] (283,345) arc[start angle=0,end angle=45,radius=.18]; 
+\draw[thin] (103,314)--(96,376) (441,362)--(433,424); \draw[<->] (98,372)--(431,418) node[pos=.49,fill=white,inner sep=2pt] {$L_0$}; \node at (346,390) {Infiltration $f$};
+\begin{scope}[xshift=.6cm]
+\fill[BodyBlue!12] (545,334) rectangle (606,356); \fill[section hatch] (520,356) rectangle (632,366); \draw[profile,line width=1.3pt] (518,356)--(632,356); \draw[BodyBlue,semithick] (545,334)--(606,334); \pic at (576,334) {water level}; \draw[ForceRed,semithick,dashed] (545,356)--(545,142)--(606,142)--(606,356);
+\foreach \x in {551,597} \draw[load arrow,semithick] (\x,107)--(\x,140); \node at (573,96) {$i$}; \draw[dim] (546,208)--(605,208) node[midway,fill=white,inner sep=2pt,text=black] {1}; \foreach \x in {562,592} \draw[inf] (\x,360)--(\x,391); \node at (577,403) {$f$};
+\draw[->] (535,315)--(535,333); \draw[thin] (529,334)--(543,334); \node at (535,345) {$y$};
+\end{scope}
+\end{tikzpicture}

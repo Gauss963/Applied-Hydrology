@@ -1,0 +1,14 @@
+% Points and lines digitized from the scan.
+\begin{tikzpicture}[px=.0195,every node/.style={font=\footnotesize}]
+\node at (232,656) {\textbf{Mamon 5}}; \node at (586,656) {\textbf{Mamon}};
+\draw (125,732)--(125,1033)--(342,1033)--(342,732); \foreach \y/\t in {768/10,856/1,944/0.1,1033/0.01} \draw (125,\y)--(118,\y) node[left] {\t}; \foreach \y/\t in {856/100,944/10} \draw (125,\y)--(132,\y) node[right] {\t}; \foreach \y/\t in {855/10,943/1,1022/0.1} \node[right] at (350,\y) {\t}; \foreach \y in {855,943} \draw (342,\y)--(348,\y);
+\node at (97,831) {$A_i$}; \node at (146,831) {$N_i$}; \node at (361,831) {$L_i$}; \node[rotate=90] at (76,884) {(km$^2$)}; \node[rotate=90] at (387,884) {(km)}; \foreach \x/\t in {158/1,189/2,220/3,251/4} \draw (\x,1033)--(\x,1039) node[below] {\t}; \node at (240,1076) {Order $i$};
+\draw[BodyBlue,line width=1.3pt] (146,975)--(270,778); \draw[FieldTeal,line width=1.3pt] (142,1010)--(279,864); \draw[ForceRed,line width=1.3pt] (142,870)--(251,1033);
+\foreach \x/\y in {158/984,188/906,224/841,252/814} \fill[BodyBlue] (\x,\y) circle[radius=3.5]; \foreach \x/\y in {157/885,190/948,221/991} \fill[ForceRed] (\x,\y) circle[radius=3.5]; \foreach \x/\y in {157/993,189/974,220/930,250/896} \fill[FieldTeal] (\x-4,\y+3)--(\x+4,\y+3)--(\x,\y-5)--cycle;
+\node[right] at (246,831) {$R_A=3.8$}; \node[right] at (236,923) {$R_L=2.5$}; \node[right] at (248,1014) {$R_B=3.3$};
+\draw (478,675)--(478,1032)--(694,1032)--(694,675); \foreach \y/\t in {684/100,771/10,858/1,945/0.1,1032/0.01} \draw (478,\y)--(471,\y) node[left] {\t}; \foreach \y/\t in {771/1000,858/100,945/10} \draw (478,\y)--(485,\y) node[right] {\t}; \foreach \y/\t in {774/100,858/10,945/1,1022/0.1} \node[right] at (703,\y) {\t}; \foreach \y in {774,858,945} \draw (694,\y)--(700,\y);
+\node at (454,704) {$A_i$}; \node at (496,749) {$N_i$}; \node at (714,717) {$L_i$}; \node[rotate=90] at (427,854) {(km$^2$)}; \node[rotate=90] at (746,854) {(km)}; \foreach \x/\t in {511/1,542/2,573/3,605/4,637/5,667/6} \draw (\x,1032)--(\x,1038) node[below] {\t}; \node at (592,1076) {Order $i$};
+\draw[BodyBlue,line width=1.3pt] (506,964)--(666,681); \draw[FieldTeal,line width=1.3pt] (502,1003)--(694,849); \draw[ForceRed,line width=1.3pt] (500,782)--(667,1032);
+\foreach \x/\y in {510/951,541/902,573/848,606/793,637/736,666/688} \fill[BodyBlue] (\x,\y) circle[radius=3.5]; \foreach \x/\y in {510/786,542/838,573/886,604/945,635/996} \fill[ForceRed] (\x,\y) circle[radius=3.5]; \foreach \x/\y in {511/998,542/976,573/942,603/918,637/900,668/874} \fill[FieldTeal] (\x-4,\y+3)--(\x+4,\y+3)--(\x,\y-5)--cycle;
+\node[right] at (518,801) {$R_B=3.5$}; \node[right] at (618,780) {$R_A=4.5$}; \node[right] at (624,920) {$R_L=2.1$};
+\end{tikzpicture}
