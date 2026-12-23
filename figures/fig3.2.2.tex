@@ -1,0 +1,31 @@
+\begin{tikzpicture}[px=.0212,every node/.style={font=\footnotesize}]
+\draw[->] (131,444)--(131,115); \draw[->] (131,444)--(315,444); \node[align=center] at (94,134) {Elevation\\$z$};
+\draw[profile] (148,124) .. controls (152,262) and (185,392) .. (294,444);
+\draw (131,201)--(166,201) (155,190)--(155,212); \draw (131,402)--(143,402) (226,402)--(249,402) (238,391)--(238,413);
+\node[left] at (127,201) {$z_2$}; \node[left] at (127,402) {$z_1$};
+\draw (155,444)--(155,453) (238,444)--(238,453); \node at (156,431) {$p_2$}; \node at (237,431) {$p_1$}; \node at (219,474) {Pressure $p$};
+\node at (240,240) {$p_2=p_1\left(\dfrac{T_2}{T_1}\right)^{\!\frac{g}{\alpha R_a}}$};
+\fill[ForceRed] (180,302) circle[radius=3]; \draw[AngleInk,semithick] (166,271)--(166,328)--(191,328); \draw[AngleInk,semithick] (166,271)--(193,328);
+\node[left] at (164,305) {$\rho_ag$}; \node at (181,338) {1};
+% column
+\node at (401,94) {Column};
+\draw[profile] (405,120) ellipse[x radius=66,y radius=11]; \draw[profile] (339,120)--(339,432) (471,120)--(471,432);
+\draw[profile] (339,432) arc[start angle=180,end angle=360,x radius=66,y radius=-11]; \draw[profile] (339,432) arc[start angle=180,end angle=0,x radius=66,y radius=-11];
+\draw[construction] (405,201) ellipse[x radius=66,y radius=11] (405,402) ellipse[x radius=66,y radius=11];
+\draw (325,201)--(339,201) (325,402)--(339,402); \node[left] at (324,201) {2}; \node[left] at (324,402) {1};
+\fill[BodyBlue!25] (339,294) arc[start angle=180,end angle=360,x radius=66,y radius=-11]--(471,314) arc[start angle=360,end angle=180,x radius=66,y radius=-11]--cycle;
+\draw[profile,line width=1.5pt,fill=BodyBlue!6] (405,294) ellipse[x radius=66,y radius=11]; \draw[profile,line width=1.5pt] (339,294)--(339,314) arc[start angle=180,end angle=360,x radius=66,y radius=-11]--(471,294);
+\node (E) at (378,268) {Element}; \draw (399,275)--(412,285);
+\draw (474,295)--(493,295) (474,316)--(493,316); \draw[->] (484,279)--(484,294); \draw[->] (484,334)--(484,317); \node[right] at (492,305) {$dz$};
+\node at (405,432) {Area $A$};
+% temperature
+\begin{scope}[shift={(20,0)}]
+\draw[->] (565,444)--(565,115); \draw[->] (565,444)--(750,444); \node[align=center] at (528,134) {Elevation\\$z$};
+\draw[profile] (567,149)--(690,444);
+\draw (565,201)--(600,201) (589,190)--(589,212); \draw (565,402)--(577,402) (660,402)--(683,402) (672,391)--(672,413);
+\node[left] at (561,201) {$z_2$}; \node[left] at (561,402) {$z_1$};
+\draw (589,444)--(589,453) (672,444)--(672,453); \node at (588,431) {$T_2$}; \node at (667,431) {$T_1$}; \node at (653,474) {Temperature $T$};
+\node[right] at (618,243) {$T_2=T_1-\alpha(z_2-z_1)$};
+\fill[ForceRed] (631,302) circle[radius=3]; \draw[AngleInk,semithick] (617,269)--(617,328)--(642,328); \node[left] at (615,302) {$\alpha$}; \node at (629,338) {1};
+\end{scope}
+\end{tikzpicture}

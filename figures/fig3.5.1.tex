@@ -1,0 +1,14 @@
+\begin{tikzpicture}[px=.0215,every node/.style={font=\footnotesize},cvs/.style={ForceRed,line width=1.3pt,dash pattern=on 7pt off 3.5pt}]
+\fill[BodyBlue!8] (127,286) arc[start angle=180,end angle=0,x radius=138,y radius=-32]--(403,380) arc[start angle=360,end angle=180,x radius=138,y radius=-32]--cycle;
+\draw[profile] (265,201) ellipse[x radius=139,y radius=32]; \draw[profile] (126,201)--(126,381) arc[start angle=180,end angle=360,x radius=139,y radius=-32]--(404,201);
+\draw[BodyBlue,thin] (265,286) ellipse[x radius=132,y radius=30]; \pic at (267,317) {water level};
+\draw[BodyBlue,thin] (126,381) arc[start angle=180,end angle=0,x radius=139,y radius=-32];
+\draw[cvs] (265,202) ellipse[x radius=133,y radius=27] (132,202)--(132,379) (398,202)--(398,379) (265,379) ellipse[x radius=133,y radius=27];
+\draw[->] (107,326)--(130,317); \node[align=center] at (86,325) {Control\\surface};
+\tikzset{heat/.style={load arrow,semithick,decorate,decoration={snake,amplitude=.7mm,segment length=2.6mm,post length=1.8mm}}}
+\draw[heat] (164,199)--(164,152); \draw[heat] (259,152)--(259,200); \draw[heat] (276,396)--(276,443); \draw[direction] (363,201)--(363,152);
+\node[align=center] at (165,115) {Sensible\\heat to air\\$H_s$}; \node[align=center] at (260,125) {Net radiation\\$R_n$}; \node[align=center,anchor=west] at (315,124) {Vapor flow rate\\$\dot m_v=\rho_wAE$};
+\node at (368,250) {$\rho_a$}; \node at (370,342) {$\rho_w$}; \node at (183,334) {$E=-\dfrac{dh}{dt}$}; \node at (267,377) {Area $A$};
+\node[left] at (268,437) {$G$}; \node at (273,459) {Heat conducted to ground};
+\draw[thin] (412,286)--(432,286) (412,378)--(432,378); \draw[dim] (422,286)--(422,378) node[midway,fill=white,text=black] {$h$};
+\end{tikzpicture}

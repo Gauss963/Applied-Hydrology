@@ -1,0 +1,22 @@
+\begin{tikzpicture}[px=.0205]
+\begin{scope}[shift={(-18,-551)}]\input{figures/fig3.4.3-basin.tex}\end{scope}
+\begin{scope}[FieldTeal,semithick]
+\draw (314,98) .. controls (290,180) and (248,240) .. (248,315) .. controls (248,345) and (262,372) .. (302,395);
+\draw (246,152) .. controls (235,215) and (188,290) .. (188,358) .. controls (190,400) and (225,430) .. (270,439);
+\draw (209,152) .. controls (192,235) and (141,300) .. (141,385) .. controls (143,450) and (180,500) .. (260,509);
+\draw (172,152) .. controls (155,240) and (97,300) .. (97,385) .. controls (98,450) and (118,505) .. (136,548);
+\draw (134,152) .. controls (115,215) and (60,305) .. (47,384);
+\end{scope}
+\foreach \x/\y in {306/120,334/331,188/358,201/489,108/469,76/287} \fill[ForceRed] (\x,\y) circle[radius=3];
+\node[right] at (310,120) {$P_1$}; \node[right] at (337,331) {$P_2'$}; \node[right] at (192,358) {$P_2$}; \node at (211,477) {$P_3$}; \node[right] at (109,474) {$P_4$}; \node[right] at (80,288) {$P_5$};
+\begin{scope}[every node/.style={font=\footnotesize}]
+\node at (316,90) {10}; \node at (248,143) {20}; \node at (211,143) {30}; \node at (174,143) {40}; \node at (136,143) {50};
+\node[right] at (302,395) {10}; \node[right] at (270,439) {20}; \node[right] at (260,509) {30}; \node at (138,558) {40}; \node at (46,393) {50};
+% table: isohyets fall between the rows of enclosed areas
+\foreach \x/\y/\t in {446/233/Isohyets,447/273/(mm or in),553/233/Area,553/253/enclosed,551/273/(km$^2$ or mi$^2$),661/233/Average,661/253/rainfall,659/273/(mm or in),771/233/Rainfall,771/253/volume} \node at (\x,\y) {\t};
+\foreach \y/\t in {331/10,370/20,410/30,449/40,488/50} \node at (452,\y) {\t};
+\foreach \y/\a/\b/\c in {311/0.88/5*/4.4,350/1.59/15/23.9,389/2.24/25/56.0,429/3.01/35/105.4,468/1.22/45/54.9,507/0.20/53*/10.6} {\node at (555,\y) {\a}; \node at (663,\y) {\b}; \node[left] at (791,\y) {\c};}
+\draw (536,528)--(574,528) (742,528)--(786,528); \node at (555,547) {9.14}; \node[left] at (791,547) {255.2};
+\node[right] at (380,587) {*Estimated.}; \node at (591,625) {Average rainfall = 255.2/9.14 = 27.9 mm or in};
+\end{scope}
+\end{tikzpicture}

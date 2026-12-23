@@ -98,6 +98,12 @@
   \input{figures/fig#2.tex}%
   \renewcommand{\thefigure}{#2}\renewcommand{\theHfigure}{#2}%
   \caption{#3}\label{fig:#2}\end{figure}}
+% \bookfigpart{3.4.3}{a}{caption}: a lettered part captioned on its own, figures/fig3.4.3a.tex
+\newcommand{\bookfigpart}[4][htbp]{%
+  \begin{figure}[#1]\centering
+  \input{figures/fig#2#3.tex}%
+  \renewcommand{\thefigure}{#2(\emph{#3})}\renewcommand{\theHfigure}{#2#3}%
+  \caption{#4}\label{fig:#2#3}\end{figure}}
 % \tabcap{1.1.1}{title}: table title under the book's number
 \newcommand{\tabcap}[2]{%
   \renewcommand{\thetable}{#1}\renewcommand{\theHtable}{#1}\caption{#2}\label{tab:#1}}

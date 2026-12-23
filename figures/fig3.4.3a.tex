@@ -1,0 +1,9 @@
+\begin{tikzpicture}[px=.0205]
+\input{figures/fig3.4.3-basin.tex}
+\foreach \x/\y/\n in {322/671/P_1,350/884/P_2',205/909/P_2,219/1040/P_3,94/838/P_5} {\fill[ForceRed] (\x,\y) circle[radius=3]; \node[right] at (\x+3,\y) {$\n$};}
+\fill[ForceRed] (126,1020) circle[radius=3]; \node at (135,1036) {$P_4$};
+\node[font=\footnotesize] at (585,910) {\begin{tabular}{cc}
+Station & Observed rainfall within\\ & or close to the area\\ & (mm or in)\\[.6ex]
+$P_2$ & 20.0\\[.6ex] $P_3$ & 30.0\\[.6ex] $P_4$ & 40.0\\[.6ex] $P_5$ & 50.0\\\cmidrule(l{4em}r{4em}){2-2} & 140.0\\[1ex]
+\multicolumn{2}{c}{Average rainfall = 140.0/4 = 35.0 mm or in}\end{tabular}};
+\end{tikzpicture}

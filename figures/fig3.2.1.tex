@@ -1,0 +1,11 @@
+% Curve computed from Eq. (3.2.9).
+\begin{tikzpicture}
+\begin{axis}[book axis,width=7.2cm,height=5.2cm,scale only axis,axis lines=left,xmin=-20,xmax=42,ymin=0,ymax=8.4,
+  xtick={-20,-10,0,10,20,30,40},ytick={0,2,4,6,8},xlabel={Temperature ($^\circ$C)},ylabel={Vapor pressure (kPa)},clip=false]
+\addplot[BodyBlue,domain=-20:40,samples=80] {.611*exp(17.27*x/(237.3+x))};
+\draw[construction] (axis cs:-20,3.55)--(axis cs:26.8,3.55)--(axis cs:26.8,0) (axis cs:-20,2.20)--(axis cs:26.8,2.20) (axis cs:19.02,2.20)--(axis cs:19.02,0);
+\foreach \x/\y in {-20/3.52,-20/2.20,19.02/2.20,26.8/3.52,26.8/2.20,19.02/0,26.8/0} {\edef\p{\noexpand\fill[ForceRed] (axis cs:\x,\y) circle[radius=1.5pt];}\p}
+\node[above right] at (axis cs:-20,3.5) {$e_s$}; \node[above right] at (axis cs:-20,2.15) {$e$};
+\node[right] at (axis cs:26.8,2.55) {C}; \node[right] at (axis cs:19,.5) {$T_d$}; \node[right] at (axis cs:26.8,.5) {$T$};
+\end{axis}
+\end{tikzpicture}

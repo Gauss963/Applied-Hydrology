@@ -1,0 +1,23 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize},
+  leaf/.pic={\draw[FieldTeal,fill=FieldTeal!25,thin] (0,0) .. controls (1.2mm,1.3mm) and (2.6mm,1.3mm) .. (3.6mm,0) .. controls (2.6mm,-1.1mm) and (1.2mm,-1.1mm) .. (0,0);}]
+\draw[->] (120,704)--(120,412); \draw[->] (120,704)--(432,704); \node[rotate=90] at (72,562) {Crop coefficient $k_c$};
+\draw (107,453)--(120,453) (107,617)--(120,617); \node[left] at (106,453) {$k_2$}; \node[left] at (117,583) {$k_1$}; \node[left] at (106,617) {$k_3$};
+\draw[profile] (120,584)--(200,584)--(237,457)--(352,457)--(396,617)--(396,704);
+\draw[construction] (120,617)--(396,617) (200,584)--(200,704);
+\foreach \x/\n in {200/2,252/3,344/4,396/5} \draw (\x,704)--(\x,713); 
+\foreach \x/\n in {116/1,202/2,252/3,344/4,396/5} \node at (\x,724) {$t_\n$};
+\node at (279,748) {Time $t$}; \node at (160,568) {1}; \node at (199,507) {2}; \node at (294,440) {3}; \node at (385,507) {4};
+\node[align=center] at (177,449) {Growth\\stage}; \draw[->] (183,473)--(195,497);
+\foreach \x/\n in {96/1,186/2,275/3,369/4} {\fill[pattern=north east lines,pattern color=SoilTan] (\x,839) rectangle (\x+81,849); \draw[SoilTan!80!black,line width=1pt] (\x,839)--(\x+81,839); \node at (\x+38,872) {\n};}
+\draw[FieldTeal,semithick] (227,839)--(227,820)--(213,808) (227,820)--(238,815); \pic[rotate=150] at (216,811) {leaf}; \pic[rotate=60] at (222,815) {leaf}; \pic[rotate=15] at (236,816) {leaf};
+\draw[FieldTeal,semithick] (315,839)--(315,776) (315,825)--(301,812) (315,806)--(334,800) (315,800)--(300,788);
+\foreach \x/\y/\r in {303/813/160,301/812/100,330/802/40,333/800/-5,333/801/-50,302/789/160,302/789/95,315/778/60,315/778/125,315/790/30} \pic[rotate=\r] at (\x,\y) {leaf};
+\draw[FieldTeal,semithick] (405,839)--(404,825); \pic[rotate=15] at (404,826) {leaf};
+\node at (272,908) {Stages of crop growth};
+\node[right] at (425,560) {\footnotesize\begin{tabular}{@{}c@{\quad}p{6.1cm}@{}}
+Stage & \multicolumn{1}{c}{Crop condition}\\[.8ex]
+1 & Initial stage --- less than 10\% ground cover.\\[.8ex]
+2 & Development stage --- from initial stage to attainment of effective full ground cover (70 -- 80\%).\\[.8ex]
+3 & Mid-season stage --- from full ground cover to maturation.\\[.8ex]
+4 & Late season stage --- full maturity and harvest.\end{tabular}};
+\end{tikzpicture}

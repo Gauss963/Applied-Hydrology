@@ -1,0 +1,12 @@
+\begin{tikzpicture}[px=.0212,every node/.style={font=\footnotesize}]
+\foreach \x/\w in {86/110,526/110,653/110} {\draw[->] (\x,273)--(\x,114); \draw[->] (\x,273)--(\x+\w,273); \node[rotate=90] at (\x-13,205) {Elevation $z$};}
+\draw[profile,line width=1.3pt] (86,273) .. controls (140,232) and (178,175) .. (198,120);
+\draw[profile,line width=1.3pt] (539,137) .. controls (550,190) and (572,238) .. (601,273);
+\draw[profile,line width=1.3pt] (667,124) .. controls (673,185) and (700,240) .. (741,273);
+\node[align=center] at (141,297) {Wind velocity\\$u$}; \node[align=center] at (581,307) {Air\\temperature\\$T$}; \node[align=center] at (708,307) {Specific\\humidity\\$q_v$};
+\draw[construction,semithick] (236,125) rectangle (457,270);
+\draw[BodyBlue,semithick,decorate,decoration={snake,amplitude=.35mm,segment length=2.6mm}] (222,269)--(472,269);
+\draw[load arrow,semithick,decorate,decoration={snake,amplitude=.7mm,segment length=2.6mm,post length=1.8mm}] (348,103)--(348,150); \node at (343,92) {Net radiation $R_n$};
+\draw[direction] (228,190)--(295,190); \draw[direction] (402,190)--(469,190); \node at (348,190) {Air flow};
+\draw[direction] (274,268) .. controls (276,254) and (284,248) .. (300,248); \node[right] at (300,248) {Evaporation $E$};
+\end{tikzpicture}

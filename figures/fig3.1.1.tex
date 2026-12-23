@@ -1,0 +1,20 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+\begin{scope}[shift={(243,236)}]
+\draw[profile] (0,0) circle[radius=128]; \draw[profile] (-128,0)--(128,0);
+\draw[thin] (0,-128)--(0,-138) (0,128)--(0,138);
+\node at (0,-112) {Pole}; \node at (0,112) {Pole}; \node[fill=white,inner sep=1.5pt] at (0,10) {Equator};
+\tikzset{mid/.style={postaction={decorate,decoration={markings,mark=at position .32 with {\arrow{Latex}},mark=at position .66 with {\arrow{Latex}}}}}}
+\foreach \sx in {1,-1} \foreach \sy in {1,-1} {\begin{scope}[xscale=\sx,yscale=\sy]
+  \draw[direction,mid] (8,-143) .. controls (75,-141) and (141,-85) .. (141,-25) .. controls (141,-10) and (150,-4) .. (170,-4);
+  \draw[ForceRed,semithick,dashed,mid,->] (178,-7) .. controls (186,-60) and (118,-149) .. (12,-147);
+\end{scope}}
+\foreach \sy in {1,-1} {\begin{scope}[yscale=\sy]
+  \draw[direction] (-18,-93) .. controls (-42,-90) and (-57,-62) .. (-58,-23);
+  \draw[direction] (15,-88) .. controls (28,-82) and (31,-55) .. (31,-23);
+  \draw[direction] (58,-95) .. controls (86,-94) and (99,-62) .. (101,-25);
+  \draw[ForceRed,semithick,dashed,->] (-92,-23) .. controls (-90,-62) and (-75,-94) .. (-38,-95);
+  \draw[ForceRed,semithick,dashed,->] (-15,-25) .. controls (-14,-55) and (-9,-75) .. (-2,-90);
+  \draw[ForceRed,semithick,dashed,->] (63,-26) .. controls (62,-62) and (52,-90) .. (30,-95);
+\end{scope}}
+\end{scope}
+\end{tikzpicture}

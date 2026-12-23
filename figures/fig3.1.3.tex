@@ -1,0 +1,53 @@
+\begin{tikzpicture}[px=.0111,every node/.style={font=\footnotesize},w/.style={->,FieldTeal,semithick,>={Latex[length=1.7mm]}},
+  cold/.style={BodyBlue,line width=2pt},warm/.style={ForceRed!75,line width=2pt},lab/.style={fill=white,inner sep=1pt}]
+% (a)
+\draw (13,15) rectangle (455,437);
+\draw[w] (333,67)--(110,67); \node at (221,98) {Cold air}; \draw[cold] (13,147)--(455,147); \node[lab] at (221,146) {Front};
+\draw[w] (107,220)--(340,220); \node at (221,263) {Warm air}; \node at (231,474) {(\emph{a})};
+% (b)
+\draw (478,15) rectangle (922,437); \node at (692,53) {Cold air};
+\draw[w] (782,101) .. controls (700,84) and (610,88) .. (546,133); \draw[w] (812,133) .. controls (730,113) and (640,118) .. (578,168);
+\draw[cold] (478,311) .. controls (555,309) and (560,224) .. (727,224); \draw[warm] (727,224) .. controls (820,224) and (850,280) .. (922,284);
+\node[rotate=-16] at (806,216) {Warm front};
+\draw[w] (600,323) .. controls (690,345) and (780,334) .. (843,288); \draw[w] (629,355) .. controls (730,378) and (810,358) .. (872,319);
+\node at (702,399) {Warm air}; \node at (704,474) {(\emph{b})};
+% (c)
+\draw (945,15) rectangle (1388,437); \node at (1155,51) {Cold air};
+\draw[w] (1244,114) .. controls (1130,46) and (1090,122) .. (975,133);
+\draw[w] (1219,191) .. controls (1170,98) and (1062,113) .. (1054,296); \draw[w] (1196,196) .. controls (1168,143) and (1103,160) .. (1109,241);
+\draw[w] (1009,237)--(1002,320);
+\draw[cold] (945,332) .. controls (1050,340) and (1115,290) .. (1148,203); \draw[warm] (1148,203) .. controls (1220,195) and (1270,350) .. (1388,350);
+\node[rotate=25] at (1044,340) {Cold front}; \node[rotate=-40] at (1295,272) {Warm front};
+\draw[w] (1168,286)--(1221,268); \draw[w] (1148,341) .. controls (1190,338) and (1230,322) .. (1254,310);
+\node at (1125,380) {Warm air}; \draw[w] (1200,381)--(1306,345); \node at (1168,474) {(\emph{c})};
+% (d)
+\draw (17,535) rectangle (459,957); \node at (340,599) {Cold air};
+\draw[w] (273,573) .. controls (210,540) and (135,545) .. (89,582);
+\draw[w] (276,729) .. controls (310,660) and (270,583) .. (188,583) .. controls (80,583) and (35,700) .. (123,806);
+\draw[w] (240,707) .. controls (262,640) and (230,615) .. (188,615) .. controls (120,615) and (100,690) .. (156,754);
+\draw[w] (214,682) .. controls (225,645) and (205,635) .. (186,635) .. controls (152,635) and (140,680) .. (174,707);
+\draw[w] (39,695) .. controls (32,760) and (36,830) .. (55,880);
+\draw[cold] (17,910) .. controls (110,880) and (180,800) .. (196,675); \draw[warm] (196,675) .. controls (290,690) and (320,935) .. (459,911);
+\node[rotate=43] at (117,858) {Cold front}; \node[rotate=-51] at (333,805) {Warm front};
+\draw[w] (188,741)--(240,725); \draw[w] (164,806)--(269,770); \draw[w] (143,856) .. controls (200,856) and (260,840) .. (298,819);
+\node at (228,882) {Warm air}; \draw[w] (329,776) .. controls (340,730) and (370,690) .. (408,650); \draw[w] (373,830) .. controls (378,795) and (395,765) .. (415,741);
+\node at (190,994) {(\emph{d})};
+% (e)
+\draw (477,535) rectangle (921,957); \node at (637,600) {Cold air};
+\draw[w] (706,754) .. controls (775,660) and (735,545) .. (630,545) .. controls (500,545) and (470,735) .. (641,793);
+\draw[w] (690,648) .. controls (650,610) and (575,620) .. (571,690) .. controls (570,730) and (605,758) .. (653,769);
+\draw[w] (632,655) .. controls (590,665) and (592,712) .. (628,714) .. controls (645,714) and (652,708) .. (660,701);
+\draw[w] (500,788)--(519,885); \draw[w] (514,754) .. controls (530,790) and (550,820) .. (577,852);
+\draw[cold] (477,900) .. controls (560,895) and (620,850) .. (655,797); \draw[cold,dash pattern=on 5pt off 3pt] (655,797) .. controls (690,740) and (670,665) .. (612,678);
+\draw[warm] (655,797) .. controls (630,880) and (750,905) .. (921,841);
+\node[rotate=26] at (563,893) {Cold front}; \node[rotate=-68] at (708,722) {Occluded front}; \node[rotate=8] at (795,845) {Warm front};
+\draw[w] (668,824)--(853,717); \draw[w] (768,836)--(849,800); \draw[w] (606,893)--(680,877); \draw[w] (557,921) .. controls (610,922) and (660,912) .. (693,890);
+\node at (785,912) {Warm air}; \node at (643,994) {(\emph{e})};
+% (f)
+\draw (945,535) rectangle (1388,957); \draw[w] (1328,572) .. controls (1230,535) and (1130,560) .. (1060,576); \node at (1204,582) {Cold air};
+\draw[w] (1150,832) .. controls (1330,735) and (1300,605) .. (1192,606) .. controls (1120,608) and (1085,730) .. (1150,732) .. controls (1175,731) and (1190,715) .. (1198,690);
+\draw[w] (1098,826) .. controls (1240,745) and (1250,640) .. (1190,641) .. controls (1140,645) and (1140,700) .. (1172,703) .. controls (1190,702) and (1205,680) .. (1168,678);
+\draw[cold] (945,855) .. controls (1130,800) and (1200,915) .. (1388,857); \node[lab] at (1044,839) {Front};
+\draw[w] (1244,816) .. controls (1290,770) and (1320,730) .. (1336,682); \draw[w] (1286,839) .. controls (1300,810) and (1320,785) .. (1347,761);
+\draw[w] (1053,911)--(1294,911); \node at (1172,936) {Warm air}; \node at (1123,996) {(\emph{f})};
+\end{tikzpicture}

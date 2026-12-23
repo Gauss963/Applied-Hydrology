@@ -1,0 +1,31 @@
+% Polar coordinates (latitude angle:radius), the earth's surface having radius 1.
+\begin{tikzpicture}[x=5.6cm,y=5.6cm,>=Latex,line cap=round,line join=round,every node/.style={font=\footnotesize}]
+\draw[profile,line width=1.6pt] (0:1) arc[start angle=0,end angle=180,radius=1];
+\foreach \s/\H/\t in {1/N/NE,-1/S/SE} {\begin{scope}[xscale=\s]
+  \draw[semithick] (92:1.275) arc[start angle=92,end angle=145,radius=1.275];
+  \draw[semithick] (128:1.205) arc[start angle=128,end angle=180,radius=1.205];
+  \draw[dashed] (90:1.42) arc[start angle=90,end angle=114,radius=1.42];
+  \foreach \a/\b/\c in {97/130/55,133/152/28,158/179/10} {
+    \fill[BodyBlue!\c,rounded corners=6pt] (\a:1.055) arc[start angle=\a,end angle=\b,radius=1.055]--(\b:1.165) arc[start angle=\b,end angle=\a,radius=1.165]--cycle;}
+  % surface branches (solid) and upper branches (dashed)
+  \draw[direction] (128:1.055) arc[start angle=128,end angle=99,radius=1.055];
+  \draw[direction,dashed] (99:1.165) arc[start angle=99,end angle=128,radius=1.165];
+  \draw[direction] (135:1.055) arc[start angle=135,end angle=150,radius=1.055];
+  \draw[direction,dashed] (150:1.165) arc[start angle=150,end angle=135,radius=1.165];
+  \draw[direction] (177.5:1.055) arc[start angle=177.5,end angle=160,radius=1.055];
+  \draw[direction,dashed] (160:1.165) arc[start angle=160,end angle=177.5,radius=1.165];
+  \foreach \a in {90,109,126,140,153.5,165.6,180} \draw (\a:1)--(\a:.965);
+\end{scope}}
+\node[align=center] at (107:.86) {NE trade\\winds}; \node[align=center] at (73:.86) {SE trade\\winds};
+\node[align=center] at (-.41,.75) {30$^\circ$ N\\high pressure}; \node[align=center] at (.41,.75) {30$^\circ$ S\\high pressure};
+\node[right] at (-.74,.6) {Westerlies}; \node[left] at (.74,.6) {Westerlies};
+\node[right,align=center] at (154:.96) {60$^\circ$ N\\low pressure}; \node[left,align=center] at (26:.96) {60$^\circ$ S\\low pressure};
+\node[right] at (166:.96) {Easterlies}; \node[left] at (14:.96) {Easterlies};
+\node[right] at (-.965,.02) {N pole}; \node[left] at (.965,.02) {S pole};
+\node[rotate=90] at (0,.84) {Equator}; \node[rotate=90,fill=white,inner sep=1pt] at (0,1.16) {Doldrums};
+\node at (0,1.48) {Ionosphere}; \node at (0,1.35) {Stratosphere};
+\node[align=center] (a) at (-1.02,1.32) {Tropical\\tropopause}; \draw[->] (a.east)--(110:1.285);
+\node (b) at (-1.25,1.09) {Troposphere}; \draw[->] (b.east)--(131:1.175);
+\node[align=center] (c) at (-1.42,.46) {Polar\\tropopause}; \draw[->] (c.south)--(166:1.215);
+\foreach \y/\c/\n in {.33/55/Tropical cell,.19/28/Middle cell,.05/10/Polar cell} {\draw[fill=BodyBlue!\c] (-.2,\y) rectangle +(.09,.09); \node[right] at (-.08,\y+.045) {\n};}
+\end{tikzpicture}

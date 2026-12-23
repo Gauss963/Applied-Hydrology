@@ -1,0 +1,13 @@
+\begin{tikzpicture}[px=.0205]
+\begin{scope}[shift={(-2,-24)}]\input{figures/fig3.4.3-basin.tex}\end{scope}
+\draw[FieldTeal,semithick] (216,755)--(120,905)--(79,911) (120,905)--(187,953)--(236,949) (187,953)--(165,1061) (236,745)--(295,776);
+\begin{scope}[construction,semithick] \draw (92,815)--(320,647)--(204,885)--(92,815)--(124,997)--(216,1017)--(204,885)--(124,997);\end{scope}
+\foreach \x/\y in {320/647,349/860,204/885,216/1017,124/997,92/815} \fill[ForceRed] (\x,\y) circle[radius=3];
+\node[right] at (324,647) {$P_1$}; \node[right] at (352,860) {$P_2'$}; \node[right] at (208,885) {$P_2$}; \node[right] at (220,1017) {$P_3$}; \node at (134,1012) {$P_4$}; \node at (91,797) {$P_5$};
+\node at (148,799) {$A_5$}; \node at (250,848) {$A_2$}; \node at (157,980) {$A_4$}; \node at (196,1043) {$A_3$}; \node (a) at (324,740) {$A_1$}; \draw[->] (a.south west)--(285,768);
+\node[font=\footnotesize,anchor=west] at (378,905) {\setlength{\tabcolsep}{3pt}\begin{tabular}{cccc}
+& Observed & & Weighted\\ Station & rainfall & Area & rainfall\\ & (mm or in) & (km$^2$ or mi$^2$) & (mm or in)\\[.6ex]
+$P_1$ & 10.0 & 0.22 & \phantom{0}2.2\\[.6ex] $P_2$ & 20.0 & 4.02 & 80.4\\[.6ex] $P_3$ & 30.0 & 1.35 & 40.5\\[.6ex] $P_4$ & 40.0 & 1.60 & 64.0\\[.6ex] $P_5$ & 50.0 & 1.95 & 97.5\\
+\cmidrule(lr){3-3}\cmidrule(lr){4-4} & & 9.14 & 284.6\\[1ex]
+\multicolumn{4}{c}{Average rainfall = 284.6/9.14 = 31.1 mm or in}\end{tabular}};
+\end{tikzpicture}

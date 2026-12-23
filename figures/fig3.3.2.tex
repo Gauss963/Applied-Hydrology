@@ -1,0 +1,9 @@
+\begin{tikzpicture}[px=.0205]
+\draw[profile,pattern=north east lines,pattern color=BodyBlue!45] (155,1035) circle[radius=67];
+\draw[thin,Guide] (88,1030)--(88,937) (222,1030)--(222,937); \draw[dim] (88,942)--(222,942) node[midway,fill=white,text=black] {$D$};
+\draw[load arrow] (155,1035)--(155,997) node[right=2pt,pos=.6,fill=white,inner sep=1pt,text=black] {$F_b$};
+\draw[load arrow] (155,1035)--(155,1096) node[right=2pt,pos=.45,fill=white,inner sep=1pt,text=black] {$F_g$};
+\fill (155,1035) circle[radius=4];
+\draw[load arrow] (76,1080) .. controls (60,1050) and (62,1010) .. (82,985); \draw[load arrow] (233,1080) .. controls (250,1050) and (248,1010) .. (227,985); \node at (257,1034) {$F_d$};
+\draw[direction] (155,1102)--(155,1150) node[right,pos=.75,text=black] {$V$};
+\end{tikzpicture}

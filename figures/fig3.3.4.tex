@@ -1,0 +1,18 @@
+\begin{tikzpicture}[px=.0205,every node/.style={font=\footnotesize}]
+\draw[profile] (134,832)--(332,832);
+\fill[pattern=north east lines,pattern color=SoilTan] (134,1143) rectangle (334,1151); \draw[SoilTan!80!black,line width=1pt] (134,1143)--(334,1143);
+\draw[profile] (129,901)--(174,901) .. controls (182,901) and (185,904) .. (185,912)--(185,1061) .. controls (185,1069) and (181,1072) .. (174,1072)--(130,1072);
+\draw[profile] (334,899)--(290,899) .. controls (282,899) and (279,903) .. (279,911)--(279,1060) .. controls (279,1068) and (283,1071) .. (290,1071)--(334,1071);
+\draw[construction,semithick] (173,836) rectangle (294,1139);
+\draw[dim] (173,949)--(294,949) node[midway,fill=white,text=black] {$D$};
+\draw[direction] (172,864)--(133,864) node[midway,above,text=black] {2}; \draw[direction] (294,864)--(334,864) node[midway,above,text=black] {2};
+\draw[direction] (131,1101)--(172,1101) node[midway,above,text=black] {1}; \draw[direction] (333,1101)--(295,1101) node[midway,above,text=black] {1};
+\node[right] at (340,864) {$p_2,V_2,\rho_2,q_{v_2},T_2$}; \node[right] at (340,1101) {$p_1,V_1,\rho_1,q_{v_1},T_1$};
+\foreach \x in {211,257} \draw[direction] (\x,998)--(\x,966);
+\draw[direction] (203,1078) .. controls (210,1068) and (211,1060) .. (211,1049); \draw[direction] (263,1078) .. controls (257,1068) and (256,1060) .. (256,1049);
+\draw[direction] (211,908) .. controls (210,896) and (204,888) .. (192,885); \draw[direction] (257,908) .. controls (258,896) and (263,888) .. (275,885);
+\draw[direction] (83,904) .. controls (55,960) and (60,1020) .. (88,1068); \draw[direction] (381,904) .. controls (408,960) and (404,1020) .. (377,1068);
+\node[align=center] at (233,1101) {Precipitation\\intensity $i$};
+\foreach \x in {189,207,225,243,261,279} \draw[load arrow,semithick] (\x,1122)--(\x,1139);
+\node at (232,1174) {$\dot m_p=\rho_wi(\pi/4)D^2$};
+\end{tikzpicture}
